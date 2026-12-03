@@ -1216,7 +1216,7 @@ ${drumsHTML()}`;
     <div class="lv">SORTIE<div class="lvbar"><i id="lv1"></i></div></div>
     <div class="load">CPU <b id="cpuTxt" class="${cpu > 80 ? 'hot' : ''}">${cpu}%</b> MÉMOIRE <b id="memTxt" class="${mem > 80 ? 'hot' : ''}">${mem}%</b></div>
     <h2>Pédale</h2>
-    <div class="param"><div class="top"><span>Gain d'entrée</span><output id="out-inGain">+${Math.round(state.inGain * 0.24)} dB</output></div>
+    <div class="param"><div class="top"><span>Gain d'entrée</span><output id="out-inGain">${gainTxt()}</output></div>
       <input type="range" min="0" max="100" step="12.5" value="${state.inGain}" data-io="inGain"></div>
     <div class="param"><div class="top"><span>Volume de sortie</span><output id="out-outVol">${state.outVol}%</output></div>
       <input type="range" min="0" max="100" value="${state.outVol}" data-io="outVol"></div>
@@ -1233,6 +1233,8 @@ ${drumsHTML()}`;
 `;
 }
 const NOTES = ['Do','Do#','Ré','Ré#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
+// Gain affiché : coupé à 0 ; dans l'Atelier, la course est centrée sur 0 dB (−12 à +12)
+const gainTxt = () => { const v = state.inGain; if (v <= 0) return 'Coupé'; const db = Math.round(v * 0.24 - (ATELIER ? 12 : 0)); return (db > 0 ? '+' : '') + db + ' dB'; };
 function updateMeters() {
   const c = document.getElementById('cpuTxt'), m = document.getElementById('memTxt');
   if (!c) return;
@@ -1529,10 +1531,10 @@ document.addEventListener('click', e => {
     /* Jouer */
     case 'prev': case 'next': selectPreset(state.cur + (t.dataset.act === 'next' ? 1 : -1)).then(ok => ok && render()); break;
     case 'hum': state.hum = +t.dataset.v; send({t: 'io', inGain: state.inGain, outVol: state.outVol, hum: state.hum}); renderSheet(); break;
-    case 'stereo': state.stereo = t.dataset.v === '1'; send({t: 'io', inGain: state.inGain, outVol: state.outVol, stereo: state.stereo}); render(); break;
+    case 'stereo': state.stereo = t.dataset.v === '1'; send({t: 'io', inGain: state.inGain, outVol: state.outVol, stereo: state.stereo}); render(); renderSheet(); break;
     case 'lat': { const v = +t.dataset.v; if (v === state.lat) break;
       state.lat = v; send({t: 'io', inGain: state.inGain, outVol: state.outVol, lat: v});
-      if (state.live) toast('Redémarrage…'); render(); break; }
+      if (state.live) toast('Redémarrage…'); render(); renderSheet(); break; }
     case 'rec': cap.rec ? stopRec() : startRec(); break;
     case 'tuner': openTuner(); break;
     case 'sh': openSheet({kind: 'tool', k: t.dataset.k}); break;
@@ -1998,7 +2000,7 @@ document.addEventListener('input', e => {
   if (t.type !== 'range') return;
   if (t.dataset.io) {
     const k = t.dataset.io; state[k] = +t.value;
-    document.getElementById('out-' + k).textContent = k === 'inGain' ? `+${Math.round(state.inGain * 0.24)} dB` : state.outVol + '%';
+    document.getElementById('out-' + k).textContent = k === 'inGain' ? gainTxt() : state.outVol + '%';
     throttled('io', () => send({t: 'io', inGain: state.inGain, outVol: state.outVol}), 150);
     return;
   }
@@ -2074,7 +2076,7 @@ document.addEventListener('visibilitychange', scopeDemand);
   bars = [document.getElementById('lv0'), document.getElementById('lv1')];
   if (bars[0]) bars.forEach((b, i) => {
     if (!b) return;
-    const target = state.live ? dbToLevel(i ? state.meters.o : state.meters.i) : (state.playing || !i ? .35 + Math.random() * .45 : .3 + Math.random() * .3);
+    const target = state.live || eng.on ? dbToLevel(i ? state.meters.o : state.meters.i) : 0;   // pas de son : barres vides
     lv[i] += (target - lv[i]) * (target > lv[i] ? .5 : .12);   // monte vite, redescend doucement
     b.style.clipPath = `inset(0 ${100 - lv[i] * 100}% 0 0)`;
   });
