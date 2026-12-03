@@ -1,6 +1,6 @@
 // Atelier TAPE DECK : garde la page et le moteur audio dans le téléphone pour l'ouvrir sans réseau.
 // Toujours la version en cache d'abord (ouverture instantanée), mise à jour discrète en arrière-plan.
-const CACHE = 'tapedeck-31cee10949';
+const CACHE = 'tapedeck-278ba2cf42';
 const FILES = ['./', 'index.html', 'font.woff2', 'icon-192.png', 'manifest.json', 'worklet.js', 'engine.wasm'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
