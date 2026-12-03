@@ -2,7 +2,7 @@
 class TapeDeck extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.e = null; this.queue = []; this.n = 0;
+    this.e = null; this.queue = []; this.n = 0; this.loop = null; this.lp = 0;
     this.scope = false; this.si = new Float32Array(512); this.so = new Float32Array(512); this.sp = 0;
     this.port.onmessage = ({data}) => {
       if (data.wasm) {
@@ -13,6 +13,7 @@ class TapeDeck extends AudioWorkletProcessor {
             this.port.postMessage({t: 'ready'});
           })
           .catch(err => this.port.postMessage({t: 'error', msg: String(err)}));
+      } else if ('loop' in data) { this.loop = data.loop; this.lp = 0;   // boucle de vraie guitare (ou null : l'entrée)
       } else if ('scope' in data) { this.scope = data.scope;
       } else if (data.bytes) {
         if (this.e) this.msg(data.bytes); else this.queue.push(data.bytes);
@@ -33,7 +34,10 @@ class TapeDeck extends AudioWorkletProcessor {
     if (!e) return true;
     const n = out[0].length, mem = e.memory.buffer, inp = inputs[0] && inputs[0][0];
     const buf = new Float32Array(mem, e.te_in(), n);
-    if (inp) buf.set(inp); else buf.fill(0);
+    if (this.loop) {
+      const L = this.loop, m = L.length;
+      for (let i = 0; i < n; i++) { buf[i] = L[this.lp]; if (++this.lp >= m) this.lp = 0; }
+    } else if (inp) buf.set(inp); else buf.fill(0);
     e.te_process(n);
     out[0].set(new Float32Array(e.memory.buffer, e.te_outL(), n));
     if (out[1]) out[1].set(new Float32Array(e.memory.buffer, e.te_outR(), n));

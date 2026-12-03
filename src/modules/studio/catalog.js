@@ -143,7 +143,7 @@ export const CATALOG = [
     id: 'tapedeck',
     cat: 'outil',
     title: 'TAPE DECK Atelier',
-    tagline: "Prépare les sons de la pédale TAPE DECK n'importe où, même hors ligne, puis synchronise-les avec elle.",
+    tagline: 'Atelier de la pédale TAPE DECK.',
     icon: '📼',
     kind: 'external',
     href: '/pages/tapedeck/',

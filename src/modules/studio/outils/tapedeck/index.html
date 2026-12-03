@@ -311,15 +311,16 @@
   .qrbox{width:min(100%,300px);margin:16px auto 0;aspect-ratio:1;background:#fff}
   .qrbox svg{display:block;width:100%;height:100%}
 
-  /* Commandes de l'écran Jouer : toujours au même endroit, quel que soit le nombre d'effets */
+  /* Écran Jouer : la première page remplit exactement l'écran (pochette, titre, commandes) ;
+     la liste des effets n'arrive qu'en faisant défiler */
   .tabs{height:calc(55px + env(safe-area-inset-bottom))}
-  .controls{position:fixed;left:0;right:0;bottom:calc(55px + env(safe-area-inset-bottom));z-index:4;
-    max-width:480px;margin:0 auto;padding:12px 16px 0;background:var(--bg)}
-  .controls::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;pointer-events:none;
-    background:linear-gradient(transparent,var(--bg))}
-  .controls .transport{margin-top:0}
+  .hero{display:flex;flex-direction:column;height:calc(100vh - 55px - env(safe-area-inset-bottom));
+    height:calc(100svh - 55px - env(safe-area-inset-bottom));min-height:520px}
+  .hero .covwrap{flex:1 1 0;min-height:140px;aspect-ratio:auto;max-height:none}
+  .controls{padding-bottom:8px}
   .controls .tools{border-bottom:none}
-  .wrap:has(.play){padding-bottom:calc(220px + env(safe-area-inset-bottom))}
+  .play > .tracks{padding:18px 0 8px}
+  .wrap:has(.play){padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 
   /* ---------- Ordinateur ---------- */
   @media (min-width:900px){
@@ -327,12 +328,12 @@
     .tabs{top:0;bottom:auto;justify-content:center;padding:0}
     .tabs button{flex:0 0 200px;padding:16px 0}
     .wrap:has(.play){max-width:none;padding:48px 0 0}
-    .play{display:grid;grid-template-columns:min(calc(100vh - 48px),62vw) minmax(0,1fr);align-items:start;min-height:calc(100vh - 48px)}
-    .covwrap{margin:0;aspect-ratio:1;max-height:none;width:100%;position:sticky;top:48px}
-    .pinfo{padding:40px 48px 40px;max-width:640px;min-height:calc(100vh - 48px);display:flex;flex-direction:column}
-    .controls{position:static;margin:auto 0 0;padding:24px 0 0;max-width:none;background:none}
-    .controls::before{display:none}
+    .hero{display:grid;grid-template-columns:min(calc(100vh - 48px),62vw) minmax(0,1fr);height:calc(100vh - 48px);min-height:0}
+    .hero .covwrap{margin:0;height:100%;width:100%}
+    .pinfo{padding:40px 48px 40px;max-width:640px;display:flex;flex-direction:column;min-height:0}
+    .controls{margin:auto 0 0;padding:24px 0 0}
     .controls .tools{border-bottom:1px solid var(--line)}
+    .play > .tracks{padding:32px 48px 48px;max-width:1100px}
     .wrap:has(.play){padding-bottom:0}
     .ttl{margin-top:0}
     .s1{font-size:96px}.s2{font-size:76px}.s3{font-size:58px}
@@ -373,10 +374,10 @@
   <div class="tf-top"><span class="lbl">Accordeur</span><button class="act" data-act="tclose">Fermer ✕</button></div>
   <div class="tf-main"><div class="tf-nw"><div class="tf-note" id="tfNote">—</div><div class="tf-oct" id="tfOct"></div></div></div>
   <div class="tf-scale"><span>−50</span><i class="tf-center"></i><i class="tf-mark" id="tfMark"></i><span>+50</span></div>
-  <div class="tf-cents" id="tfCents">Joue une corde, bien détachée</div>
+  <div class="tf-cents" id="tfCents"></div>
   <div class="tf-str" id="tfStr"></div>
   <div class="seg tf-tun" id="tfTun"></div>
-  <label class="tf-mute"><input type="checkbox" id="tfMute" checked> Couper le son pendant l'accordage</label>
+  <label class="tf-mute"><input type="checkbox" id="tfMute" checked> Muet</label>
 </div>
 
 <script>
@@ -460,12 +461,8 @@ function applyTheme() {
   s.setProperty('--onac', onAccent(c));
   document.querySelector('meta[name=theme-color]').content = c[0];
 }
-function colorWarnings(c) {
-  const w = [];
-  if (contrast(c[0], c[1]) < 4.5) w.push('le texte se lit mal sur le fond');
-  if (contrast(c[0], c[2]) < 2) w.push("l'accent se confond avec le fond");
-  if (contrast(c[0], c[3]) < 1.25) w.push("l'image est presque invisible");
-  return w.length ? '⚠ Attention : ' + w.join(', ') + '.' : '';
+function colorWarnings(c) {   // simple signal : contraste trop faible
+  return contrast(c[0], c[1]) < 4.5 || contrast(c[0], c[2]) < 2 || contrast(c[0], c[3]) < 1.25 ? '⚠ Contraste' : '';
 }
 function hsl(h, s, l) {
   s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
@@ -770,18 +767,19 @@ async function startEngine() {
     node.port.onmessage = ({data}) => {
       if (data.t === 's') { scope.i.set(data.i); scope.o.set(data.o); scope.t = performance.now(); }
       if (data.t === 'm') onMessage({t: 'm', i: data.i, o: data.o, hz: data.hz, mem: data.mem, cpu: null, tw: 0, ov: 0});
-      else if (data.t === 'error') toast(data.raw ? new TextDecoder().decode(new Uint8Array(data.raw)) : "Le moteur audio n'a pas démarré");
+      else if (data.t === 'error') toast(data.raw ? new TextDecoder().decode(new Uint8Array(data.raw)) : 'Erreur audio');
     };
     node.port.postMessage({wasm: await (await fetch('engine.wasm')).arrayBuffer()});
     Object.assign(eng, {ctx, node, on: true});
     node.port.postMessage({scope: scope.want});
     engPost({t: 'io', inGain: state.inGain, outVol: state.outVol, stereo: state.stereo, hum: state.hum});
     engPost({t: 'chain', chain: state.draft}); engPost({t: 'bypass', on: !state.playing});
-    engPost({t: 'drums', ...state.drums}); engPost({t: 'src', mode: eng.src});
+    engPost({t: 'drums', ...state.drums});
     await ctx.resume();
+    setSource(eng.src);
     return true;
   } catch (e) {
-    console.warn(e); toast("L'écoute n'est pas disponible ici : ouvre l'Atelier depuis son adresse en ligne");
+    console.warn(e); toast('Écoute indisponible');
     return false;
   }
 }
@@ -790,17 +788,32 @@ async function toggleEngine() {
   else await startEngine();
   render(); renderSheet();
 }
+// Boucles de vraie guitare (notes enregistrées en direct, banque libre de droits), décodées une fois
+const LOOPS = ['accords', 'riff', 'arpeges'], LOOP_LEN = 480000, LOOP_PAD = 9600;   // à 48 kHz
+async function loopData(mode) {
+  eng.loops = eng.loops || {};
+  if (eng.loops[mode]) return eng.loops[mode];
+  const buf = await eng.ctx.decodeAudioData(await (await fetch(`loops/${LOOPS[mode]}.mp3`)).arrayBuffer());
+  const k = eng.ctx.sampleRate / 48000, L = Math.round(LOOP_LEN * k), s = Math.round(LOOP_PAD * k);
+  return eng.loops[mode] = buf.getChannelData(0).slice(s, s + L);   // fenêtre au milieu : boucle sans couture
+}
 async function setSource(mode) {
   eng.src = mode;
   if (mode === 3 && !eng.mic) {   // la guitare branchée au téléphone (interface audio USB) ou, à défaut, le micro
     try {
       eng.mic = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
-    } catch { toast("Pas d'accès à l'entrée audio du téléphone"); eng.src = 0; renderSheet(); return; }
+    } catch { toast('Entrée audio refusée'); eng.src = 0; renderSheet(); return; }
   }
   if (!eng.node) await startEngine();
   if (eng.micNode) { eng.micNode.disconnect(); eng.micNode = null; }
   if (mode === 3 && eng.mic && eng.ctx) { eng.micNode = eng.ctx.createMediaStreamSource(eng.mic); eng.micNode.connect(eng.node); }
-  engPost({t: 'src', mode});
+  if (eng.node) {
+    if (mode < 3) {
+      try { eng.node.port.postMessage({loop: (await loopData(mode)).slice()}); }
+      catch { toast('Boucle introuvable'); }
+    } else eng.node.port.postMessage({loop: null});
+  }
+  engPost({t: 'src', mode: 3});   // le moteur prend toujours le son qu'on lui donne
   render(); renderSheet();
 }
 
@@ -843,7 +856,7 @@ if (importData) history.replaceState(null, '', location.pathname + location.sear
 async function runImport(raw = importData) {
   importDone = true;
   let data;
-  try { data = await unpackPresets(raw); } catch { return toast('Lien de synchro illisible'); }
+  try { data = await unpackPresets(raw); } catch { return toast('Lien illisible'); }
   if (!data || !Array.isArray(data.presets)) return;
   // Un preset partagé par un pote arrive toujours en plus : il ne remplace jamais un preset du même nom chez soi
   if (data.share) data.presets.forEach(p => { p.uid = String(p.uid) + '.' + p.mod; p.base = 0; });
@@ -851,15 +864,15 @@ async function runImport(raw = importData) {
   const plan = mergePresets(data.presets, label, false);
   if (!ATELIER && /^https:\/\//.test(data.from || '')) { state.atelier = data.from; send({t: 'atelier', url: data.from}); }
   const parts = [plan.added && `${plan.added} nouveau${plan.added > 1 ? 'x' : ''}`, plan.updated && `${plan.updated} mis à jour`,
-    plan.copies && `${plan.copies} en double (modifié${plan.copies > 1 ? 's' : ''} des deux côtés)`].filter(Boolean);
-  if (!parts.length) return toast(ATELIER ? 'Déjà à jour avec la pédale' : "Déjà à jour avec l'Atelier");
+    plan.copies && `${plan.copies} en double`].filter(Boolean);
+  if (!parts.length) return toast('Déjà à jour');
   const title = data.share ? 'Preset partagé' : ATELIER ? 'Presets de la pédale' : "Presets de l'Atelier";
-  const ok = await ask({title, msg: (data.share ? `« ${data.presets[0]?.name || 'Sans titre'} » · ` : '') + parts.join(' · ') + '.', ok: 'Importer'});
+  const ok = await ask({title: data.share ? (data.presets[0]?.name || 'Preset') : title, msg: parts.join(' · '), ok: 'Importer'});
   if (!ok) return;
   mergePresets(data.presets, label, true);
   state.presets.forEach(p => { p.base = p.mod; });
   sendLib(); persist(); render();
-  toast('Synchro faite : ' + parts.join(', '));
+  toast('Synchro faite');
 }
 const unsynced = () => state.presets.filter(p => p.mod !== p.base).length;
 async function openPedal() {   // une page https ne peut pas savoir si la pédale est là : on y va, tout simplement
@@ -983,10 +996,10 @@ async function shareLink(p) {   // un seul preset, sans ce qui ne regarde que ce
 async function fillShare(i) {
   const box = document.getElementById('shareBox'); if (!box) return;
   const link = await shareLink(state.presets[i]); box.dataset.link = link;
-  box.innerHTML = QR.svg(link) || '<p class="small">Preset trop gros pour un QR : utilise « Copier le lien ».</p>';
+  box.innerHTML = QR.svg(link) || '';
 }
 async function sendToPedal() {
-  const ok = await ask({title: 'Envoyer à la pédale', msg: "Connecte d'abord le téléphone au WiFi TAPE DECK. La page de la pédale va s'ouvrir et te demander de confirmer.", ok: 'Envoyer'});
+  const ok = await ask({title: 'Envoyer à la pédale', ok: 'Envoyer'});
   if (!ok) return;
   const data = await packPresets();
   state.presets.forEach(p => { p.base = p.mod; }); persist();
@@ -994,7 +1007,7 @@ async function sendToPedal() {
 }
 async function sendToAtelier() {
   const url = state.atelier || ATELIER_HOME;
-  if (!url) return ask({title: "Emporter dans l'Atelier", msg: "La pédale ne connaît pas encore l'adresse de l'Atelier : ouvre l'Atelier une première fois et fais « Envoyer à la pédale ».", ok: 'Compris'});
+  if (!url) return ask({title: "Adresse de l'Atelier inconnue", ok: 'OK'});
   const data = await packPresets(), link = url + '#import=' + data;
   state.presets.forEach(p => { p.base = p.mod; }); sendLib();
   copyText(link);   // si le lien s'ouvre ailleurs que dans l'appli installée : « Coller un lien » dans l'Atelier
@@ -1008,9 +1021,9 @@ function copyText(t) {   // presse-papiers, y compris sur la page de la pédale 
 async function pasteImport() {
   let text = '';
   try { text = await navigator.clipboard.readText(); } catch {}
-  if (!text.includes('#import=')) text = await ask({title: 'Coller le lien', msg: 'Colle ici le lien copié par la pédale (« Emporter dans l\'Atelier »).', input: '', ok: 'Importer', max: 100000}) || '';
+  if (!text.includes('#import=')) text = await ask({title: 'Coller le lien', input: '', ok: 'Importer', max: 100000}) || '';
   const i = text.indexOf('#import=');
-  if (i < 0) return text && toast("Ce n'est pas un lien de la pédale");
+  if (i < 0) return text && toast('Lien invalide');
   runImport(text.slice(i + 8).trim());
 }
 
@@ -1050,7 +1063,7 @@ function onMessage(m) {
     state.meters = m; updateMeters(); updateTuner();
     if (m.ov > 0 && performance.now() - lastOverload > 8000) {
       lastOverload = performance.now();
-      toast('Le processeur sature : le son craque. Coupe ou retire un effet.');
+      toast('Processeur saturé');
     }
   } else if (m.t === 'error') {
     toast(m.msg);
@@ -1127,8 +1140,8 @@ const trackText = chain => chain.map(m => m.type === 'split' ? m.branches.map(b 
 function renderPlay() {
   const t = tracks(state.draft), d = state.drums, busy = cap.rec || cap.listen;
   if (!main.dataset.play) {   // première fois sur cet onglet : on pose la structure
-    main.innerHTML = `<div class="play"><div class="covwrap" id="cov"><div class="art" id="covArt"></div><div class="topline" id="topline"></div></div>
-      <div class="pinfo" id="pinfo"></div></div>`;
+    main.innerHTML = `<div class="play"><div class="hero"><div class="covwrap" id="cov"><div class="art" id="covArt"></div><div class="topline" id="topline"></div></div>
+      <div class="pinfo" id="pinfo"></div></div><div class="tracks" id="ptracks"></div></div>`;
     main.dataset.play = '1';
   }
   const cov = document.getElementById('cov'), key = JSON.stringify([sig(state.draft), state.draftColors, state.draftArt]);
@@ -1142,13 +1155,11 @@ function renderPlay() {
   document.getElementById('topline').innerHTML = `<span>PRESET ${pad(state.cur + 1)} / ${pad(state.presets.length)}${state.dirty ? ' · MODIFIÉ' : ''}</span>
         <span>${ATELIER ? 'TAPE DECK · ATELIER' : 'TAPE DECK'}</span>`;
   document.getElementById('pinfo').innerHTML = `
-    ${state.safe ? `<div class="safe"><b>Mode secours</b> La pédale a redémarré plusieurs fois de suite à cause d'un problème :
-      elle tourne sans effet pour l'instant.<button class="act" data-act="unsafe">Recharger le preset</button></div>` : ''}
+    ${state.safe ? `<div class="safe"><b>Mode secours</b><button class="act" data-act="unsafe">Recharger le preset</button></div>` : ''}
     <h1 class="ttl ${titleSize(state.draftName)}">${titleHTML(state.draftName)}</h1>
     <div class="meta"><span>${state.draftTags.join(' · ') || 'Sans étiquette'}</span><span>${state.stereo ? 'Stéréo' : 'Mono'}</span></div>
-    <div class="tracks">${t.length ? t.map(x => `<div class="${x.off ? 'off' : ''}"><b>${x.no}</b>${nm(x.m)}</div>`).join('') : '<div class="none">Aucun effet : face silencieuse.</div>'}</div>
 
-    ${state.presets[state.cur] && state.presets[state.cur].surprise ? `<div class="surp"><span>Son surprise</span>
+    ${state.presets[state.cur] && state.presets[state.cur].surprise ? `<div class="surp"><span></span>
       <button data-act="surprise">⚄ Encore</button><button data-act="keep">★ Garder</button></div>` : ''}
     <div class="controls">
     <div class="transport">
@@ -1164,33 +1175,31 @@ function renderPlay() {
       <button data-act="sh" data-k="settings">Réglages</button>
     </nav>
     </div>`;
+  document.getElementById('ptracks').innerHTML = t.map(x => `<div class="${x.off ? 'off' : ''}"><b>${x.no}</b>${nm(x.m)}</div>`).join('');
 }
 const toolRecLabel = () => cap.rec ? `● ${fmtTime(cap.frames / PSR)}` : cap.listen ? 'Écoute' : 'Prise';
 // Panneaux ouverts depuis la ligne d'outils de l'écran Jouer
 function toolSheetHTML(k) {
   if (k === 'drums') return `<div class="stitle"><h3>Rythme</h3></div>
-    <div class="desc">Une batterie jouée par la pédale, mélangée à ta guitare.</div>${drumsHTML()}`;
+${drumsHTML()}`;
   if (k === 'eng') return `<div class="stitle"><h3>Écoute</h3></div>
-    <div class="desc">Le moteur de la pédale, dans le téléphone : même son, même réglages.</div>
     <button class="act ${eng.on ? 'primary' : ''} bigbtn" data-act="eng">${eng.on ? '■ Arrêter' : '▶ Écouter'}</button>
     <div class="param"><div class="top"><span>Source</span></div><div class="seg">
       ${['Accords', 'Riff', 'Arpèges', 'Ma guitare'].map((n, i) => `<button class="${eng.src === i ? 'on' : ''}" data-act="src" data-v="${i}">${n}</button>`).join('')}</div></div>
-    <div class="small">« Ma guitare » : branche-la au téléphone avec une petite interface audio USB (ou teste avec le micro).
-      Mets un casque pour éviter le larsen.</div>`;
+`;
   if (k === 'rec') return `<div class="stitle"><h3>Prise</h3></div>
-    <div class="desc">La pédale envoie son son au téléphone par le WiFi.</div>
     <div class="recrow">
       <button class="act ${cap.rec ? 'primary' : ''}" data-act="rec" id="recBtn">${recLabel()}</button>
       <button class="act ${cap.listen ? 'primary' : ''}" data-act="listen">${cap.listen ? '■ Arrêter l\'écoute' : 'Écouter ici'}</button>
     </div>
     <div class="small" id="recInfo">${recInfo()}</div>
-    ${cap.take ? `<div class="takes"><span class="small">Prise de ${fmtTime(cap.take.dur)} :</span>
+    ${cap.take ? `<div class="takes"><span class="small">${fmtTime(cap.take.dur)}</span>
       <a class="act" href="${cap.take.out}" download="${cap.take.name}-sortie.wav">Sortie .wav</a>
       <a class="act" href="${cap.take.dry}" download="${cap.take.name}-guitare.wav">Guitare seule .wav</a></div>` : ''}`;
   const {cpu, mem} = load();
   return `<div class="stitle"><h3>Réglages</h3></div>
     ${ATELIER ? `<button class="act primary bigbtn" data-act="openpedal">↗ Ouvrir la pédale</button>
-      <div class="small" style="margin:8px 0 18px">Connecte d'abord le téléphone au WiFi TAPE DECK.${unsynced() === 1 ? ' Ton preset modifié partira avec.' : unsynced() > 1 ? ` Tes ${unsynced()} presets modifiés partiront avec.` : ''}</div>` : ''}
+` : ''}
     <h2>Niveaux</h2>
     <div class="lv">ENTRÉE<div class="lvbar"><i id="lv0"></i></div></div>
     <div class="lv">SORTIE<div class="lvbar"><i id="lv1"></i></div></div>
@@ -1205,12 +1214,12 @@ function toolSheetHTML(k) {
       <button class="${state.stereo ? 'on' : ''}" data-act="stereo" data-v="1">Stéréo</button></div></div>
     <div class="param"><div class="top"><span>Anti-ronflette</span></div><div class="seg">
       ${['Coupé', '50 Hz', '60 Hz'].map((l, i) => `<button class="${state.hum === i ? 'on' : ''}" data-act="hum" data-v="${i}">${l}</button>`).join('')}</div>
-      <div class="small" style="margin-top:6px">Enlève le bourdonnement du secteur (50 Hz en France), surtout audible en son saturé.</div></div>
+</div>
     ${ATELIER ? '' : `<div class="param"><div class="top"><span>Latence</span></div><div class="seg">
       ${[[2, 'Ultra · 1,8 ms'], [1, 'Faible · 2,8 ms'], [0, 'Sûre · 4 ms']].map(([v, l]) =>
         `<button class="${state.lat === v ? 'on' : ''}" data-act="lat" data-v="${v}">${l}</button>`).join('')}</div>
-      <div class="small" style="margin-top:6px">Ultra : la plus directe, un peu plus de calcul. Si le son craque, monte d’un cran. La pédale redémarre (2 s).</div></div>`}
-    ${state.board ? '<div class="small">Carte : ' + esc(state.board) + '</div>' : ''}`;
+</div>`}
+`;
 }
 const NOTES = ['Do','Do#','Ré','Ré#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
 function updateMeters() {
@@ -1225,7 +1234,7 @@ function updateMeters() {
    ÉCRAN ÉDITER
    ========================================================= */
 function rowHTML(m, list) {
-  const badge = marks.st.has(m.id) ? '<i class="badge">ST</i>' : marks.twins.has(m.id) ? '<i class="badge tw" title="calculé deux fois (gauche + droite)">×2</i>' : '';
+  const badge = marks.st.has(m.id) ? '<i class="badge">ST</i>' : marks.twins.has(m.id) ? '<i class="badge tw">×2</i>' : '';
   return `<div class="row ${m.on ? '' : 'off'}" data-act="open" data-id="${m.id}" data-item data-list="${list}">
     <span class="grip" aria-label="Glisser pour déplacer">⠿</span>
     <div class="rmain"><div class="rname">${nm(m)}${badge}</div><div class="rvals">${vals(m)}</div></div>
@@ -1287,7 +1296,7 @@ function renderEdit() {
 }
 const saveRowHTML = () => state.dirty
   ? `<button class="act primary" data-act="save">Enregistrer</button><button class="act" data-act="revert">Annuler</button><button class="act ghost" data-act="saveas">Enregistrer sous…</button>`
-  : `<button class="act" data-act="saveas">Enregistrer sous…</button><span class="small">Aucune modification</span>`;
+  : `<button class="act" data-act="saveas">Enregistrer sous…</button>`;
 function refreshPochette() {   // pendant qu'on choisit une couleur : on ne redessine pas tout (le sélecteur resterait ouvert)
   applyTheme();
   const c = state.draftColors;
@@ -1303,7 +1312,7 @@ function refreshPochette() {   // pendant qu'on choisit une couleur : on ne rede
    ========================================================= */
 function renderLib() {
   main.innerHTML = `
-    <input class="search" id="search" placeholder="Chercher un preset, un effet…" value="${esc(state.search)}">
+    <input class="search" id="search" placeholder="Chercher" value="${esc(state.search)}">
     <div class="filters">${['Tous','★',...TAGS].map(f => `<button class="pill ${state.filter === f ? 'on' : ''}" data-act="filter" data-f="${f}">${f}</button>`).join('')}</div>
     <div class="bin" id="plist"></div>
     <div class="libbtns"><button class="addbtn" data-act="new">+ NOUVEAU</button><button class="addbtn surprise" data-act="surprise">⚄ SURPRISE</button></div>
@@ -1354,7 +1363,7 @@ function renderSheetInner() {
   if (s.kind === 'tool') { sheet.innerHTML = toolSheetHTML(s.k); updateMeters(); return; }
   if (s.kind === 'add') {
     const items = cats().map(([cat, keys]) => `<div class="cat"><h4>${cat}</h4>${keys.map(k => `
-      <button class="item" data-act="pick" data-type="${k}"><b>${CATALOG[k].name}${CATALOG[k].st ? '<i class="badge">ST</i>' : ''}</b><span>${CATALOG[k].d}</span></button>`).join('')}</div>`).join('');
+      <button class="item" data-act="pick" data-type="${k}"><b>${CATALOG[k].name}${CATALOG[k].st ? '<i class="badge">ST</i>' : ''}</b></button>`).join('')}</div>`).join('');
     const sp = s.target ? '' : `<div class="cat"><h4>Routage</h4><button class="item" data-act="pick" data-type="split">
         <b>Split</b><span>Divise le son en 2 ou 3 chemins avec leurs propres effets.</span></button></div>`;
     sheet.innerHTML = `<div class="stitle"><h3>Ajouter un effet</h3></div>${sp}${items}`;
@@ -1363,7 +1372,6 @@ function renderSheetInner() {
   if (s.kind === 'preset') {
     const p = state.presets[s.i]; if (!p) return closeSheet();
     sheet.innerHTML = `<div class="stitle"><h3>${esc(p.name)}</h3></div>
-      <div class="desc">${esc(trackText(p.chain)) || 'Aucun effet'}</div>
       <div class="sacts p3">
         <button class="act primary" data-act="loadp" data-i="${s.i}">${s.i === state.cur ? 'Jouer' : 'Charger'}</button>
         <button class="act" data-act="ren" data-i="${s.i}">Renommer</button>
@@ -1392,7 +1400,6 @@ function renderSheetInner() {
     </div>`;
   if (m.type === 'split') {
     sheet.innerHTML = `<div class="stitle"><h3>Split</h3></div>
-      <div class="desc">Volume de chaque chemin dans le mélange final.</div>
       ${m.levels.map((l, i) => `<div class="param"><div class="top"><span>Chemin ${'ABC'[i]}</span><output id="out-l${i}">${l}%</output></div>
         <input type="range" min="0" max="100" value="${l}" data-id="${m.id}" data-level="${i}"></div>`).join('')}
       <div class="row2">
@@ -1404,7 +1411,6 @@ function renderSheetInner() {
   const C = CATALOG[m.type];
   sheet.innerHTML = `<div class="stitle"><h3>${C.name}</h3>
       <button class="sw ${m.on ? 'on' : ''}" data-act="toggle" data-id="${m.id}"></button></div>
-    <div class="desc">${C.d}</div>
     ${C.p.map(p => { const [k, l, min, max, , u] = p, o = optsOf(p);
       return o
         ? `<div class="param"><div class="top"><span>${l}</span></div><div class="seg">${o.map((label, j) =>
@@ -1412,12 +1418,10 @@ function renderSheetInner() {
         : `<div class="param ${m.v.sync > 0 && (k === 'time' || k === 'rate') ? 'dim' : ''}"><div class="top"><span>${l}${m.v.sync > 0 && (k === 'time' || k === 'rate') ? ' (libre)' : ''}</span><output id="out-${k}">${fmt(m.v[k])}${u}</output></div>
             <input type="range" min="${min}" max="${max}" step="${step(min, max, u)}" value="${m.v[k]}" data-id="${m.id}" data-k="${k}"></div>`;
     }).join('')}
-    ${m.v.sync > 0 ? `<div class="small syncnote">Calé sur le tempo : ${state.drums.bpm} BPM → ${Math.round(60000 / state.drums.bpm * [0, 1, .5, .75, 1 / 3, .25][m.v.sync])} ms.
-      Le tempo se règle dans Jouer › Rythme (avec TAP).</div>` : ''}
+    ${m.v.sync > 0 ? `<div class="small syncnote">${state.drums.bpm} BPM · ${Math.round(60000 / state.drums.bpm * [0, 1, .5, .75, 1 / 3, .25][m.v.sync])} ms</div>` : ''}
     ${m.type === 'cab' ? `<div class="irbox">
-      <div class="small">Baffle perso : <b>${state.irName ? esc(state.irName) : 'aucun fichier chargé'}</b></div>
+      ${state.irName ? `<div class="small"><b>${esc(state.irName)}</b></div>` : ''}
       <label class="act irbtn">Charger un fichier .wav<input type="file" accept=".wav,audio/wav,audio/x-wav,audio/*" data-ir="${m.id}"></label>
-      <div class="small">Une « réponse impulsionnelle » de baffle (il y en a des milliers de gratuites en ligne).</div>
     </div>` : ''}
     ${actions}`;
 }
@@ -1448,8 +1452,8 @@ async function loadIrFile(file, id) {
     // D'abord passer ce baffle en « Perso », puis envoyer le fichier : la pédale reconstruit la chaîne avec lui
     const f = find(id); if (f) { f.m.v.model = 3; state.dirty = true; send({t: 'param', id, k: 'model', v: 3}); }
     send({t: 'ir', name, d: btoa(bin)});
-    state.irName = name; toast(`Baffle « ${name} » chargé`); renderSheet(); rerender();
-  } catch (e) { toast("Ce fichier n'est pas un .wav lisible"); }
+    state.irName = name; toast(name); renderSheet(); rerender();
+  } catch (e) { toast('Fichier illisible'); }
 }
 
 /* =========================================================
@@ -1497,7 +1501,7 @@ function ask({title, msg = '', input = null, ok = 'OK', max = 24}) {
   });
 }
 const confirmDirty = () => !state.dirty ? Promise.resolve(true)
-  : ask({title: 'Modifications non enregistrées', msg: 'Le preset en cours a été modifié. Abandonner les changements ?', ok: 'Abandonner'});
+  : ask({title: 'Abandonner les modifications ?', ok: 'Abandonner'});
 // Résolu tout de suite quand il n'y a rien à confirmer
 function selectPreset(i) {
   const go = () => { state.cur = (i + state.presets.length) % state.presets.length; loadDraft(); sendChain({cur: state.cur}); return true; };
@@ -1517,7 +1521,7 @@ document.addEventListener('click', e => {
     case 'stereo': state.stereo = t.dataset.v === '1'; send({t: 'io', inGain: state.inGain, outVol: state.outVol, stereo: state.stereo}); render(); break;
     case 'lat': { const v = +t.dataset.v; if (v === state.lat) break;
       state.lat = v; send({t: 'io', inGain: state.inGain, outVol: state.outVol, lat: v});
-      if (state.live) toast('La pédale redémarre…'); render(); break; }
+      if (state.live) toast('Redémarrage…'); render(); break; }
     case 'rec': cap.rec ? stopRec() : startRec(); break;
     case 'tuner': openTuner(); break;
     case 'sh': openSheet({kind: 'tool', k: t.dataset.k}); break;
@@ -1534,7 +1538,7 @@ document.addEventListener('click', e => {
     case 'paste': pasteImport(); break;
     case 'eng': toggleEngine(); break;
     case 'src': setSource(+t.dataset.v); break;
-    case 'keep': { const p = state.presets[state.cur]; p.fav = true; delete p.surprise; touch(p); sendLib(); render(); toast(`« ${p.name} » est gardé dans tes presets`); break; }
+    case 'keep': { const p = state.presets[state.cur]; p.fav = true; delete p.surprise; touch(p); sendLib(); render(); toast('Gardé'); break; }
     case 'unsafe': state.safe = false; send({t: 'unsafe'}); render(); break;
     case 'listen': toggleListen(); break;
     case 'bypass': state.playing = !state.playing; send({t: 'bypass', on: !state.playing}); render(); break;
@@ -1554,7 +1558,7 @@ document.addEventListener('click', e => {
       const m = type === 'split' ? split([[], []]) : mod(type);
       if (tg) find(tg.id).m.branches[tg.branch].push(m); else state.draft.push(m);
       structureChanged(); rerender(); type === 'split' ? closeSheet() : openSheet({kind: 'mod', id: m.id});
-      if (estimate(state.draft).cpu >= 95) toast('Charge estimée très haute : si le son craque, coupe un effet.');
+      if (estimate(state.draft).cpu >= 95) toast('Charge très haute');
       break;
     }
     case 'addbranch': { const s = find(id).m; s.branches.push([]); s.levels.push(80); structureChanged(); rerender(); renderSheet(); break; }
@@ -1565,15 +1569,15 @@ document.addEventListener('click', e => {
       document.getElementById('palBox').hidden = !state.showPals; break;
     case 'art': state.draftArt = t.dataset.v; refreshPochette();
       document.querySelectorAll('.arts button').forEach(b => b.classList.toggle('on', b.dataset.v === state.draftArt)); break;
-    case 'revert': ask({title: 'Annuler les modifications ?', msg: 'Le preset revient à son dernier enregistrement.', ok: 'Annuler les modifs'})
+    case 'revert': ask({title: 'Annuler les modifications ?', ok: 'Annuler'})
       .then(ok => { if (ok) { loadDraft(); sendChain({cur: state.cur}); closeSheet(); rerender(); } }); break;
     case 'pmenu': openSheet({kind: 'preset', i}); break;
     case 'share':
-      if (!atelierUrl()) { ask({title: 'Partager', msg: "La pédale ne connaît pas encore l'adresse de l'Atelier.", ok: 'Compris'}); break; }
+      if (!atelierUrl()) { ask({title: "Adresse de l'Atelier inconnue", ok: 'OK'}); break; }
       openSheet({kind: 'share', i}); break;
     case 'copylink': { const l = document.getElementById('shareBox')?.dataset.link; if (l) { copyText(l); toast('Lien copié'); } break; }
     case 'sharesys': { const l = document.getElementById('shareBox')?.dataset.link; if (!l) break;
-      if (navigator.share) navigator.share({title: 'Preset TAPE DECK', url: l}).catch(() => {}); else { copyText(l); toast('Lien copié : colle-le dans un message'); }
+      if (navigator.share) navigator.share({title: 'Preset TAPE DECK', url: l}).catch(() => {}); else { copyText(l); toast('Lien copié'); }
       break; }
     case 'ren': { const p = state.presets[i];
       ask({title: 'Renommer', input: p.name, ok: 'Renommer'}).then(name => { if (!name) return;
@@ -1586,13 +1590,13 @@ document.addEventListener('click', e => {
       delete p.surprise; touch(p);
       state.dirty = false; sendLib(); rerender(); break; }
     case 'saveas':
-      ask({title: 'Enregistrer sous', msg: 'Nom du nouveau preset :', input: (state.draftName + ' (2)').slice(0, 24), ok: 'Enregistrer'}).then(name => {
+      ask({title: 'Enregistrer sous', input: (state.draftName + ' (2)').slice(0, 24), ok: 'Enregistrer'}).then(name => {
         if (!name) return;
         name = name.slice(0, 24);
         state.presets.push({name, uid: newUid(), mod: Date.now(), base: 0, tags: [...state.draftTags], fav: false, colors: [...state.draftColors], ...(state.draftArt ? {art: state.draftArt} : {}), chain: clone(state.draft)});
         state.cur = state.presets.length - 1; state.draftName = name; state.dirty = false;
         sendLib(); sendChain({cur: state.cur}); rerender();
-        toast(`« ${name} » enregistré (n° ${state.cur + 1})`);
+        toast('Enregistré');
       }); break;
     /* Presets */
     case 'filter': state.filter = t.dataset.f; renderLib(); break;
@@ -1603,7 +1607,7 @@ document.addEventListener('click', e => {
       break;
     case 'dup': { const p = state.presets[i]; state.presets.splice(i + 1, 0, {...clone(p), name: (p.name + ' (copie)').slice(0, 24), fav: false, uid: newUid(), mod: Date.now(), base: 0});
       if (state.cur > i) state.cur++; sendLib(); closeSheet(); renderLibList(); break; }
-    case 'delp': ask({title: 'Supprimer ce preset ?', msg: `« ${state.presets[i].name} » sera effacé de la pédale.`, ok: 'Supprimer'}).then(ok => {
+    case 'delp': ask({title: `Supprimer « ${state.presets[i].name} » ?`, ok: 'Supprimer'}).then(ok => {
       if (!ok) return;
       state.presets.splice(i, 1);
       if (!state.presets.length) state.presets.push({name: 'Disque vierge', tags: [], fav: false, colors: randomPalette(), chain: []});
@@ -1666,7 +1670,6 @@ function surprise() {
     if (last && last.surprise) state.presets[state.cur] = p; else { state.presets.push(p); state.cur = state.presets.length - 1; }
     loadDraft(); sendLib(); sendChain({cur: state.cur});
     state.tab = 'play'; render(); window.scrollTo(0, 0);
-    toast(`« ${p.name} » : relance Surprise, ou garde-le avec ★`);
   });
 }
 
@@ -1734,7 +1737,7 @@ function updateTuner() {
         mark = document.getElementById('tfMark'), box = document.getElementById('tunerFs');
   if (hz > 0) { tuner.lastHz = hz; tuner.seen = performance.now(); }
   if (performance.now() - tuner.seen > 1200 || !tuner.lastHz) {
-    note.textContent = '—'; oct.textContent = ''; cents.textContent = 'Joue une corde, bien détachée';
+    note.textContent = '—'; oct.textContent = ''; cents.textContent = '';
     mark.style.left = '50%'; box.classList.remove('ok');
     document.querySelectorAll('.tf-str span').forEach(s => s.classList.remove('on')); return;
   }
@@ -1763,8 +1766,7 @@ const PSR = 48000;   // fréquence de la pédale
 const cap = {rec: false, listen: false, out: [], dry: [], frames: 0, lost: null, t0: 0, take: null, ctx: null, next: 0, gaps: 0};
 const fmtTime = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
 const recLabel = () => cap.rec ? `■ Stop · ${fmtTime(cap.frames / PSR)}` : '● Enregistrer';
-const recInfo = () => cap.rec ? `Enregistrement de la sortie et de la guitare seule${cap.gaps ? ` · ${cap.gaps} trou(s) WiFi comblé(s)` : ''}`
-  : cap.listen ? "Le son du téléphone a ≈ 0,2 s de retard : c'est pour écouter, pas pour jouer avec." : '';
+const recInfo = () => '';
 function updateTap() { send({t: 'tap', mode: cap.rec ? 2 : cap.listen ? 1 : scope.want ? 3 : 0, cid: state.cid}); }
 function updateRecUI() {
   const b = document.getElementById('recBtn'); if (b) b.textContent = recLabel();
@@ -1807,7 +1809,7 @@ function wavBlob(chunks, ch, frames) {
   return new Blob([v, ...chunks], {type: 'audio/wav'});
 }
 function startRec() {
-  if (!state.live) return toast('Disponible quand la pédale est connectée');
+  if (!state.live) return toast('Pédale non connectée');
   if (cap.take) { URL.revokeObjectURL(cap.take.out); URL.revokeObjectURL(cap.take.dry); cap.take = null; }
   Object.assign(cap, {rec: true, out: [], dry: [], frames: 0, lost: null, gaps: 0});
   updateTap(); render(); renderSheet();
@@ -1825,7 +1827,7 @@ function stopRec() {
   render(); renderSheet();
 }
 function toggleListen() {
-  if (!state.live) return toast('Disponible quand la pédale est connectée');
+  if (!state.live) return toast('Pédale non connectée');
   cap.listen = !cap.listen;
   if (cap.listen) {
     cap.ctx = cap.ctx || new (window.AudioContext || window.webkitAudioContext)();
@@ -1939,7 +1941,7 @@ function endPresetDrag() {
   state.presets.splice(to, 0, p);
   state.cur = state.presets.indexOf(curP);   // le preset joué reste le même
   sendLib(); renderLibList();
-  toast(`« ${p.name} » est maintenant le n° ${to + 1}`);
+  toast(`n° ${to + 1}`);
 }
 window.addEventListener('pointerup', endPresetDrag);
 window.addEventListener('pointercancel', endPresetDrag);
