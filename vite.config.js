@@ -14,6 +14,7 @@ const STANDALONE = [
   { url: '/pages/guitare.html', html: 'src/modules/studio/outils/guitare/guitare.html' },
   { url: '/pages/generateur-emails.html', html: 'src/modules/studio/outils/generateur-emails/generateur-emails.html' },
   { url: '/games/neuvieme-vie/', dir: 'src/modules/studio/jeux/neuvieme-vie' },
+  { url: '/pages/tapedeck/', dir: 'src/modules/studio/outils/tapedeck' },
 ]
 
 const ROOT = process.cwd()
@@ -24,7 +25,7 @@ const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
   '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav',
-  '.txt': 'text/plain; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.woff2': 'font/woff2',
 }
 
 function standalonePages() {

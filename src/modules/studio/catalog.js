@@ -140,6 +140,16 @@ export const CATALOG = [
     tags: ['Révision', 'Quiz', 'UE5'],
   },
   {
+    id: 'tapedeck',
+    cat: 'outil',
+    title: 'TAPE DECK Atelier',
+    tagline: "Prépare les sons de la pédale TAPE DECK n'importe où, même hors ligne, puis synchronise-les avec elle.",
+    icon: '📼',
+    kind: 'external',
+    href: '/pages/tapedeck/',
+    tags: ['Guitare', 'Effets', 'Hors ligne'],
+  },
+  {
     id: 'redac-emails',
     cat: 'outil',
     title: 'Premier jet',
