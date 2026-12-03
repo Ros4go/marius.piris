@@ -42,6 +42,8 @@
   /* ---------- Pochette ---------- */
   .cover{display:block;width:100%;height:100%}
   .covwrap > .art{position:absolute;inset:0}
+  .covwrap .scw{display:none}
+  .scopecv{position:absolute;inset:0;width:100%;height:100%}
   .covwrap{margin:0 -16px;aspect-ratio:1;max-height:72vh;overflow:hidden;position:relative}
   .covwrap.swap{animation:slide .45s cubic-bezier(.2,.7,.2,1)}
   @keyframes slide{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -604,9 +606,27 @@ function jazz(R, W, H, n, C, A) {
       + (A ? `<animate attributeName="r" values="${N(k * step)};${N((k + 1) * step)}" ${ANIM(4)}/>` : '') + '</circle>';
   return o + '</g>';
 }
+// Oscillo : quadrillage fixe ; sur l'écran Jouer, l'onde d'entrée (fine) et de sortie (épaisse) s'y dessinent en direct.
+// Les ondes en SVG ne servent qu'aux vignettes. Jamais choisie au hasard.
+function scopeArt(R, W, H, n, C) {
+  let o = `<g stroke="${C.im}" stroke-opacity=".45" stroke-width="2">`;
+  for (let x = 50; x < W; x += 50) o += `<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
+  for (let y = 50; y < H; y += 50) o += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
+  o += `</g><line x1="0" y1="${H * .42}" x2="${W}" y2="${H * .42}" stroke="${C.im}" stroke-width="3"/>`;
+  const wave = (f, amp, clip) => {
+    let d = '';
+    for (let x = 0; x <= W; x += 4) {
+      const t = x / W * Math.PI * 2 * f, v = Math.sin(t) + .45 * Math.sin(2 * t + 1) + .2 * Math.sin(3 * t);
+      d += (x ? 'L' : 'M') + x + ' ' + N(H * .42 - amp * (clip ? Math.tanh(v * 2.5) / Math.tanh(2.5) : v / 1.5));
+    }
+    return d;
+  };
+  return o + `<g class="scw" fill="none" stroke-linejoin="round"><path d="${wave(2.2 + R(), H * .14, false)}" stroke="${C.fg}" stroke-opacity=".6" stroke-width="3"/>`
+    + `<path d="${wave(2.2 + R(), H * .2, true)}" stroke="${C.ac}" stroke-width="8"/></g>`;
+}
 const ARTS = [['', 'Auto'], ['disque', 'Disque'], ['bandes', 'Bandes'], ['points', 'Points'], ['rayures', 'Barres'],
-  ['soleil', 'Soleil'], ['blocs', 'Blocs'], ['ondes', 'Ondes'], ['arcs', 'Arcs'], ['jazz', 'Jazz']];
-const artFn = art => art === 'jazz' ? jazz : FAMILIES.find(f => f.name === art);
+  ['soleil', 'Soleil'], ['blocs', 'Blocs'], ['ondes', 'Ondes'], ['arcs', 'Arcs'], ['jazz', 'Jazz'], ['scope', 'Oscillo']];
+const artFn = art => art === 'jazz' ? jazz : art === 'scope' ? scopeArt : FAMILIES.find(f => f.name === art);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const countFx = chain => { let n = 0; walk(chain, m => { if (m.type !== 'split') n++; }); return n; };
 // art : motif imposé ('' = choisi d'après la composition du preset)
@@ -616,7 +636,7 @@ function cover(chain, cols, anim = false, art = '') {   // image carrée ; anim�
   const C = {bg: cols[0], fg: cols[1], ac: cols[2], im: cols[3]}, W = 400, H = 400;
   const sp = chain.find(m => m.type === 'split');
   let body;
-  if (sp && sp.branches.length > 1 && fam !== jazz) {   // un split = l'image se partage en colonnes, une par chemin
+  if (sp && sp.branches.length > 1 && fam !== jazz && fam !== scopeArt) {   // un split = l'image se partage en colonnes, une par chemin
     const b = sp.branches.length, gap = 10, w = (W - gap * (b - 1)) / b;
     body = sp.branches.map((br, i) => `<svg x="${N(i * (w + gap))}" y="0" width="${N(w)}" height="${H}" viewBox="0 0 ${N(w)} ${H}">`
       + fam(rng(hashStr(s + '#' + i)), w, H, br.length + 1, C, A) + '</svg>').join('');
@@ -741,11 +761,13 @@ async function startEngine() {
     const node = new AudioWorkletNode(ctx, 'tapedeck', {numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2]});
     node.connect(ctx.destination);
     node.port.onmessage = ({data}) => {
+      if (data.t === 's') { scope.i.set(data.i); scope.o.set(data.o); scope.t = performance.now(); }
       if (data.t === 'm') onMessage({t: 'm', i: data.i, o: data.o, hz: data.hz, mem: data.mem, cpu: null, tw: 0, ov: 0});
       else if (data.t === 'error') toast(data.raw ? new TextDecoder().decode(new Uint8Array(data.raw)) : "Le moteur audio n'a pas démarré");
     };
     node.port.postMessage({wasm: await (await fetch('engine.wasm')).arrayBuffer()});
     Object.assign(eng, {ctx, node, on: true});
+    node.port.postMessage({scope: scope.want});
     engPost({t: 'io', inGain: state.inGain, outVol: state.outVol, stereo: state.stereo});
     engPost({t: 'chain', chain: state.draft}); engPost({t: 'bypass', on: !state.playing});
     engPost({t: 'drums', ...state.drums}); engPost({t: 'src', mode: eng.src});
@@ -979,7 +1001,8 @@ function renderPlay() {
   if (cov.dataset.key !== key) {   // autre pochette : on la redessine, avec le glissé si on change de preset
     const had = !!cov.dataset.key;
     cov.dataset.key = key;
-    document.getElementById('covArt').innerHTML = cover(state.draft, state.draftColors, true, state.draftArt);
+    document.getElementById('covArt').innerHTML = cover(state.draft, state.draftColors, true, state.draftArt)
+      + (state.draftArt === 'scope' ? '<canvas class="scopecv" id="scopeCv"></canvas>' : '');
     if (had) { cov.classList.remove('swap'); void cov.offsetWidth; cov.classList.add('swap'); }
   }
   document.getElementById('topline').innerHTML = `<span>PRESET ${pad(state.cur + 1)} / ${pad(state.presets.length)}${state.dirty ? ' · MODIFIÉ' : ''}</span>
@@ -1568,7 +1591,7 @@ const fmtTime = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).p
 const recLabel = () => cap.rec ? `■ Stop · ${fmtTime(cap.frames / 44100)}` : '● Enregistrer';
 const recInfo = () => cap.rec ? `Enregistrement de la sortie et de la guitare seule${cap.gaps ? ` · ${cap.gaps} trou(s) WiFi comblé(s)` : ''}`
   : cap.listen ? "Le son du téléphone a ≈ 0,2 s de retard : c'est pour écouter, pas pour jouer avec." : '';
-function updateTap() { send({t: 'tap', mode: cap.rec ? 2 : cap.listen ? 1 : 0, cid: state.cid}); }
+function updateTap() { send({t: 'tap', mode: cap.rec ? 2 : cap.listen ? 1 : scope.want ? 3 : 0, cid: state.cid}); }
 function updateRecUI() {
   const b = document.getElementById('recBtn'); if (b) b.textContent = recLabel();
   const tl = document.getElementById('recTool'); if (tl) tl.textContent = toolRecLabel();
@@ -1576,6 +1599,11 @@ function updateRecUI() {
 }
 function onAudio(buf) {
   const u8 = new Uint8Array(buf);
+  if (u8[0] === 83 && u8[1] === 67) {   // 'SC' : oscillo
+    const v = new Int8Array(buf, 2);
+    for (let i = 0; i < 256; i++) { scope.i[i] = v[2 * i] / 128; scope.o[i] = v[2 * i + 1] / 128; }
+    scope.t = performance.now(); return;
+  }
   if (u8[0] !== 80 || u8[1] !== 68) return;   // 'PD'
   const ch = u8[2], lost = new DataView(buf).getUint32(4, true), data = new Int16Array(buf, 8), n = data.length / ch | 0;
   if (cap.rec) {
@@ -1807,7 +1835,55 @@ document.addEventListener('input', e => {
    ========================================================= */
 const lv = [0, 0];
 const dbToLevel = db => Math.max(0, Math.min(1, (db + 40) / 40));   // -40 dBFS..0 dBFS
+/* ---------- Oscillo de la pochette ---------- */
+const scope = {want: false, i: new Float32Array(256), o: new Float32Array(256), t: 0, gi: .1, go: .1, di: null, do: null};
+function scopeDemand() {   // la pédale n'envoie l'onde que si la pochette Oscillo est à l'écran
+  const want = state.tab === 'play' && state.draftArt === 'scope' && !document.hidden;
+  if (want === scope.want) return;
+  scope.want = want;
+  if (ATELIER) { if (eng.node) eng.node.port.postMessage({scope: want}); }
+  else if (state.live && !cap.rec && !cap.listen) updateTap();
+}
+function drawScope() {
+  const cv = document.getElementById('scopeCv'); if (!cv) return;
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+  if (!W) return;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const now = performance.now(), live = now - scope.t < 400;
+  let I = scope.i, O = scope.o;
+  if (!live) {
+    if (!state.live && !eng.on) {   // démo : une corde pincée qui passe dans une saturation
+      const t = now / 1000, env = .25 + .75 * Math.exp(-(t % 3) * 1.4);
+      I = new Float32Array(256); O = new Float32Array(256);
+      for (let k = 0; k < 256; k++) {
+        const ph = k / 256 * Math.PI * 2 * 2.6 + t * 3, v = (Math.sin(ph) + .5 * Math.sin(2 * ph + 1) + .25 * Math.sin(3 * ph)) * .4 * env;
+        I[k] = v; O[k] = Math.tanh(v * 4) * .7;
+      }
+    } else { scope.i.forEach((v, k) => scope.i[k] = v * .85); scope.o.forEach((v, k) => scope.o[k] = v * .85); }   // plus de son : l'onde s'éteint
+  }
+  // déclenchement sur un passage par zéro montant de l'entrée : l'onde reste immobile au lieu de défiler
+  let k0 = 0;
+  for (let k = 2; k < 120; k++) if (I[k - 1] <= 0 && I[k] > 0 && I[k + 4] > I[k]) { k0 = k; break; }
+  const span = 128, peak = (a) => { let m = 0; for (let k = k0; k < k0 + span; k++) m = Math.max(m, Math.abs(a[k])); return m; };
+  const ease = (g, p) => { const t = Math.max(.02, p); return g + (t - g) * (t > g ? .5 : .08); };
+  scope.gi = ease(scope.gi, peak(I)); scope.go = ease(scope.go, peak(O));
+  const C = state.draftColors, ctx = cv.getContext('2d'), mid = H * .42;
+  ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const line = (a, g, amp, color, width, alpha) => {
+    ctx.beginPath();
+    for (let k = 0; k < span; k++) {
+      const x = k / (span - 1) * W, y = mid - a[k0 + k] / g * amp;
+      k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width * dpr * r.width / 400; ctx.stroke(); ctx.globalAlpha = 1;
+  };
+  line(I, scope.gi, H * .14, C[1], 3, .6);   // entrée : la guitare seule
+  line(O, scope.go, H * .2, C[2], 8, 1);     // sortie : après les effets
+}
+document.addEventListener('visibilitychange', scopeDemand);
+
 (function tick() {
+  scopeDemand(); drawScope();
   bars = [document.getElementById('lv0'), document.getElementById('lv1')];
   if (bars[0]) bars.forEach((b, i) => {
     if (!b) return;
