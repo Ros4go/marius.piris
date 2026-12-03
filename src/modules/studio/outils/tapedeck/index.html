@@ -1179,7 +1179,7 @@ function renderPlay() {
     </div>
     <nav class="tools">
       <button data-act="tuner">Accorder</button>
-      <button class="${d.on ? 'on' : ''}" data-act="sh" data-k="drums">${d.on ? `Rythme · ${d.bpm}` : 'Rythme'}</button>
+      <button class="${d.on ? 'on' : ''}" data-act="sh" data-k="drums">Rythme</button>
       ${ATELIER ? `<button class="${eng.on ? 'on' : ''}" data-act="sh" data-k="eng">${eng.on ? '♪ Écoute' : 'Écoute'}</button>`
         : `<button class="${busy ? 'on' : ''}" data-act="sh" data-k="rec" id="recTool">${toolRecLabel()}</button>`}
       <button data-act="sh" data-k="settings">Réglages</button>
