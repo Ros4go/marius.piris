@@ -687,7 +687,7 @@ const state = {
   cur: 0, tab: 'play', playing: true,
   draft: null, draftName: '', draftTags: [], draftColors: [], draftArt: '', dirty: false,
   sheet: null, search: '', filter: 'Tous',
-  live: false, board: '', inGain: 50, outVol: 75, stereo: false, hum: 0, lat: 1, cid: 0, irName: '', safe: false, atelier: '',
+  live: false, board: '', inGain: 50, outVol: 75, stereo: false, hum: 0, pick: 0, lat: 1, cid: 0, irName: '', safe: false, atelier: '',
   drums: {on: false, pat: 1, bpm: 100, vol: 50},
   meters: {i: -60, o: -60, cpu: null, mem: null},
 };
@@ -712,26 +712,44 @@ function send(o) {
 const sendChain = (extra = {}) => send({t: 'chain', chain: state.draft, ...extra});
 const sendLib = () => send({t: 'lib', presets: state.presets, cur: state.cur});
 const throttles = {};
-function throttled(key, fn, ms = 35) {   // limite les envois pendant qu'on fait glisser un curseur
+function throttled(key, fn, ms = 20) {   // limite les envois pendant qu'on fait glisser un curseur
   const t = throttles[key] || (throttles[key] = {last: 0, timer: null});
   const now = performance.now(); clearTimeout(t.timer);
   if (now - t.last > ms) { t.last = now; fn(); } else t.timer = setTimeout(() => { t.last = performance.now(); fn(); }, ms);
 }
 
+// Connexion à la pédale. Elle envoie ses mesures 15 fois par seconde : 3 s sans rien recevoir = connexion morte
+// (téléphone sorti de veille, WiFi perdu puis retrouvé) → on la ferme et on se reconnecte tout de suite.
+let wsSeen = 0, wsTries = 0, lastClip = -1e9;
+function wsDrop() {
+  if (!ws) return;
+  const old = ws; ws = null;
+  old.onopen = old.onmessage = old.onclose = old.onerror = null;
+  try { old.close(); } catch {}
+  state.live = false; if (cap.rec) stopRec(); cap.listen = false; render();
+  setTimeout(connect, Math.min(3000, 300 * 2 ** wsTries++));   // 0,3 s, 0,6 s, 1,2 s… 3 s au plus
+}
+setInterval(() => { if (onDevice && ws && state.live && performance.now() - wsSeen > 3000) wsDrop(); }, 1000);
+document.addEventListener('visibilitychange', () => {   // retour sur la page : on vérifie tout de suite
+  if (!document.hidden && onDevice && ws && state.live) setTimeout(() => { if (ws && performance.now() - wsSeen > 1200) wsDrop(); }, 1200);
+});
 async function connect() {
   if (!onDevice) return;
   try {
-    const r = await fetch('/api/catalog');
+    const r = await fetch('/api/catalog', {signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined});
     if (r.ok) {
       const list = await r.json(); CATALOG = {};
       list.forEach(e => CATALOG[e.type] = {name: e.name, c: e.c, cpu: e.cpu, cat: e.cat, d: e.d, p: e.p, st: !!e.st});
     }
   } catch (e) {}
   ws = new WebSocket(`ws://${location.host}/ws`);
-  ws.onopen = () => { state.live = true; render(); };
-  ws.onclose = () => { state.live = false; if (cap.rec) stopRec(); cap.listen = false; render(); setTimeout(connect, 2000); };
+  const mine = ws;
+  setTimeout(() => { if (ws === mine && mine.readyState === 0) wsDrop(); }, 4000);   // pédale éteinte ou hors de portée : on réessaie
+  ws.onopen = () => { state.live = true; wsSeen = performance.now(); wsTries = 0; render(); };
+  ws.onclose = wsDrop;
   ws.binaryType = 'arraybuffer';
   ws.onmessage = e => {
+    wsSeen = performance.now();
     if (typeof e.data !== 'string') return onAudio(e.data);   // son envoyé par la pédale
     let m; try { m = JSON.parse(e.data); } catch { return; } onMessage(m);
   };
@@ -1080,7 +1098,7 @@ function onMessage(m) {
     if (m.drums) state.drums = {...state.drums, ...m.drums};
     state.dirty = JSON.stringify(state.draft) !== JSON.stringify(p.chain);
     state.playing = !m.bypass; state.board = m.board || '';
-    state.inGain = m.inGain ?? 50; state.outVol = m.outVol ?? 75; state.stereo = !!m.stereo; state.lat = m.lat ?? 1; state.hum = m.hum || 0;
+    state.inGain = m.inGain ?? 50; state.outVol = m.outVol ?? 75; state.stereo = !!m.stereo; state.lat = m.lat ?? 1; state.hum = m.hum || 0; state.pick = m.pick || 0;
     uid = 1; state.presets.forEach(p => uid = Math.max(uid, maxId(p.chain) + 1)); uid = Math.max(uid, maxId(state.draft) + 1);
     if (state.sheet && state.sheet.kind === 'mod' && !find(state.sheet.id)) closeSheet();
     render(); renderSheet();
@@ -1090,6 +1108,7 @@ function onMessage(m) {
     if (cap.rec || cap.listen) updateTap();   // après une reconnexion
   } else if (m.t === 'm') {
     state.meters = m; updateMeters(); updateTuner();
+    if (m.clip && performance.now() - lastClip > 8000) { lastClip = performance.now(); toast('Entrée saturée'); }
     if (m.ov > 0 && performance.now() - lastOverload > 8000) {
       lastOverload = performance.now();
       toast('Processeur saturé');
@@ -1245,6 +1264,8 @@ ${drumsHTML()}`;
       <button class="${state.stereo ? 'on' : ''}" data-act="stereo" data-v="1">Stéréo</button></div></div>
     <div class="param"><div class="top"><span>Anti-ronflette</span></div><div class="seg">
       ${['Coupé', '50 Hz', '60 Hz'].map((l, i) => `<button class="${state.hum === i ? 'on' : ''}" data-act="hum" data-v="${i}">${l}</button>`).join('')}</div>
+    ${ATELIER ? '' : `</div><div class="param"><div class="top"><span>Compensation micros</span></div><div class="seg">
+      ${['Coupée', 'Simples', 'Doubles'].map((l, i) => `<button class="${state.pick === i ? 'on' : ''}" data-act="pcomp" data-v="${i}">${l}</button>`).join('')}</div>`}
 </div>
     ${ATELIER ? '' : `<div class="param"><div class="top"><span>Latence</span></div><div class="seg">
       ${[[2, 'Ultra · 1,8 ms'], [1, 'Faible · 2,8 ms'], [0, 'Sûre · 4 ms']].map(([v, l]) =>
@@ -1550,6 +1571,7 @@ document.addEventListener('click', e => {
   switch (t.dataset.act) {
     /* Jouer */
     case 'prev': case 'next': selectPreset(state.cur + (t.dataset.act === 'next' ? 1 : -1)).then(ok => ok && render()); break;
+    case 'pcomp': state.pick = +t.dataset.v; send({t: 'io', inGain: state.inGain, outVol: state.outVol, pick: state.pick}); renderSheet(); break;
     case 'hum': state.hum = +t.dataset.v; send({t: 'io', inGain: state.inGain, outVol: state.outVol, hum: state.hum}); renderSheet(); break;
     case 'stereo': state.stereo = t.dataset.v === '1'; send({t: 'io', inGain: state.inGain, outVol: state.outVol, stereo: state.stereo}); render(); renderSheet(); break;
     case 'lat': { const v = +t.dataset.v; if (v === state.lat) break;
