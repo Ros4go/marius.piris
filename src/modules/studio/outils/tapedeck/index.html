@@ -242,7 +242,7 @@
   .dlg input{width:100%;margin-top:14px;background:none;border:none;border-bottom:4px solid var(--ac);color:var(--fg);
     font:800 26px/1.2 var(--sans);letter-spacing:-.03em;padding:6px 0;outline:none}
   .dlg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
-  .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ac);color:var(--onac);font-weight:800;
+  .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ac);color:var(--onac);font-weight:800;pointer-events:none;
     padding:12px 16px;z-index:20;max-width:90%;text-align:center;display:none}
   .toast.show{display:block}
 
@@ -451,7 +451,7 @@ let CATALOG = {
 };
 const TAGS = ['Clean','Crade','Ambiance','Bizarre','Rétro'];
 // Presets d'origine (identiques au firmware) pour le mode démo
-const DEMO_LIB = {"cur": 0, "inGain": 50, "outVol": 75, "presets": [{"name": "Clean du dimanche", "colors": ["#f2ebdc", "#1c2a44", "#2f6fde", "#b9cbe8"], "tags": ["Clean"], "fav": true, "chain": [{"type": "comp", "on": true, "v": {"thresh": -30, "ratio": 3, "makeup": 6}, "id": 1}, {"type": "amp", "on": true, "v": {"type": 0, "gain": 25, "bass": 50, "mid": 45, "treble": 62, "level": 65}, "id": 2}, {"type": "cab", "on": true, "v": {"model": 0, "bright": 55}, "id": 3}, {"type": "chorus", "on": true, "v": {"rate": 0.6, "depth": 35, "mix": 28}, "id": 4}, {"type": "spring", "on": true, "v": {"decay": 45, "tone": 55, "mix": 22}, "id": 5}]}, {"name": "Ampli au casque", "colors": ["#e3b23c", "#1a1a1a", "#a3261a", "#f2d488"], "tags": ["Crade"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {"thresh": -60}, "id": 1}, {"type": "amp", "on": true, "v": {"type": 1, "gain": 60, "bass": 55, "mid": 60, "treble": 55, "level": 65}, "id": 2}, {"type": "cab", "on": true, "v": {"model": 1, "bright": 50}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 35, "mix": 15}, "id": 4}]}, {"name": "Lead qui chante", "colors": ["#1b0f0a", "#f7e9d7", "#ff6a1a", "#6b3a22"], "tags": ["Crade"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {"thresh": -60}, "id": 1}, {"type": "comp", "on": true, "v": {"thresh": -28, "ratio": 4, "makeup": 8}, "id": 2}, {"type": "amp", "on": true, "v": {"type": 2, "gain": 70, "bass": 50, "mid": 66, "treble": 52, "level": 62}, "id": 3}, {"type": "cab", "on": true, "v": {"model": 1, "bright": 45}, "id": 4}, {"type": "delay", "on": true, "v": {"time": 420, "fb": 30, "mix": 22, "tone": 45, "sync": 3}, "id": 5}, {"type": "reverb", "on": true, "v": {"size": 55, "tone": 45, "mix": 18}, "id": 6}]}, {"name": "Surf 62", "colors": ["#0e7c86", "#fffaf0", "#ffcf3f", "#7fd3d9"], "tags": ["Clean", "Rétro"], "fav": false, "chain": [{"type": "amp", "on": true, "v": {"type": 0, "gain": 35, "bass": 45, "mid": 50, "treble": 68, "level": 65}, "id": 1}, {"type": "cab", "on": true, "v": {"model": 2, "bright": 55}, "id": 2}, {"type": "trem", "on": true, "v": {"rate": 6, "depth": 45}, "id": 3}, {"type": "spring", "on": true, "v": {"decay": 75, "tone": 65, "mix": 55}, "id": 4}]}, {"name": "Wah funky", "colors": ["#1f3d2b", "#f5ecd7", "#f28c28", "#4f7d42"], "tags": ["Clean"], "fav": false, "chain": [{"type": "comp", "on": true, "v": {"thresh": -28, "ratio": 6, "makeup": 4}, "id": 1}, {"type": "wah", "on": true, "v": {"wah": 80, "level": 65}, "id": 2}, {"type": "chorus", "on": true, "v": {"mix": 25}, "id": 3}]}, {"name": "12 cordes", "colors": ["#f4e9d4", "#2a1a10", "#c0392b", "#d9a76a"], "tags": ["Clean", "Ambiance"], "fav": true, "chain": [{"type": "comp", "on": true, "v": {"thresh": -30, "ratio": 3, "makeup": 9}, "id": 1}, {"type": "multi", "on": true, "v": {"mode": 0, "voices": 4, "detune": 55, "delay": 35, "width": 85, "mix": 75}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 55, "tone": 60, "mix": 25}, "id": 3}]}, {"name": "Mur du son", "colors": ["#2a0f2f", "#ffe9f4", "#ff4fa3", "#7b3f8c"], "tags": ["Crade", "Ambiance"], "fav": false, "chain": [{"type": "gate", "on": true, "v": {"thresh": -58}, "id": 1}, {"type": "fuzz", "on": true, "v": {"fuzz": 85, "tone": 40, "level": 55}, "id": 2}, {"type": "chorus", "on": true, "v": {"rate": 0.3, "depth": 70, "mix": 50}, "id": 3}, {"type": "shimmer", "on": true, "v": {"size": 90, "shim": 35, "mix": 55}, "id": 4}]}, {"name": "Nappe à l'envers", "colors": ["#0b2a63", "#ffffff", "#f2c200", "#5f8fe0"], "tags": ["Ambiance"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {}, "id": 1}, {"type": "split", "on": true, "levels": [90, 70], "branches": [[{"type": "drive", "on": true, "v": {"drive": 20}, "id": 3}], [{"type": "octave", "on": true, "v": {"dry": 0}, "id": 4}, {"type": "reverse", "on": true, "v": {"mix": 100}, "id": 5}, {"type": "reverb", "on": true, "v": {"mix": 70}, "id": 6}]], "id": 2}, {"type": "tape", "on": true, "v": {}, "id": 7}], "art": "jazz"}, {"name": "Cathédrale", "colors": ["#1d1a2e", "#f1ead8", "#d9b25a", "#5f5492"], "tags": ["Ambiance"], "fav": false, "chain": [{"type": "comp", "on": true, "v": {"thresh": -30, "ratio": 3, "makeup": 6}, "id": 1}, {"type": "shimmer", "on": true, "v": {"size": 85, "shim": 70, "mix": 55}, "id": 2}, {"type": "delay", "on": true, "v": {"time": 450, "fb": 35, "mix": 25}, "id": 3}]}, {"name": "Sous l'eau", "colors": ["#06263a", "#d8f3ff", "#38d6c4", "#1d5b7a"], "tags": ["Ambiance"], "fav": false, "chain": [{"type": "chorus", "on": true, "v": {"rate": 0.25, "depth": 90, "mix": 70}, "id": 1}, {"type": "filter", "on": true, "v": {"mode": 0, "freq": 900, "reso": 25}, "id": 2}, {"type": "techo", "on": true, "v": {"time": 450, "fb": 45, "mix": 35, "age": 60}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 80, "tone": 35, "mix": 40}, "id": 4}]}, {"name": "Boucle + nappe", "colors": ["#3a1f14", "#f6e7d2", "#ff8a3d", "#87482a"], "tags": ["Ambiance"], "fav": false, "chain": [{"type": "looper", "on": true, "v": {"mode": 0, "level": 90}, "id": 1}, {"type": "freeze", "on": true, "v": {"state": 0, "level": 60}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 70, "mix": 35}, "id": 3}]}, {"name": "Grenouille", "colors": ["#173d16", "#eaf7cf", "#9be15d", "#3f7a2a"], "tags": ["Bizarre"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {"thresh": -55}, "id": 1}, {"type": "comp", "on": true, "v": {"thresh": -30, "ratio": 4, "makeup": 6}, "id": 2}, {"type": "frog", "on": true, "v": {"frog": 70, "dry": 0, "level": 60}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 30, "tone": 40, "mix": 12}, "id": 4}]}, {"name": "Robot qui chante", "colors": ["#101418", "#e8f0f2", "#c3f73a", "#3a4752"], "tags": ["Bizarre"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {"thresh": -55}, "id": 1}, {"type": "vocoder", "on": true, "v": {"mode": 0, "tone": 60, "mix": 90}, "id": 2}, {"type": "delay", "on": true, "v": {"time": 300, "fb": 25, "mix": 20, "tone": 55, "sync": 2}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 40, "mix": 15}, "id": 4}], "art": "scope"}, {"name": "Chorale fantôme", "colors": ["#14122b", "#efeaff", "#a78bfa", "#3b3570"], "tags": ["Bizarre", "Ambiance"], "fav": false, "chain": [{"type": "gate", "on": true, "v": {"thresh": -55}, "id": 1}, {"type": "vocoder", "on": true, "v": {"mode": 1, "tone": 45, "mix": 75}, "id": 2}, {"type": "shimmer", "on": true, "v": {"size": 85, "shim": 55, "mix": 50}, "id": 3}]}, {"name": "Chuchoteur", "colors": ["#e9e4da", "#1e1e1e", "#6d6d6d", "#bdb6a8"], "tags": ["Bizarre"], "fav": false, "chain": [{"type": "vocoder", "on": true, "v": {"mode": 2, "tone": 70, "mix": 80}, "id": 1}, {"type": "trem", "on": true, "v": {"rate": 8, "depth": 70, "sync": 5}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 70, "mix": 35}, "id": 3}, {"type": "gain", "on": true, "v": {"level": 4}, "id": 4}]}, {"name": "Talkbox", "colors": ["#ff7a1a", "#1a0e05", "#fff1c2", "#b84a00"], "tags": ["Bizarre", "Rétro"], "fav": false, "chain": [{"type": "drive", "on": true, "v": {"drive": 45, "tone": 55, "level": 60}, "id": 1}, {"type": "vowel", "on": true, "v": {"vowel": 0, "rate": 1.2, "mix": 100}, "id": 2}, {"type": "amp", "on": true, "v": {"type": 1, "gain": 40, "mid": 60, "level": 56}, "id": 3}, {"type": "cab", "on": true, "v": {"model": 0, "bright": 50}, "id": 4}, {"type": "delay", "on": true, "v": {"time": 280, "fb": 20, "mix": 15}, "id": 5}]}, {"name": "Game Boy", "colors": ["#9bbc0f", "#0f380f", "#306230", "#8bac0f"], "tags": ["Rétro", "Bizarre"], "fav": false, "chain": [{"type": "octave", "on": true, "v": {"sub": 0, "up": 70, "dry": 40}, "id": 1}, {"type": "crush", "on": true, "v": {"bits": 4, "rate": 6}, "id": 2}, {"type": "delay", "on": true, "v": {"time": 250, "fb": 35, "mix": 25, "tone": 70, "sync": 2}, "id": 3}]}, {"name": "Disque rayé", "colors": ["#efe6d2", "#2b2118", "#d1452f", "#a68c69"], "tags": ["Rétro", "Bizarre"], "fav": false, "chain": [{"type": "tape", "on": true, "v": {"wow": 70, "flutter": 40, "sat": 50}, "id": 1}, {"type": "stutter", "on": true, "v": {"len": 90, "rep": 6, "mix": 100}, "id": 2}, {"type": "crush", "on": true, "v": {"bits": 10, "rate": 2}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 45, "mix": 20}, "id": 4}]}, {"name": "Essaim d'abeilles", "colors": ["#ffd23f", "#1a1400", "#d1360f", "#e0a800"], "tags": ["Bizarre", "Crade"], "fav": false, "chain": [{"type": "gate", "on": true, "v": {"thresh": -55}, "id": 1}, {"type": "fuzz", "on": true, "v": {"fuzz": 70, "tone": 55, "level": 48}, "id": 2}, {"type": "ring", "on": true, "v": {"freq": 33, "mix": 55}, "id": 3}, {"type": "phaser", "on": true, "v": {"rate": 2.5, "depth": 80, "fb": 50, "mix": 60}, "id": 4}, {"type": "delay", "on": true, "v": {"time": 120, "fb": 40, "mix": 25}, "id": 5}]}, {"name": "Cloches du sous-sol", "colors": ["#0f2b2b", "#e9f2ea", "#b5e48c", "#2f6b62"], "tags": ["Bizarre", "Ambiance"], "fav": false, "chain": [{"type": "reso", "on": true, "v": {"note": 110, "struct": 30, "bright": 55, "damp": 60, "mix": 60}, "id": 1}, {"type": "ring", "on": true, "v": {"freq": 220, "mix": 30}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 80, "mix": 40}, "id": 3}, {"type": "gain", "on": true, "v": {"level": 3}, "id": 4}]}, {"name": "VHS 1987", "colors": ["#2b0f3a", "#fff3f8", "#ff5fa2", "#3fd0d4"], "tags": ["Rétro", "Clean"], "fav": false, "chain": [{"type": "chorus", "on": true, "v": {}, "id": 1}, {"type": "tape", "on": true, "v": {"wow": 60}, "id": 2}, {"type": "crush", "on": true, "v": {"bits": 10, "rate": 2}, "id": 3}]}]};
+const DEMO_LIB = {"cur": 0, "inGain": 50, "outVol": 75, "presets": [{"name": "Clean du dimanche", "colors": ["#f2ebdc", "#1c2a44", "#2f6fde", "#b9cbe8"], "tags": ["Clean"], "fav": true, "chain": [{"type": "comp", "on": true, "v": {"thresh": -30, "ratio": 3, "makeup": 6}, "id": 1}, {"type": "amp", "on": true, "v": {"type": 0, "gain": 25, "bass": 50, "mid": 45, "treble": 62, "level": 65}, "id": 2}, {"type": "cab", "on": true, "v": {"model": 0, "bright": 55}, "id": 3}, {"type": "chorus", "on": true, "v": {"rate": 0.6, "depth": 35, "mix": 28}, "id": 4}, {"type": "spring", "on": true, "v": {"decay": 45, "tone": 55, "mix": 22}, "id": 5}]}, {"name": "Ampli au casque", "colors": ["#e3b23c", "#1a1a1a", "#a3261a", "#f2d488"], "tags": ["Crade"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {"thresh": -60}, "id": 1}, {"type": "amp", "on": true, "v": {"type": 1, "gain": 60, "bass": 55, "mid": 60, "treble": 55, "level": 65}, "id": 2}, {"type": "cab", "on": true, "v": {"model": 1, "bright": 50}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 35, "mix": 15}, "id": 4}]}, {"name": "Lead qui chante", "colors": ["#1b0f0a", "#f7e9d7", "#ff6a1a", "#6b3a22"], "tags": ["Crade"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {"thresh": -60}, "id": 1}, {"type": "amp", "on": true, "v": {"type": 2, "gain": 74, "bass": 50, "mid": 66, "treble": 52, "level": 62}, "id": 2}, {"type": "cab", "on": true, "v": {"model": 1, "bright": 45}, "id": 3}, {"type": "delay", "on": true, "v": {"time": 420, "fb": 32, "mix": 26, "tone": 45, "sync": 3}, "id": 4}]}, {"name": "Surf 62", "colors": ["#0e7c86", "#fffaf0", "#ffcf3f", "#7fd3d9"], "tags": ["Clean", "Rétro"], "fav": false, "chain": [{"type": "amp", "on": true, "v": {"type": 0, "gain": 35, "bass": 45, "mid": 50, "treble": 68, "level": 65}, "id": 1}, {"type": "cab", "on": true, "v": {"model": 2, "bright": 55}, "id": 2}, {"type": "trem", "on": true, "v": {"rate": 6, "depth": 45}, "id": 3}, {"type": "spring", "on": true, "v": {"decay": 75, "tone": 65, "mix": 55}, "id": 4}]}, {"name": "Wah funky", "colors": ["#1f3d2b", "#f5ecd7", "#f28c28", "#4f7d42"], "tags": ["Clean"], "fav": false, "chain": [{"type": "comp", "on": true, "v": {"thresh": -28, "ratio": 6, "makeup": 4}, "id": 1}, {"type": "wah", "on": true, "v": {"wah": 80, "level": 65}, "id": 2}, {"type": "chorus", "on": true, "v": {"mix": 25}, "id": 3}]}, {"name": "12 cordes", "colors": ["#f4e9d4", "#2a1a10", "#c0392b", "#d9a76a"], "tags": ["Clean", "Ambiance"], "fav": true, "chain": [{"type": "comp", "on": true, "v": {"thresh": -30, "ratio": 3, "makeup": 9}, "id": 1}, {"type": "multi", "on": true, "v": {"mode": 0, "voices": 4, "detune": 55, "delay": 35, "width": 85, "mix": 75}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 55, "tone": 60, "mix": 25}, "id": 3}]}, {"name": "Mur du son", "colors": ["#2a0f2f", "#ffe9f4", "#ff4fa3", "#7b3f8c"], "tags": ["Crade", "Ambiance"], "fav": false, "chain": [{"type": "gate", "on": true, "v": {"thresh": -58}, "id": 1}, {"type": "fuzz", "on": true, "v": {"fuzz": 85, "tone": 40, "level": 55}, "id": 2}, {"type": "chorus", "on": true, "v": {"rate": 0.3, "depth": 70, "mix": 50}, "id": 3}, {"type": "shimmer", "on": true, "v": {"size": 90, "shim": 35, "mix": 55}, "id": 4}]}, {"name": "Nappe à l'envers", "colors": ["#0b2a63", "#ffffff", "#f2c200", "#5f8fe0"], "tags": ["Ambiance"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {}, "id": 1}, {"type": "reverse", "on": true, "v": {"mix": 85}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 75, "mix": 60}, "id": 3}, {"type": "tape", "on": true, "v": {}, "id": 4}], "art": "jazz"}, {"name": "Cathédrale", "colors": ["#1d1a2e", "#f1ead8", "#d9b25a", "#5f5492"], "tags": ["Ambiance"], "fav": false, "chain": [{"type": "comp", "on": true, "v": {"thresh": -30, "ratio": 3, "makeup": 6}, "id": 1}, {"type": "shimmer", "on": true, "v": {"size": 85, "shim": 70, "mix": 55}, "id": 2}, {"type": "delay", "on": true, "v": {"time": 450, "fb": 35, "mix": 25}, "id": 3}]}, {"name": "Sous l'eau", "colors": ["#06263a", "#d8f3ff", "#38d6c4", "#1d5b7a"], "tags": ["Ambiance"], "fav": false, "chain": [{"type": "chorus", "on": true, "v": {"rate": 0.25, "depth": 90, "mix": 70}, "id": 1}, {"type": "filter", "on": true, "v": {"mode": 0, "freq": 900, "reso": 25}, "id": 2}, {"type": "techo", "on": true, "v": {"time": 450, "fb": 45, "mix": 35, "age": 60}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 80, "tone": 35, "mix": 40}, "id": 4}]}, {"name": "Boucle + nappe", "colors": ["#3a1f14", "#f6e7d2", "#ff8a3d", "#87482a"], "tags": ["Ambiance"], "fav": false, "chain": [{"type": "looper", "on": true, "v": {"mode": 0, "level": 90}, "id": 1}, {"type": "freeze", "on": true, "v": {"state": 0, "level": 60}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 70, "mix": 35}, "id": 3}]}, {"name": "Grenouille", "colors": ["#173d16", "#eaf7cf", "#9be15d", "#3f7a2a"], "tags": ["Bizarre"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {"thresh": -55}, "id": 1}, {"type": "comp", "on": true, "v": {"thresh": -30, "ratio": 4, "makeup": 6}, "id": 2}, {"type": "frog", "on": true, "v": {"frog": 70, "dry": 0, "level": 60}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 30, "tone": 40, "mix": 12}, "id": 4}]}, {"name": "Robot qui chante", "colors": ["#101418", "#e8f0f2", "#c3f73a", "#3a4752"], "tags": ["Bizarre"], "fav": true, "chain": [{"type": "gate", "on": true, "v": {"thresh": -55}, "id": 1}, {"type": "vocoder", "on": true, "v": {"mode": 0, "tone": 60, "mix": 90}, "id": 2}, {"type": "delay", "on": true, "v": {"time": 300, "fb": 25, "mix": 20, "tone": 55, "sync": 2}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 40, "mix": 15}, "id": 4}], "art": "scope"}, {"name": "Chorale fantôme", "colors": ["#14122b", "#efeaff", "#a78bfa", "#3b3570"], "tags": ["Bizarre", "Ambiance"], "fav": false, "chain": [{"type": "gate", "on": true, "v": {"thresh": -55}, "id": 1}, {"type": "vocoder", "on": true, "v": {"mode": 1, "tone": 45, "mix": 75}, "id": 2}, {"type": "shimmer", "on": true, "v": {"size": 85, "shim": 55, "mix": 50}, "id": 3}]}, {"name": "Chuchoteur", "colors": ["#e9e4da", "#1e1e1e", "#6d6d6d", "#bdb6a8"], "tags": ["Bizarre"], "fav": false, "chain": [{"type": "vocoder", "on": true, "v": {"mode": 2, "tone": 70, "mix": 80}, "id": 1}, {"type": "trem", "on": true, "v": {"rate": 8, "depth": 70, "sync": 5}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 70, "mix": 35}, "id": 3}, {"type": "gain", "on": true, "v": {"level": 4}, "id": 4}]}, {"name": "Talkbox", "colors": ["#ff7a1a", "#1a0e05", "#fff1c2", "#b84a00"], "tags": ["Bizarre", "Rétro"], "fav": false, "chain": [{"type": "vowel", "on": true, "v": {"vowel": 0, "rate": 1.2, "mix": 100}, "id": 1}, {"type": "amp", "on": true, "v": {"type": 1, "gain": 62, "mid": 60, "level": 56}, "id": 2}, {"type": "cab", "on": true, "v": {"model": 0, "bright": 50}, "id": 3}, {"type": "delay", "on": true, "v": {"time": 280, "fb": 20, "mix": 15}, "id": 4}]}, {"name": "Game Boy", "colors": ["#9bbc0f", "#0f380f", "#306230", "#8bac0f"], "tags": ["Rétro", "Bizarre"], "fav": false, "chain": [{"type": "octave", "on": true, "v": {"sub": 0, "up": 70, "dry": 40}, "id": 1}, {"type": "crush", "on": true, "v": {"bits": 4, "rate": 6}, "id": 2}, {"type": "delay", "on": true, "v": {"time": 250, "fb": 35, "mix": 25, "tone": 70, "sync": 2}, "id": 3}]}, {"name": "Disque rayé", "colors": ["#efe6d2", "#2b2118", "#d1452f", "#a68c69"], "tags": ["Rétro", "Bizarre"], "fav": false, "chain": [{"type": "tape", "on": true, "v": {"wow": 70, "flutter": 40, "sat": 50}, "id": 1}, {"type": "stutter", "on": true, "v": {"len": 90, "rep": 6, "mix": 100}, "id": 2}, {"type": "crush", "on": true, "v": {"bits": 10, "rate": 2}, "id": 3}, {"type": "reverb", "on": true, "v": {"size": 45, "mix": 20}, "id": 4}]}, {"name": "Essaim d'abeilles", "colors": ["#ffd23f", "#1a1400", "#d1360f", "#e0a800"], "tags": ["Bizarre", "Crade"], "fav": false, "chain": [{"type": "gate", "on": true, "v": {"thresh": -55}, "id": 1}, {"type": "fuzz", "on": true, "v": {"fuzz": 70, "tone": 55, "level": 48}, "id": 2}, {"type": "ring", "on": true, "v": {"freq": 33, "mix": 55}, "id": 3}, {"type": "phaser", "on": true, "v": {"rate": 2.5, "depth": 80, "fb": 50, "mix": 60}, "id": 4}, {"type": "delay", "on": true, "v": {"time": 120, "fb": 40, "mix": 25}, "id": 5}]}, {"name": "Cloches du sous-sol", "colors": ["#0f2b2b", "#e9f2ea", "#b5e48c", "#2f6b62"], "tags": ["Bizarre", "Ambiance"], "fav": false, "chain": [{"type": "reso", "on": true, "v": {"note": 110, "struct": 30, "bright": 55, "damp": 60, "mix": 60}, "id": 1}, {"type": "ring", "on": true, "v": {"freq": 220, "mix": 30}, "id": 2}, {"type": "reverb", "on": true, "v": {"size": 80, "mix": 40}, "id": 3}, {"type": "gain", "on": true, "v": {"level": 3}, "id": 4}]}, {"name": "VHS 1987", "colors": ["#2b0f3a", "#fff3f8", "#ff5fa2", "#3fd0d4"], "tags": ["Rétro", "Clean"], "fav": false, "chain": [{"type": "chorus", "on": true, "v": {}, "id": 1}, {"type": "tape", "on": true, "v": {"wow": 60}, "id": 2}, {"type": "crush", "on": true, "v": {"bits": 10, "rate": 2}, "id": 3}]}]};
 const cats = () => { const m = new Map(); for (const [k, c] of Object.entries(CATALOG)) { if (!m.has(c.cat)) m.set(c.cat, []); m.get(c.cat).push(k); } return [...m]; };
 
 /* =========================================================
@@ -687,7 +687,7 @@ const state = {
   cur: 0, tab: 'play', playing: true,
   draft: null, draftName: '', draftTags: [], draftColors: [], draftArt: '', dirty: false,
   sheet: null, search: '', filter: 'Tous',
-  live: false, board: '', inGain: 50, outVol: 75, stereo: false, hum: 0, pick: 0, lat: 1, cid: 0, irName: '', safe: false, atelier: '',
+  live: false, board: '', inGain: 50, outVol: 75, stereo: false, hum: 0, pick: 0, lat: 1, pga: -1, cid: 0, irName: '', safe: false, atelier: '',
   drums: {on: false, pat: 1, bpm: 100, vol: 50},
   meters: {i: -60, o: -60, cpu: null, mem: null},
 };
@@ -726,7 +726,7 @@ function wsDrop() {
   const old = ws; ws = null;
   old.onopen = old.onmessage = old.onclose = old.onerror = null;
   try { old.close(); } catch {}
-  state.live = false; if (cap.rec) stopRec(); cap.listen = false; render();
+  state.live = false; if (cap.rec) stopRec(); render();   // l'écoute reprend toute seule à la reconnexion
   setTimeout(connect, Math.min(3000, 300 * 2 ** wsTries++));   // 0,3 s, 0,6 s, 1,2 s… 3 s au plus
 }
 setInterval(() => { if (onDevice && ws && state.live && performance.now() - wsSeen > 3000) wsDrop(); }, 1000);
@@ -762,7 +762,7 @@ async function connect() {
    - synchro avec la pédale par un lien (#import=…), dans les deux sens, sans rien écraser.
    ========================================================= */
 const ATELIER = !onDevice;
-const PEDAL_URL = 'http://192.168.4.1/';
+const PEDAL_URL = 'http://tapedeck.local/';
 const ATELIER_HOME = 'https://www.marius-piris.com/pages/tapedeck/';   // adresse de l'Atelier en ligne si on veut la fixer (sinon la pédale l'apprend au premier envoi)
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('tapedeck.' + k)); } catch { return null; } },
@@ -1098,7 +1098,8 @@ function onMessage(m) {
     if (m.drums) state.drums = {...state.drums, ...m.drums};
     state.dirty = JSON.stringify(state.draft) !== JSON.stringify(p.chain);
     state.playing = !m.bypass; state.board = m.board || '';
-    state.inGain = m.inGain ?? 50; state.outVol = m.outVol ?? 75; state.stereo = !!m.stereo; state.lat = m.lat ?? 1; state.hum = m.hum || 0; state.pick = m.pick || 0;
+    state.inGain = m.inGain ?? 50; state.outVol = m.outVol ?? 75; state.stereo = !!m.stereo; state.lat = m.lat ?? 1; state.hum = m.hum || 0; state.pick = m.pick || 0; state.pga = m.pga ?? -1;
+    if (m.pga !== undefined && calib.t) calib.t = 0;
     uid = 1; state.presets.forEach(p => uid = Math.max(uid, maxId(p.chain) + 1)); uid = Math.max(uid, maxId(state.draft) + 1);
     if (state.sheet && state.sheet.kind === 'mod' && !find(state.sheet.id)) closeSheet();
     render(); renderSheet();
@@ -1106,13 +1107,12 @@ function onMessage(m) {
   } else if (m.t === 'you') {
     state.cid = m.cid;
     if (cap.rec || cap.listen) updateTap();   // après une reconnexion
+    if (tuner.open) send({t: 'tune', mute: tuner.mute, on: true});
   } else if (m.t === 'm') {
     state.meters = m; updateMeters(); updateTuner();
-    if (m.clip && performance.now() - lastClip > 8000) { lastClip = performance.now(); toast('Entrée saturée'); }
-    if (m.ov > 0 && performance.now() - lastOverload > 8000) {
-      lastOverload = performance.now();
-      toast('Processeur saturé');
-    }
+    if (m.clip && performance.now() - lastClip > 30000) { lastClip = performance.now(); toast('Entrée saturée'); }
+  } else if (m.t === 'calib') {
+    calib.t = 0; renderSheet(); if (m.err) toast('Rien entendu');
   } else if (m.t === 'error') {
     toast(m.msg);
   }
@@ -1141,7 +1141,8 @@ function titleHTML(name) { const m = String(name).match(/^(.*?)([^\s']+)\s*$/); 
 const titleSize = name => name.length <= 9 ? 's1' : name.length <= 18 ? 's2' : 's3';
 function estimate(chain) {
   let cpu = 0, mem = 0;
-  walk(chain, m => { const C = CATALOG[m.type]; if (C && m.on) { cpu += C.cpu * 2; mem += {delay:20, reverb:12, reverse:25, stutter:10, chorus:2, tape:4, shimmer:16, harm:1, freeze:3, looper:35, reso:2, flanger:1, phaser:1, multi:3, techo:9, spring:1, cab:1}[m.type] || 0; } });
+  walk(chain, m => { const C = CATALOG[m.type]; if (C && m.on) { cpu += C.cpu; mem += {delay:20, reverb:12, reverse:25, stutter:10, chorus:2, tape:4, shimmer:16, harm:1, freeze:3, looper:35, reso:2, flanger:1, phaser:1, multi:3, techo:9, spring:1, cab:1}[m.type] || 0; } });
+  cpu += 6; if (cpu > 80) cpu = Math.round(cpu * .58 + 4);   // au-delà d'un cœur, la pédale répartit sur les deux
   return {cpu: Math.min(cpu, 100), mem: Math.min(mem, 100)};
 }
 function load() {   // vraies mesures si la pédale est connectée, sinon estimation
@@ -1257,6 +1258,8 @@ ${drumsHTML()}`;
     <h2>Pédale</h2>
     <div class="param"><div class="top"><span>Gain d'entrée</span><output id="out-inGain">${gainTxt()}</output></div>
       <input type="range" min="0" max="100" step="12.5" value="${state.inGain}" data-io="inGain"></div>
+    ${ATELIER ? '' : `<div class="param"><div class="top"><span>Préampli</span><output>${state.pga >= 0 ? '+' + state.pga + ' dB' : 'Auto'}</output></div>
+      <button class="act" data-act="calib" id="calibBtn" style="width:100%">${calibTxt()}</button></div>`}
     <div class="param"><div class="top"><span>Volume de sortie</span><output id="out-outVol">${state.outVol}%</output></div>
       <input type="range" min="0" max="100" value="${state.outVol}" data-io="outVol"></div>
     <div class="param"><div class="top"><span>Sortie</span></div><div class="seg">
@@ -1268,13 +1271,17 @@ ${drumsHTML()}`;
       ${['Coupée', 'Simples', 'Doubles'].map((l, i) => `<button class="${state.pick === i ? 'on' : ''}" data-act="pcomp" data-v="${i}">${l}</button>`).join('')}</div>`}
 </div>
     ${ATELIER ? '' : `<div class="param"><div class="top"><span>Latence</span></div><div class="seg">
-      ${[[2, 'Ultra · 1,8 ms'], [1, 'Faible · 2,8 ms'], [0, 'Sûre · 4 ms']].map(([v, l]) =>
+      ${[[2, 'Ultra · 1,8 ms'], [1, 'Faible · 3,2 ms'], [0, 'Sûre · 4,7 ms']].map(([v, l]) =>
         `<button class="${state.lat === v ? 'on' : ''}" data-act="lat" data-v="${v}">${l}</button>`).join('')}</div>
 </div>`}
 `;
 }
 const NOTES = ['Do','Do#','Ré','Ré#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
 // Gain affiché : coupé à 0 ; dans l'Atelier, la course est centrée sur 0 dB (−12 à +12)
+// Calibrage du préampli : on joue fort pendant 5 s
+const calib = {t: 0};
+const calibTxt = () => { if (!calib.t) return 'Calibrer'; const s = Math.ceil((calib.t + 5000 - Date.now()) / 1000); return s > 0 ? 'Joue fort · ' + s : '…'; };
+const calibTick = () => { const b = document.getElementById('calibBtn'); if (!calib.t) return; if (b) b.textContent = calibTxt(); setTimeout(calibTick, 250); };
 const gainTxt = () => { const v = state.inGain; if (v <= 0) return 'Coupé'; const db = Math.round(v * 0.24 - (ATELIER ? 12 : 0)); return (db > 0 ? '+' : '') + db + ' dB'; };
 function updateMeters() {
   const c = document.getElementById('cpuTxt'), m = document.getElementById('memTxt');
@@ -1572,6 +1579,7 @@ document.addEventListener('click', e => {
     /* Jouer */
     case 'prev': case 'next': selectPreset(state.cur + (t.dataset.act === 'next' ? 1 : -1)).then(ok => ok && render()); break;
     case 'pcomp': state.pick = +t.dataset.v; send({t: 'io', inGain: state.inGain, outVol: state.outVol, pick: state.pick}); renderSheet(); break;
+    case 'calib': if (calib.t) break; calib.t = Date.now(); send({t: 'calib'}); calibTick(); break;
     case 'hum': state.hum = +t.dataset.v; send({t: 'io', inGain: state.inGain, outVol: state.outVol, hum: state.hum}); renderSheet(); break;
     case 'stereo': state.stereo = t.dataset.v === '1'; send({t: 'io', inGain: state.inGain, outVol: state.outVol, stereo: state.stereo}); render(); renderSheet(); break;
     case 'lat': { const v = +t.dataset.v; if (v === state.lat) break;
@@ -1781,9 +1789,9 @@ function renderTuning() {
 }
 function openTuner() {
   tuner.open = true; document.getElementById('tunerFs').hidden = false; renderTuning();
-  send({t: 'tune', mute: tuner.mute}); updateTuner();
+  send({t: 'tune', mute: tuner.mute, on: true}); updateTuner();
 }
-function closeTuner() { tuner.open = false; document.getElementById('tunerFs').hidden = true; send({t: 'tune', mute: false}); }
+function closeTuner() { tuner.open = false; document.getElementById('tunerFs').hidden = true; send({t: 'tune', mute: false, on: false}); }
 function updateTuner() {
   if (!tuner.open) return;
   let hz = state.live || eng.on ? state.meters.hz : 0;
@@ -1848,10 +1856,11 @@ function onAudio(buf) {
   }
   if (cap.listen && cap.ctx) {
     const ctx = cap.ctx, b = ctx.createBuffer(2, n, PSR), L = b.getChannelData(0), R = b.getChannelData(1);
-    for (let i = 0; i < n; i++) { L[i] = data[i * ch] / 32768; R[i] = data[i * ch + 1] / 32768; }
+    for (let i = 0; i < n; i++) { L[i] = data[i * ch] / 32768; R[i] = (ch > 1 ? data[i * ch + 1] : data[i * ch]) / 32768; }
     const src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination);
     const now = ctx.currentTime;
-    if (cap.next < now + .02 || cap.next > now + .6) cap.next = now + .12;   // petite réserve contre les à-coups du WiFi
+    // Réserve de 0,3 s contre les à-coups du WiFi (l'écoute sur le téléphone est faite pour vérifier un son, pas pour jouer)
+    if (cap.next < now + .03 || cap.next > now + 1.2) cap.next = now + .3;
     src.start(cap.next); cap.next += n / PSR;
   }
 }
@@ -2037,7 +2046,7 @@ document.addEventListener('input', e => {
     state.drums.vol = +t.value; document.getElementById('out-dvol').textContent = t.value + '%';
     throttled('drums', sendDrums, 150); return;
   }
-  if (t.id === 'tfMute') { tuner.mute = t.checked; send({t: 'tune', mute: tuner.mute}); return; }
+  if (t.id === 'tfMute') { tuner.mute = t.checked; send({t: 'tune', mute: tuner.mute, on: true}); return; }
   if (t.type === 'color') { state.draftColors[+t.dataset.color] = t.value.toLowerCase(); refreshPochette(); return; }
   if (t.type !== 'range') return;
   if (t.dataset.io) {
