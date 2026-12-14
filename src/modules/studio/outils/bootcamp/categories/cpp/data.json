@@ -155,7 +155,7 @@
         "topic": "types"
       },
       {
-        "q": "Que vaut 7 / 2 si les deux nombres sont des int ?",
+        "q": "En C++, que vaut `7 / 2` quand les deux nombres sont des `int` ?",
         "choices": [
           "3.5",
           "1",
@@ -168,7 +168,7 @@
         "topic": "opérateurs"
       },
       {
-        "q": "Que vaut 17 % 5 ?",
+        "q": "En C++, que vaut l'expression `17 % 5` ?",
         "choices": [
           "12",
           "3",
@@ -181,7 +181,7 @@
         "topic": "opérateurs"
       },
       {
-        "q": "Comment tester qu'un entier n est pair ?",
+        "q": "Quelle expression teste qu'un entier `n` est pair ?",
         "choices": [
           "n / 2 == 0",
           "n % 2 == 0",
@@ -194,7 +194,7 @@
         "topic": "opérateurs"
       },
       {
-        "q": "Dans if (vie = 0), quel est le problème ?",
+        "q": "Pour tester si le joueur n'a plus de vie, on écrit `if (vie = 0)`. Quel est le problème ?",
         "choices": [
           "Il manque un point-virgule après 0",
           "Aucun, c'est la bonne façon de tester",
@@ -207,7 +207,7 @@
         "topic": "opérateurs"
       },
       {
-        "q": "Quelle valeur a la variable score après int score; (sans rien d'autre) ?",
+        "q": "Dans une fonction, on écrit `int score;` sans donner de valeur. Que contient `score` juste après ?",
         "choices": [
           "0, le C++ initialise tout à zéro",
           "Une erreur dès la compilation du fichier",
@@ -220,7 +220,7 @@
         "topic": "initialisation"
       },
       {
-        "q": "Que fait le mot-clé const devant une variable ?",
+        "q": "Que fait le mot-clé `const` placé devant la déclaration d'une variable ?",
         "choices": [
           "Il la convertit en nombre entier constant",
           "Il interdit de modifier sa valeur après l'initialisation",
@@ -233,7 +233,7 @@
         "topic": "const"
       },
       {
-        "q": "Quel est le type de x après auto x = 2.5f; ?",
+        "q": "Quel est le type de `x` après la ligne `auto x = 2.5f;` ?",
         "choices": [
           "float",
           "int",
@@ -246,7 +246,7 @@
         "topic": "auto"
       },
       {
-        "q": "Quelle différence entre float et double ?",
+        "q": "Quelle est la différence entre les types `float` et `double` ?",
         "choices": [
           "Aucune, ce sont deux noms du même type",
           "double est plus précis et prend plus de mémoire",
@@ -259,7 +259,7 @@
         "topic": "types"
       },
       {
-        "q": "Comment écrire un caractère unique (la lettre A) dans un char ?",
+        "q": "Comment écrire la lettre A pour la ranger dans une variable de type `char` ?",
         "choices": [
           "(A) entre parenthèses",
           "'A' entre apostrophes",
@@ -272,7 +272,7 @@
         "topic": "types"
       },
       {
-        "q": "Les variables vie et Vie sont-elles la même variable ?",
+        "q": "Dans un même programme, les noms `vie` et `Vie` désignent-ils la même variable ?",
         "choices": [
           "Non, et le second nom est interdit",
           "Oui, mais seulement pour les int",
@@ -311,7 +311,7 @@
         "topic": "compilation"
       },
       {
-        "q": "int x = 5; int y = x++; Que valent x et y ?",
+        "q": "Voici le code :\n```\nint x = 5;\nint y = x++;\n```\nQue valent `x` et `y` après ces deux lignes ?",
         "choices": [
           "x vaut 6, y vaut 6",
           "x vaut 5, y vaut 5",
@@ -324,7 +324,7 @@
         "topic": "opérateurs"
       },
       {
-        "q": "Que vaut l'expression (3 > 2) && (1 > 4) ?",
+        "q": "Que vaut l'expression `(3 > 2) && (1 > 4)` ?",
         "choices": [
           "1",
           "Une erreur de compilation",
@@ -337,7 +337,7 @@
         "topic": "opérateurs"
       },
       {
-        "q": "Quelle ligne lit un nombre tapé au clavier dans age ?",
+        "q": "Quelle ligne lit un nombre tapé au clavier et le range dans la variable `age` ?",
         "choices": [
           "age = std::read();",
           "std::cin >> age;",
@@ -350,7 +350,7 @@
         "topic": "entrées"
       },
       {
-        "q": "Que donne int r = 10 / 4.0f; ?",
+        "q": "Que contient `r` après la ligne `int r = 10 / 4.0f;` ?",
         "choices": [
           "2.5, le int s'adapte à la valeur",
           "Une erreur de compilation, types différents",
@@ -363,7 +363,7 @@
         "topic": "types"
       },
       {
-        "q": "À quoi sert std:: devant cout ?",
+        "q": "À quoi sert le préfixe `std::` dans `std::cout` ?",
         "choices": [
           "À déclarer cout comme une nouvelle variable",
           "À rendre cout plus rapide à exécuter",
@@ -521,7 +521,7 @@
     ],
     "quiz": [
       {
-        "q": "Dans une chaîne if / else if / else, combien de blocs s'exécutent au plus ?",
+        "q": "Dans une chaîne `if` / `else if` / `else`, combien de blocs s'exécutent au plus ?",
         "choices": [
           "Un seul, le premier dont la condition est vraie",
           "Toujours le dernier",
@@ -534,7 +534,7 @@
         "topic": "if"
       },
       {
-        "q": "vie vaut 10. if (vie < 50) affiche A ; else if (vie < 20) affiche B. Qu'est-ce qui s'affiche ?",
+        "q": "La variable `vie` vaut 10. Voici le code :\n```\nif (vie < 50)\n    std::cout << \"A\";\nelse if (vie < 20)\n    std::cout << \"B\";\n```\nQu'est-ce qui s'affiche ?",
         "choices": [
           "B seulement",
           "A puis B",
@@ -547,7 +547,7 @@
         "topic": "if"
       },
       {
-        "q": "Que vaut x après int x = (5 > 3) ? 10 : 20; ?",
+        "q": "Que vaut `x` après la ligne `int x = (5 > 3) ? 10 : 20;` ?",
         "choices": [
           "true",
           "10",
@@ -560,7 +560,7 @@
         "topic": "if"
       },
       {
-        "q": "Dans un switch, que se passe-t-il si on oublie break à la fin d'un case ?",
+        "q": "Dans un `switch`, que se passe-t-il si on oublie le `break` à la fin d'un `case` ?",
         "choices": [
           "Le programme s'arrête",
           "L'exécution continue dans le case suivant",
@@ -573,7 +573,7 @@
         "topic": "switch"
       },
       {
-        "q": "Sur quoi ne peut-on pas faire un switch ?",
+        "q": "Sur quel type de valeur ne peut-on pas faire un `switch` ?",
         "choices": [
           "Un int",
           "Un char",
@@ -586,7 +586,7 @@
         "topic": "switch"
       },
       {
-        "q": "À quoi sert default dans un switch ?",
+        "q": "À quoi sert `default` dans un `switch` ?",
         "choices": [
           "À répéter le switch",
           "À traiter toutes les valeurs qu'aucun case ne prévoit",
@@ -599,7 +599,7 @@
         "topic": "switch"
       },
       {
-        "q": "Une variable déclarée à l'intérieur d'un bloc if est-elle utilisable après ce bloc ?",
+        "q": "Une variable déclarée à l'intérieur du bloc d'un `if` est-elle utilisable après ce bloc ?",
         "choices": [
           "Oui, mais seulement en lecture",
           "Oui, partout dans le fichier",
@@ -612,7 +612,7 @@
         "topic": "portée"
       },
       {
-        "q": "Combien de fois s'exécute le bloc de while (false) { … } ?",
+        "q": "Combien de fois s'exécute le bloc de la boucle `while (false) { … }` ?",
         "choices": [
           "1 fois",
           "À l'infini",
@@ -625,7 +625,7 @@
         "topic": "boucles"
       },
       {
-        "q": "Quelle boucle exécute son bloc au moins une fois ?",
+        "q": "Quelle boucle exécute son bloc au moins une fois, même si sa condition est fausse dès le départ ?",
         "choices": [
           "while",
           "do … while",
@@ -638,7 +638,7 @@
         "topic": "boucles"
       },
       {
-        "q": "Combien de tours fait for (int i = 0; i < 10; i++) ?",
+        "q": "Combien de tours fait la boucle `for (int i = 0; i < 10; i++)` ?",
         "choices": [
           "10",
           "11",
@@ -651,7 +651,7 @@
         "topic": "for"
       },
       {
-        "q": "Combien de tours fait for (int i = 1; i <= 10; i += 2) ?",
+        "q": "Combien de tours fait la boucle `for (int i = 1; i <= 10; i += 2)` ?",
         "choices": [
           "6",
           "4",
@@ -664,7 +664,7 @@
         "topic": "for"
       },
       {
-        "q": "Pourquoi while (vie > 0) { std::cout << vie; } est-il dangereux ?",
+        "q": "Voici une boucle :\n```\nwhile (vie > 0)\n{\n    std::cout << vie;\n}\n```\nPourquoi est-elle dangereuse ?",
         "choices": [
           "La condition d'un while doit être un int",
           "while n'accepte pas de comparaison",
@@ -677,7 +677,7 @@
         "topic": "boucles"
       },
       {
-        "q": "Que fait break dans une boucle ?",
+        "q": "Que fait l'instruction `break` dans une boucle ?",
         "choices": [
           "Il passe au tour suivant",
           "Il recommence la boucle à zéro",
@@ -690,7 +690,7 @@
         "topic": "break"
       },
       {
-        "q": "Que fait continue dans une boucle for ?",
+        "q": "Que fait l'instruction `continue` dans une boucle `for` ?",
         "choices": [
           "Il répète le même tour une fois",
           "Il saute la fin du tour et passe au suivant",
@@ -703,7 +703,7 @@
         "topic": "break"
       },
       {
-        "q": "int t[5]; Quel est l'indice de la dernière case ?",
+        "q": "On déclare le tableau `int t[5];`. Quel est l'indice de sa dernière case ?",
         "choices": [
           "5",
           "6",
@@ -716,7 +716,7 @@
         "topic": "tableaux"
       },
       {
-        "q": "Que se passe-t-il si on écrit dans t[10] alors que t a 5 cases ?",
+        "q": "Le tableau `t` est déclaré avec `int t[5];`, il a donc 5 cases. Que se passe-t-il si on écrit dans `t[10]` ?",
         "choices": [
           "Une exception claire est levée",
           "Comportement indéfini : on écrase la mémoire voisine",
@@ -729,7 +729,7 @@
         "topic": "tableaux"
       },
       {
-        "q": "Que fait for (int s : scores) { … } ?",
+        "q": "La variable `scores` est un tableau d'entiers. Que fait la boucle `for (int s : scores) { … }` ?",
         "choices": [
           "Il parcourt chaque valeur du tableau scores",
           "Il crée un tableau vide",
@@ -742,7 +742,7 @@
         "topic": "tableaux"
       },
       {
-        "q": "Peut-on changer la taille d'un tableau int t[5] pendant l'exécution ?",
+        "q": "Peut-on changer la taille d'un tableau déclaré avec `int t[5];` pendant l'exécution du programme ?",
         "choices": [
           "Oui, avec t.resize()",
           "Oui, en écrivant dans t[5]",
@@ -755,7 +755,7 @@
         "topic": "tableaux"
       },
       {
-        "q": "Quelle est l'erreur dans for (int i = 0; i <= 5; i++) t[i] = 0; avec int t[5] ?",
+        "q": "Le tableau `t` est déclaré avec `int t[5];`. Voici une boucle :\n```\nfor (int i = 0; i <= 5; i++)\n    t[i] = 0;\n```\nQuelle est l'erreur ?",
         "choices": [
           "Aucune erreur, le code est correct",
           "Le dernier tour écrit hors du tableau",
@@ -768,7 +768,7 @@
         "topic": "tableaux"
       },
       {
-        "q": "Dans un while, pourquoi un continue placé avant i++ peut-il bloquer le programme ?",
+        "q": "Une boucle `while` fait avancer son compteur avec `i++` à la fin de son bloc. Pourquoi un `continue` placé avant ce `i++` peut-il bloquer le programme ?",
         "choices": [
           "continue sort de la boucle sans finir",
           "continue est interdit dans un while",
@@ -946,7 +946,7 @@
     ],
     "quiz": [
       {
-        "q": "Dans int CalculerDegats(int force, int bonus), que désigne le premier int ?",
+        "q": "Voici l'en-tête d'une fonction : `int CalculerDegats(int force, int bonus)`. Que désigne le premier `int`, celui placé avant le nom ?",
         "choices": [
           "Le type de la valeur renvoyée",
           "Le type du tout premier paramètre",
@@ -972,7 +972,7 @@
         "topic": "void"
       },
       {
-        "q": "Que se passe-t-il quand une fonction exécute return ?",
+        "q": "Que se passe-t-il quand une fonction exécute une instruction `return` ?",
         "choices": [
           "Elle recommence depuis le début",
           "Elle renvoie la valeur et s'arrête aussitôt",
@@ -985,7 +985,7 @@
         "topic": "return"
       },
       {
-        "q": "Comment appeler la fonction int Carre(int x) et ranger le résultat pour x = 4 ?",
+        "q": "Comment appeler la fonction `int Carre(int x)` avec la valeur 4 et ranger le résultat dans une variable ?",
         "choices": [
           "int r = int Carre(4);",
           "int r = Carre(4);",
@@ -998,7 +998,7 @@
         "topic": "appel"
       },
       {
-        "q": "void Soigner(int vie) { vie += 20; } On appelle Soigner(v) avec v = 50. Que vaut v ensuite ?",
+        "q": "Voici une fonction :\n```\nvoid Soigner(int vie) { vie += 20; }\n```\nLa variable `v` vaut 50 et on appelle `Soigner(v);`. Que vaut `v` après l'appel ?",
         "choices": [
           "Une valeur indéterminée",
           "50",
@@ -1011,7 +1011,7 @@
         "topic": "valeur"
       },
       {
-        "q": "void Soigner(int& vie) { vie += 20; } On appelle Soigner(v) avec v = 50. Que vaut v ensuite ?",
+        "q": "Voici une fonction :\n```\nvoid Soigner(int& vie) { vie += 20; }\n```\nLa variable `v` vaut 50 et on appelle `Soigner(v);`. Que vaut `v` après l'appel ?",
         "choices": [
           "Le code ne compile pas",
           "70",
@@ -1024,7 +1024,7 @@
         "topic": "référence"
       },
       {
-        "q": "Pourquoi le compilateur signale-t-il « identificateur non déclaré » sur un appel à une fonction définie plus bas ?",
+        "q": "Dans un fichier `.cpp`, `main` appelle une fonction définie plus bas dans le même fichier, sans prototype au-dessus. Pourquoi le compilateur signale-t-il « identificateur non déclaré » ?",
         "choices": [
           "Les fonctions doivent être triées par ordre alphabétique",
           "Il lit de haut en bas et ne la connaît pas encore",
@@ -1037,7 +1037,7 @@
         "topic": "prototype"
       },
       {
-        "q": "Laquelle de ces lignes est un prototype valide ?",
+        "q": "Laquelle de ces lignes est un prototype (une déclaration de fonction) valide ?",
         "choices": [
           "float Distance(float a, float b) {}",
           "Distance(float a, float b);",
@@ -1050,7 +1050,7 @@
         "topic": "prototype"
       },
       {
-        "q": "Une fonction déclare int compteur = 0; puis fait compteur++. On l'appelle trois fois. Que vaut compteur au début du troisième appel ?",
+        "q": "Une fonction déclare la variable locale `int compteur = 0;` puis exécute `compteur++;`. On appelle cette fonction trois fois. Que vaut `compteur` au début du troisième appel ?",
         "choices": [
           "3, un par appel",
           "2, elle garde la valeur précédente",
@@ -1063,7 +1063,7 @@
         "topic": "portée"
       },
       {
-        "q": "Dans main, on a int score = 0;. Une autre fonction écrit score += 10; sans paramètre. Que se passe-t-il ?",
+        "q": "Dans `main`, on déclare `int score = 0;`. Une autre fonction, qui ne reçoit aucun paramètre, contient la ligne `score += 10;`. Que se passe-t-il ?",
         "choices": [
           "Erreur de compilation : score y est inconnue",
           "Le programme plante à l'exécution",
@@ -1076,7 +1076,7 @@
         "topic": "portée"
       },
       {
-        "q": "Peut-on définir void Afficher(int n) et void Afficher(float f) dans le même programme ?",
+        "q": "Peut-on définir les deux fonctions `void Afficher(int n)` et `void Afficher(float f)` dans le même programme ?",
         "choices": [
           "Oui, c'est une surcharge : les paramètres diffèrent",
           "Non, sauf si leurs types de retour diffèrent",
@@ -1089,7 +1089,7 @@
         "topic": "surcharge"
       },
       {
-        "q": "Pourquoi int Valeur(int x); et float Valeur(int x); ne peuvent-elles pas coexister ?",
+        "q": "Pourquoi les deux fonctions `int Valeur(int x);` et `float Valeur(int x);` ne peuvent-elles pas exister dans le même programme ?",
         "choices": [
           "Le nom Valeur est réservé",
           "Elles ne diffèrent que par le type de retour",
@@ -1102,7 +1102,7 @@
         "topic": "surcharge"
       },
       {
-        "q": "Avec void Attaquer(int degats, bool critique = false);, que vaut critique lors de l'appel Attaquer(15); ?",
+        "q": "Une fonction est déclarée ainsi : `void Attaquer(int degats, bool critique = false);`. Que vaut `critique` lors de l'appel `Attaquer(15);` ?",
         "choices": [
           "true",
           "15",
@@ -1115,7 +1115,7 @@
         "topic": "défaut"
       },
       {
-        "q": "Quelle déclaration est refusée par le compilateur ?",
+        "q": "Laquelle de ces déclarations de fonction est refusée par le compilateur ?",
         "choices": [
           "void Tirer(int force, int angle = 45);",
           "void Tirer(int force = 10, int angle);",
@@ -1128,7 +1128,7 @@
         "topic": "défaut"
       },
       {
-        "q": "Quelle est la meilleure façon de passer un long std::string qu'une fonction doit seulement lire ?",
+        "q": "Une fonction doit seulement lire un long texte de type `std::string`, sans le modifier. Quelle est la meilleure façon de déclarer ce paramètre ?",
         "choices": [
           "std::string texte",
           "const std::string texte",
@@ -1141,7 +1141,7 @@
         "topic": "const&"
       },
       {
-        "q": "Pour un simple int que la fonction ne fait que lire, quel passage est le plus adapté ?",
+        "q": "Une fonction doit seulement lire un simple `int`, sans le modifier. Quel passage de paramètre est le plus adapté ?",
         "choices": [
           "Par référence constante : const int& n",
           "Par référence : int& n",
@@ -1154,7 +1154,7 @@
         "topic": "valeur"
       },
       {
-        "q": "Avec void Doubler(int& x);, pourquoi l'appel Doubler(5); ne compile-t-il pas ?",
+        "q": "Une fonction est déclarée ainsi : `void Doubler(int& x);`. Pourquoi l'appel `Doubler(5);` ne compile-t-il pas ?",
         "choices": [
           "Il manque un return dans la fonction Doubler",
           "Un int& doit désigner une variable",
@@ -1167,7 +1167,7 @@
         "topic": "référence"
       },
       {
-        "q": "void Saluer(const std::string& nom) { nom = \"Bob\"; } Que se passe-t-il ?",
+        "q": "Voici une fonction :\n```\nvoid Saluer(const std::string& nom)\n{\n    nom = \"Bob\";\n}\n```\nQue se passe-t-il ?",
         "choices": [
           "Le texte de l'appelant devient Bob",
           "Seule une copie locale de nom devient Bob",
@@ -1206,7 +1206,7 @@
         "topic": "récursion"
       },
       {
-        "q": "int F(int n) { if (n <= 1) return 1; return n * F(n - 1); } Que renvoie F(4) ?",
+        "q": "Voici une fonction récursive :\n```\nint F(int n)\n{\n    if (n <= 1) return 1;\n    return n * F(n - 1);\n}\n```\nQue renvoie l'appel `F(4)` ?",
         "choices": [
           "4",
           "24",
@@ -1232,7 +1232,7 @@
         "topic": "récursion"
       },
       {
-        "q": "int Signe(int x) { if (x > 0) return 1; if (x < 0) return -1; } Quel est le problème ?",
+        "q": "Voici une fonction :\n```\nint Signe(int x)\n{\n    if (x > 0) return 1;\n    if (x < 0) return -1;\n}\n```\nQuel est le problème de cette fonction ?",
         "choices": [
           "Rien n'est renvoyé quand x vaut 0",
           "Une fonction ne peut avoir qu'un seul return",
@@ -1449,7 +1449,7 @@
         "topic": "pile"
       },
       {
-        "q": "int vie = 100; Que donne l'expression &vie ?",
+        "q": "On déclare `int vie = 100;`. Que donne l'expression `&vie` ?",
         "choices": [
           "La taille de vie en octets",
           "Une référence vers 100",
@@ -1462,7 +1462,7 @@
         "topic": "adresse"
       },
       {
-        "q": "int vie = 100; int* p = &vie; *p = 40; Que vaut vie ?",
+        "q": "Voici le code :\n```\nint vie = 100;\nint* p = &vie;\n*p = 40;\n```\nQue vaut `vie` après ces trois lignes ?",
         "choices": [
           "100",
           "Le code ne compile pas",
@@ -1488,7 +1488,7 @@
         "topic": "pointeur"
       },
       {
-        "q": "Avec Ennemi* p = &gobelin;, comment lire le champ vie de gobelin à travers p ?",
+        "q": "L'objet `gobelin` est de type `Ennemi`, qui a un champ `vie`. On écrit `Ennemi* p = &gobelin;`. Comment lire le champ `vie` de `gobelin` à travers le pointeur `p` ?",
         "choices": [
           "&p.vie",
           "p.vie",
@@ -1501,7 +1501,7 @@
         "topic": "->"
       },
       {
-        "q": "Que se passe-t-il si on fait p->vie alors que p vaut nullptr ?",
+        "q": "Le pointeur `p`, de type `Ennemi*`, vaut `nullptr`. Que se passe-t-il si on exécute `p->vie` ?",
         "choices": [
           "L'instruction est simplement ignorée, sans risque",
           "Le compilateur refuse la ligne",
@@ -1514,7 +1514,7 @@
         "topic": "nullptr"
       },
       {
-        "q": "Pourquoi int* p; (sans initialisation) est-il plus dangereux que int* p = nullptr; ?",
+        "q": "Pourquoi un pointeur déclaré sans valeur, `int* p;`, est-il plus dangereux qu'un pointeur déclaré avec `int* p = nullptr;` ?",
         "choices": [
           "Il occupe deux fois plus de mémoire",
           "Son adresse est aléatoire et indétectable",
@@ -1527,7 +1527,7 @@
         "topic": "nullptr"
       },
       {
-        "q": "int a = 1, b = 2; int& r = a; r = b; Que se passe-t-il ?",
+        "q": "Voici le code :\n```\nint a = 1, b = 2;\nint& r = a;\nr = b;\n```\nQue se passe-t-il à la dernière ligne ?",
         "choices": [
           "r désigne maintenant b",
           "b prend la valeur 1",
@@ -1540,7 +1540,7 @@
         "topic": "référence"
       },
       {
-        "q": "Quelle déclaration ne compile pas ?",
+        "q": "Laquelle de ces déclarations de variable ne compile pas ?",
         "choices": [
           "const int& r = 5;",
           "int* p = nullptr;",
@@ -1566,7 +1566,7 @@
         "topic": "référence"
       },
       {
-        "q": "Que renvoie new Ennemi{\"Orc\", 50} ?",
+        "q": "Que renvoie l'expression `new Ennemi{\"Orc\", 50}` ?",
         "choices": [
           "Une référence vers l'objet créé sur le tas",
           "Un pointeur vers l'objet créé sur le tas",
@@ -1579,7 +1579,7 @@
         "topic": "new"
       },
       {
-        "q": "Comment libérer correctement int* t = new int[100]; ?",
+        "q": "Un tableau a été créé avec `int* t = new int[100];`. Comment le libérer correctement ?",
         "choices": [
           "free t;",
           "t = nullptr;",
@@ -1592,7 +1592,7 @@
         "topic": "delete"
       },
       {
-        "q": "Le C++ standard libère-t-il tout seul les objets créés avec new ?",
+        "q": "Le C++ standard libère-t-il tout seul les objets créés avec `new` ?",
         "choices": [
           "Oui, grâce à son ramasse-miettes",
           "Oui, à la fin de la fonction",
@@ -1605,7 +1605,7 @@
         "topic": "delete"
       },
       {
-        "q": "Ennemi* e = new Ennemi{\"A\", 10}; e = new Ennemi{\"B\", 10}; Quel est le problème ?",
+        "q": "Voici le code :\n```\nEnnemi* e = new Ennemi{\"A\", 10};\ne = new Ennemi{\"B\", 10};\n```\nQuel est le problème ?",
         "choices": [
           "A est détruit automatiquement, aucun souci",
           "Le second new provoque un stack overflow",
@@ -1618,7 +1618,7 @@
         "topic": "fuite"
       },
       {
-        "q": "int* Creer() { int x = 5; return &x; } Pourquoi est-ce un bug ?",
+        "q": "Voici une fonction :\n```\nint* Creer()\n{\n    int x = 5;\n    return &x;\n}\n```\nPourquoi est-ce un bug ?",
         "choices": [
           "5 doit être alloué avec new[]",
           "On ne peut pas renvoyer un pointeur",
@@ -1631,7 +1631,7 @@
         "topic": "dangling"
       },
       {
-        "q": "Après delete p;, que contient encore p ?",
+        "q": "Après l'instruction `delete p;`, que contient encore le pointeur `p` ?",
         "choices": [
           "nullptr, car delete le remet à zéro tout seul",
           "Une copie de l'objet détruit",
@@ -1644,7 +1644,7 @@
         "topic": "dangling"
       },
       {
-        "q": "Avec const int* p = &x;, quelle instruction est refusée ?",
+        "q": "On a deux variables `int x` et `int y`, et le pointeur `const int* p = &x;`. Quelle instruction est refusée par le compilateur ?",
         "choices": [
           "*p = 5;",
           "int v = *p;",
@@ -1657,7 +1657,7 @@
         "topic": "const"
       },
       {
-        "q": "Avec int* const p = &x;, quelle instruction est refusée ?",
+        "q": "On a deux variables `int x` et `int y`, et le pointeur `int* const p = &x;`. Quelle instruction est refusée par le compilateur ?",
         "choices": [
           "int v = *p;",
           "*p = 5;",
@@ -1670,7 +1670,7 @@
         "topic": "const"
       },
       {
-        "q": "Pourquoi ne peut-on pas copier un std::unique_ptr ?",
+        "q": "Pourquoi ne peut-on pas copier un `std::unique_ptr` ?",
         "choices": [
           "Il doit rester l'unique propriétaire de l'objet",
           "Parce qu'il est stocké sur la pile",
@@ -1683,7 +1683,7 @@
         "topic": "smart"
       },
       {
-        "q": "Quand l'objet géré par des std::shared_ptr est-il détruit ?",
+        "q": "Quand un objet géré par des `std::shared_ptr` est-il détruit ?",
         "choices": [
           "Quand le dernier shared_ptr qui le possède disparaît",
           "À la fin de la fonction qui l'a créé",
@@ -1696,7 +1696,7 @@
         "topic": "smart"
       },
       {
-        "q": "Quelle est la façon recommandée de créer un std::unique_ptr<Ennemi> ?",
+        "q": "Quelle est la façon recommandée de créer un `std::unique_ptr<Ennemi>` ?",
         "choices": [
           "std::unique_ptr<Ennemi>::create()",
           "std::make_shared<Ennemi>(...)",
@@ -1897,7 +1897,7 @@
         "topic": "classe"
       },
       {
-        "q": "Quelle est la seule différence entre struct et class en C++ ?",
+        "q": "Quelle est la seule différence entre `struct` et `class` en C++ ?",
         "choices": [
           "Une class ne peut pas contenir de variables",
           "Une struct est toujours créée sur la pile",
@@ -1910,7 +1910,7 @@
         "topic": "struct"
       },
       {
-        "q": "class Player { int Gold; }; Que se passe-t-il avec Player P; P.Gold = 10; écrit en dehors de la classe ?",
+        "q": "Voici une classe :\n```\nclass Player\n{\n    int Gold;\n};\n```\nEn dehors de la classe, on écrit `Player P;` puis `P.Gold = 10;`. Que se passe-t-il ?",
         "choices": [
           "Ça compile, mais Gold reste à 0",
           "Erreur de compilation : Gold est privé",
@@ -1923,7 +1923,7 @@
         "topic": "struct"
       },
       {
-        "q": "Quel est le principal intérêt de mettre une variable en private et de passer par un setter ?",
+        "q": "Quel est le principal intérêt de mettre une variable membre en `private` et de la modifier par un setter (une méthode comme `SetHealth`) ?",
         "choices": [
           "La variable prend moins de place en mémoire",
           "La variable devient totalement impossible à modifier de l'extérieur",
@@ -1962,7 +1962,7 @@
         "topic": "constructeur"
       },
       {
-        "q": "Comment s'appelle le destructeur de la classe Weapon ?",
+        "q": "Comment s'appelle le destructeur de la classe `Weapon` ?",
         "choices": [
           "~Weapon()",
           "Weapon::Destroy()",
@@ -1975,7 +1975,7 @@
         "topic": "destructeur"
       },
       {
-        "q": "Un objet Level est déclaré dans le bloc d'un if (sur la pile). Quand son destructeur est-il appelé ?",
+        "q": "Un objet de la classe `Level` est déclaré (sur la pile) à l'intérieur du bloc d'un `if`. Quand son destructeur est-il appelé ?",
         "choices": [
           "À l'accolade fermante du bloc",
           "À la fin du programme seulement",
@@ -1988,7 +1988,7 @@
         "topic": "destructeur"
       },
       {
-        "q": "Dans Enemy() : Health(100), Speed(3.0f) {}, comment s'appelle la partie après les deux-points ?",
+        "q": "Voici le constructeur de la classe `Enemy` :\n```\nEnemy() : Health(100), Speed(3.0f) {}\n```\nComment s'appelle la partie située entre les deux-points et les accolades ?",
         "choices": [
           "L'héritage de l'ennemi",
           "La liste des paramètres du constructeur",
@@ -2001,7 +2001,7 @@
         "topic": "constructeur"
       },
       {
-        "q": "Une classe Enemy n'a qu'un constructeur : Enemy(int Health). Que donne Enemy E; ?",
+        "q": "La classe `Enemy` n'a qu'un seul constructeur, `Enemy(int Health)`. Que se passe-t-il si on écrit `Enemy E;` ?",
         "choices": [
           "E est créé avec Health à 0",
           "Erreur : plus de constructeur par défaut",
@@ -2027,7 +2027,7 @@
         "topic": "constructeur"
       },
       {
-        "q": "Que désigne this dans une méthode ?",
+        "q": "Que désigne le mot-clé `this` à l'intérieur d'une méthode ?",
         "choices": [
           "Une copie de l'objet courant, créée à chaque appel",
           "Un pointeur vers l'objet qui reçoit l'appel",
@@ -2040,7 +2040,7 @@
         "topic": "this"
       },
       {
-        "q": "void SetHealth(int Health) { Health = Health; } : pourquoi le membre ne change-t-il pas ?",
+        "q": "Une classe a un membre `Health` et ce setter :\n```\nvoid SetHealth(int Health) { Health = Health; }\n```\nPourquoi le membre `Health` ne change-t-il pas ?",
         "choices": [
           "Health désigne le paramètre, pas le membre",
           "Il faut un return à la fin du setter",
@@ -2053,7 +2053,7 @@
         "topic": "this"
       },
       {
-        "q": "Que promet le const dans int GetHealth() const ?",
+        "q": "Que promet le `const` placé à la fin de la méthode `int GetHealth() const` ?",
         "choices": [
           "La méthode ne peut être appelée qu'une seule fois",
           "La méthode s'exécute à la compilation",
@@ -2066,7 +2066,7 @@
         "topic": "const"
       },
       {
-        "q": "On reçoit const Player& P. Quel appel est refusé par le compilateur ?",
+        "q": "Une fonction reçoit un paramètre `const Player& P`. Lequel de ces usages de `P`, dans cette fonction, est refusé par le compilateur ?",
         "choices": [
           "Passer P à une fonction qui prend const Player&",
           "Lire P dans un if pour le comparer",
@@ -2079,7 +2079,7 @@
         "topic": "const"
       },
       {
-        "q": "Un membre déclaré static int Count dans la classe Enemy, c'est :",
+        "q": "Dans la classe `Enemy`, on déclare le membre `static int Count;`. Qu'est-ce que ce membre ?",
         "choices": [
           "Un compteur dont la valeur ne change jamais",
           "Un compteur visible seulement dans le constructeur",
@@ -2092,7 +2092,7 @@
         "topic": "static"
       },
       {
-        "q": "Pourquoi une méthode static ne peut-elle pas lire le membre Health (non static) ?",
+        "q": "Pourquoi une méthode `static` d'une classe ne peut-elle pas lire le membre `Health`, qui n'est pas `static` ?",
         "choices": [
           "Les méthodes static sont toujours const",
           "Elle ne peut lire que des variables locales",
@@ -2105,7 +2105,7 @@
         "topic": "static"
       },
       {
-        "q": "Quel est l'intérêt d'une enum pour l'état d'un ennemi ?",
+        "q": "Quel est l'intérêt d'une `enum` pour représenter l'état d'un ennemi (au repos, en course…) ?",
         "choices": [
           "Des noms lisibles au lieu de nombres magiques",
           "Elle permet de stocker du texte libre",
@@ -2118,7 +2118,7 @@
         "topic": "enum"
       },
       {
-        "q": "enum class EState { Idle, Run }; Quelle ligne compile ?",
+        "q": "On déclare `enum class EState { Idle, Run };`. Laquelle de ces lignes compile ?",
         "choices": [
           "EState S = 1;",
           "EState S = EState::Run;",
@@ -2131,7 +2131,7 @@
         "topic": "enum"
       },
       {
-        "q": "Comment obtenir le nombre entier d'une valeur d'enum class ?",
+        "q": "La variable `State` est de type `EState`, une `enum class`. Comment obtenir le nombre entier qui correspond à sa valeur ?",
         "choices": [
           "State.ToInt()",
           "static_cast<int>(State)",
@@ -2144,7 +2144,7 @@
         "topic": "enum"
       },
       {
-        "q": "Pourquoi préfère-t-on enum class à l'ancien enum ?",
+        "q": "Pourquoi préfère-t-on `enum class` à l'ancien `enum` ?",
         "choices": [
           "Il est le seul utilisable dans un switch",
           "Il prend toujours moins de mémoire",
@@ -2157,7 +2157,7 @@
         "topic": "enum"
       },
       {
-        "q": "class A { int Y; int X; public: A() : X(5), Y(X) {} }; Que vaut Y ?",
+        "q": "Voici une classe :\n```\nclass A\n{\n    int Y;\n    int X;\npublic:\n    A() : X(5), Y(X) {}\n};\n```\nQue vaut `Y` après la construction d'un objet `A` ?",
         "choices": [
           "5, car X est initialisé en premier dans la liste",
           "Indéterminée : Y est initialisé avant X",
@@ -2353,7 +2353,7 @@
     ],
     "quiz": [
       {
-        "q": "Quelle syntaxe fait hériter Archer de Character ?",
+        "q": "Quelle syntaxe fait hériter la classe `Archer` de la classe `Character` ?",
         "choices": [
           "class Archer extends Character",
           "class Archer : public Character",
@@ -2366,7 +2366,7 @@
         "topic": "héritage"
       },
       {
-        "q": "Quelle relation l'héritage public doit-il exprimer ?",
+        "q": "Entre une classe fille et sa classe mère, quelle relation l'héritage public doit-il exprimer ?",
         "choices": [
           "« Contient » : un niveau contient des ennemis",
           "« Utilise » : un joueur utilise une porte",
@@ -2379,7 +2379,7 @@
         "topic": "héritage"
       },
       {
-        "q": "Un membre protected de Character est accessible :",
+        "q": "Où un membre `protected` de la classe `Character` est-il accessible ?",
         "choices": [
           "Dans Character et dans ses classes filles",
           "Seulement dans Character elle-même",
@@ -2392,7 +2392,7 @@
         "topic": "protected"
       },
       {
-        "q": "Warrior hérite publiquement de Character, qui a un membre private int Secret. Dans une méthode de Warrior, Secret = 1; donne :",
+        "q": "La classe `Warrior` hérite publiquement de `Character`, qui a un membre `private` nommé `int Secret`. Que se passe-t-il si une méthode de `Warrior` exécute `Secret = 1;` ?",
         "choices": [
           "Ça crée un nouveau membre Secret propre à Warrior",
           "Erreur de compilation : Secret est inaccessible",
@@ -2405,7 +2405,7 @@
         "topic": "protected"
       },
       {
-        "q": "class Archer : Character { }; (sans le mot public). Que se passe-t-il ?",
+        "q": "On écrit `class Archer : Character { };`, sans le mot `public` devant `Character`. Que se passe-t-il ?",
         "choices": [
           "L'héritage est private : l'interface publique est cachée",
           "C'est identique à : public Character",
@@ -2418,7 +2418,7 @@
         "topic": "héritage"
       },
       {
-        "q": "Dans quel ordre sont appelés les constructeurs quand on crée un Warrior (fille de Character) ?",
+        "q": "La classe `Warrior` hérite de `Character`. Dans quel ordre sont appelés les constructeurs quand on crée un objet `Warrior` ?",
         "choices": [
           "Seulement celui de Warrior",
           "Character d'abord, puis Warrior",
@@ -2431,7 +2431,7 @@
         "topic": "constructeur"
       },
       {
-        "q": "Character n'a qu'un constructeur Character(int Health). Comment Warrior doit-il l'appeler ?",
+        "q": "La classe `Warrior` hérite de `Character`, dont le seul constructeur est `Character(int Health)`. Comment le constructeur de `Warrior` doit-il appeler celui de `Character` ?",
         "choices": [
           "Warrior() { Character(150); }",
           "Warrior() { super(150); }",
@@ -2444,7 +2444,7 @@
         "topic": "constructeur"
       },
       {
-        "q": "À quoi sert le mot-clé virtual devant une méthode de la classe mère ?",
+        "q": "À quoi sert le mot-clé `virtual` devant une méthode de la classe mère ?",
         "choices": [
           "À rendre la méthode invisible hors de la classe",
           "À exécuter la méthode à la compilation",
@@ -2457,7 +2457,7 @@
         "topic": "virtual"
       },
       {
-        "q": "Quel est le rôle principal du mot-clé override ?",
+        "q": "Quel est le rôle principal du mot-clé `override`, placé après une méthode dans une classe fille ?",
         "choices": [
           "Il est obligatoire pour que la redéfinition fonctionne vraiment",
           "Il appelle automatiquement la version de la mère",
@@ -2470,7 +2470,7 @@
         "topic": "override"
       },
       {
-        "q": "Mère : virtual void Attack() const; Fille : void Attack() override; Que se passe-t-il ?",
+        "q": "La classe mère déclare `virtual void Attack() const;`. La classe fille déclare `void Attack() override;`, sans `const`. Que se passe-t-il ?",
         "choices": [
           "Ça marche, const est ignoré",
           "Erreur de compilation : signature différente",
@@ -2483,7 +2483,7 @@
         "topic": "override"
       },
       {
-        "q": "Dans Archer::Attack(), comment appeler aussi la version de la classe mère Enemy ?",
+        "q": "La classe `Archer` hérite d'`Enemy` et redéfinit sa méthode `Attack`. Dans `Archer::Attack()`, comment appeler aussi la version d'`Enemy` ?",
         "choices": [
           "parent.Attack();",
           "Enemy::Attack();",
@@ -2496,7 +2496,7 @@
         "topic": "virtual"
       },
       {
-        "q": "Enemy* E = new Archer(); E->Attack(); Attack est virtual et redéfinie dans Archer. Quelle version est appelée ?",
+        "q": "La classe `Archer` hérite d'`Enemy` et redéfinit sa méthode `Attack`, déclarée `virtual` dans `Enemy`. Voici le code :\n```\nEnemy* E = new Archer();\nE->Attack();\n```\nQuelle version d'`Attack` est appelée ?",
         "choices": [
           "Aucune, erreur de compilation",
           "Les deux, Enemy puis Archer",
@@ -2509,7 +2509,7 @@
         "topic": "polymorphisme"
       },
       {
-        "q": "Même code, mais Attack n'est PAS virtual dans Enemy. Quelle version est appelée par E->Attack() ?",
+        "q": "La classe `Archer` hérite d'`Enemy` et redéfinit sa méthode `Attack`, mais `Attack` n'est PAS `virtual` dans `Enemy`. Voici le code :\n```\nEnemy* E = new Archer();\nE->Attack();\n```\nQuelle version d'`Attack` est appelée ?",
         "choices": [
           "Celle d'Enemy, le type du pointeur",
           "Les deux, Enemy puis Archer",
@@ -2522,7 +2522,7 @@
         "topic": "polymorphisme"
       },
       {
-        "q": "Archer A; Enemy E = A; E.Attack(); (Attack virtuelle). Quelle version est appelée ?",
+        "q": "La classe `Archer` hérite d'`Enemy` et redéfinit sa méthode virtuelle `Attack`. Voici le code :\n```\nArcher A;\nEnemy E = A;\nE.Attack();\n```\nQuelle version d'`Attack` est appelée ?",
         "choices": [
           "Celle d'Archer, grâce au mot-clé virtual",
           "Erreur de compilation",
@@ -2548,7 +2548,7 @@
         "topic": "destructeur"
       },
       {
-        "q": "Que signifie virtual void Attack() = 0; ?",
+        "q": "Dans une classe, que signifie la déclaration `virtual void Attack() = 0;` ?",
         "choices": [
           "Attack renvoie 0 par défaut si on ne la redéfinit pas",
           "Attack est virtuelle pure, sans corps ici",
@@ -2561,7 +2561,7 @@
         "topic": "abstraite"
       },
       {
-        "q": "Enemy a une fonction virtuelle pure. Quelle ligne est refusée ?",
+        "q": "La classe `Enemy` a une fonction virtuelle pure, et la classe `Goblin` hérite d'`Enemy` en la redéfinissant. Laquelle de ces lignes est refusée par le compilateur ?",
         "choices": [
           "void Hit(Enemy& E);",
           "Enemy* E = nullptr;",
@@ -2587,7 +2587,7 @@
         "topic": "interface"
       },
       {
-        "q": "Que renvoie dynamic_cast<Dragon*>(E) si E pointe sur un Goblin ?",
+        "q": "Les classes `Dragon` et `Goblin` héritent toutes deux d'`Enemy`, qui a des méthodes virtuelles. Le pointeur `Enemy* E` pointe sur un `Goblin`. Que renvoie `dynamic_cast<Dragon*>(E)` ?",
         "choices": [
           "nullptr",
           "Le même pointeur, converti",
@@ -2600,7 +2600,7 @@
         "topic": "dynamic_cast"
       },
       {
-        "q": "Quelle différence entre dynamic_cast et static_cast pour descendre de Enemy* vers Dragon* ?",
+        "q": "La classe `Dragon` hérite d'`Enemy`. Pour convertir un `Enemy*` en `Dragon*`, quelle différence y a-t-il entre `dynamic_cast` et `static_cast` ?",
         "choices": [
           "dynamic_cast vérifie à l'exécution, static_cast non",
           "Aucune, ce sont deux syntaxes du même cast",
@@ -2832,7 +2832,7 @@
     ],
     "quiz": [
       {
-        "q": "Que met-on habituellement dans un fichier .h ?",
+        "q": "Que met-on habituellement dans un fichier d'en-tête `.h` ?",
         "choices": [
           "Les déclarations (classe, membres, signatures)",
           "Le corps complet de toutes les méthodes de la classe",
@@ -2845,7 +2845,7 @@
         "topic": ".h / .cpp"
       },
       {
-        "q": "Dans Enemy.cpp, comment définir la méthode Attack déclarée dans la classe Enemy ?",
+        "q": "La classe `Enemy`, dans `Enemy.h`, déclare la méthode `void Attack();`. Comment écrire la définition de cette méthode dans `Enemy.cpp` ?",
         "choices": [
           "void Enemy.Attack() { … }",
           "void Enemy::Attack() { … }",
@@ -2858,7 +2858,7 @@
         "topic": ".h / .cpp"
       },
       {
-        "q": "Que fait concrètement #include \"Enemy.h\" ?",
+        "q": "Que fait concrètement la ligne `#include \"Enemy.h\"` ?",
         "choices": [
           "Il charge Enemy.h au lancement du programme",
           "Il compile Enemy.cpp en même temps",
@@ -2871,7 +2871,7 @@
         "topic": "préprocesseur"
       },
       {
-        "q": "Quelle est la différence entre #include \"Enemy.h\" et #include <vector> ?",
+        "q": "Quelle est la différence entre `#include \"Enemy.h\"` et `#include <vector>` ?",
         "choices": [
           "Les chevrons sont réservés aux fichiers .cpp du projet",
           "Aucune, c'est une question de goût",
@@ -2884,7 +2884,7 @@
         "topic": "préprocesseur"
       },
       {
-        "q": "Avec #define CARRE(x) x * x, que vaut CARRE(1 + 2) ?",
+        "q": "On définit la macro `#define CARRE(x) x * x`. Que vaut `CARRE(1 + 2)` ?",
         "choices": [
           "9",
           "5",
@@ -2897,7 +2897,7 @@
         "topic": "préprocesseur"
       },
       {
-        "q": "À quoi sert #pragma once en haut d'un .h ?",
+        "q": "À quoi sert la ligne `#pragma once` en haut d'un fichier `.h` ?",
         "choices": [
           "À compiler le fichier plus vite une fois",
           "À interdire d'inclure le fichier dans un autre fichier",
@@ -2910,7 +2910,7 @@
         "topic": "include guards"
       },
       {
-        "q": "Que sont #ifndef ENEMY_H / #define ENEMY_H / #endif dans un .h ?",
+        "q": "Le fichier `Enemy.h` est construit ainsi :\n```\n#ifndef ENEMY_H\n#define ENEMY_H\n// ... contenu du fichier ...\n#endif\n```\nQue sont ces trois lignes `#ifndef`, `#define` et `#endif` ?",
         "choices": [
           "Une façon de déclarer la classe Enemy",
           "La déclaration d'une constante ENEMY_H",
@@ -2936,7 +2936,7 @@
         "topic": "compilation"
       },
       {
-        "q": "Dans quel ordre se déroulent ces étapes ?",
+        "q": "Quand on construit un programme C++, dans quel ordre se déroulent le préprocesseur, la compilation et l'édition de liens ?",
         "choices": [
           "Préprocesseur, compilation, édition de liens",
           "Édition de liens, compilation, préprocesseur",
@@ -2949,7 +2949,7 @@
         "topic": "compilation"
       },
       {
-        "q": "Le code compile mais on obtient « unresolved external symbol Enemy::Attack ». Cause la plus probable ?",
+        "q": "Tous les fichiers `.cpp` compilent, mais la construction échoue avec l'erreur « unresolved external symbol Enemy::Attack ». Quelle est la cause la plus probable ?",
         "choices": [
           "Attack est déclarée mais jamais définie",
           "Enemy.h est inclus deux fois",
@@ -2962,7 +2962,7 @@
         "topic": "linker"
       },
       {
-        "q": "Une fonction int Add(int a, int b) { return a + b; } est écrite (avec son corps) dans Utils.h, inclus par trois .cpp. Que se passe-t-il ?",
+        "q": "La fonction `int Add(int a, int b) { return a + b; }` est écrite avec son corps dans `Utils.h`, et ce fichier est inclus par trois fichiers `.cpp`. Que se passe-t-il à la construction du programme ?",
         "choices": [
           "Erreur du linker : fonction définie plusieurs fois",
           "Tout marche, puisque le .h est protégé par #pragma once",
@@ -2975,7 +2975,7 @@
         "topic": "linker"
       },
       {
-        "q": "Qu'est-ce que class Weapon; écrit seul dans Player.h ?",
+        "q": "Dans le fichier `Player.h`, on trouve la ligne `class Weapon;`, écrite seule, sans corps de classe entre accolades. Que représente cette ligne ?",
         "choices": [
           "Une erreur : il manque les accolades",
           "Une classe Weapon vide, définie ici",
@@ -2988,12 +2988,12 @@
         "topic": "forward declaration"
       },
       {
-        "q": "Avec seulement class Weapon; dans Player.h, quel membre de Player compile ?",
+        "q": "Le fichier `Player.h` n'inclut pas `Weapon.h` : avant la classe `Player`, il contient seulement la ligne `class Weapon;`. Lequel de ces membres peut-on déclarer dans la classe `Player` sans erreur de compilation ?",
         "choices": [
-          "Weapon Arsenal[3];",
-          "int Size = sizeof(Weapon);",
-          "Weapon CurrentWeapon;",
-          "Weapon* CurrentWeapon;"
+          "`Weapon Arsenal[3];`",
+          "`int Size = sizeof(Weapon);`",
+          "`Weapon CurrentWeapon;`",
+          "`Weapon* CurrentWeapon;`"
         ],
         "answer": 3,
         "explain": "Un pointeur a toujours la même taille, le compilateur n'a pas besoin du contenu de Weapon. Un membre par valeur ou sizeof demandent le type complet.",
@@ -3001,7 +3001,7 @@
         "topic": "forward declaration"
       },
       {
-        "q": "Pourquoi préférer une déclaration anticipée à un #include dans un .h quand c'est possible ?",
+        "q": "Dans un fichier `.h`, pourquoi préférer une déclaration anticipée (`class Weapon;`) à un `#include \"Weapon.h\"` quand c'est possible ?",
         "choices": [
           "Le programme s'exécute plus vite",
           "Le .cpp n'a plus besoin d'inclure Weapon.h du tout",
@@ -3014,7 +3014,7 @@
         "topic": "forward declaration"
       },
       {
-        "q": "Player.h inclut Weapon.h et Weapon.h inclut Player.h, les deux avec #pragma once. Que se passe-t-il ?",
+        "q": "Le fichier `Player.h` inclut `Weapon.h`, et `Weapon.h` inclut `Player.h`. Les deux fichiers commencent par `#pragma once` et chaque classe utilise l'autre. Que se passe-t-il à la compilation ?",
         "choices": [
           "Le linker fusionne les deux fichiers",
           "Tout compile normalement, car #pragma once règle le problème",
@@ -3040,7 +3040,7 @@
         "topic": "PCH"
       },
       {
-        "q": "Pourquoi éviter using namespace std; dans un fichier .h ?",
+        "q": "Pourquoi éviter d'écrire `using namespace std;` dans un fichier `.h` ?",
         "choices": [
           "Il s'imposerait à tout fichier qui inclut ce .h",
           "Il est interdit par le compilateur",
@@ -3053,7 +3053,7 @@
         "topic": "namespace"
       },
       {
-        "q": "Quel conteneur pour une liste d'ennemis dont le nombre change pendant la partie ?",
+        "q": "Quel conteneur choisir pour stocker une liste d'ennemis dont le nombre change pendant la partie ?",
         "choices": [
           "Un tableau natif int[10]",
           "std::set",
@@ -3066,7 +3066,7 @@
         "topic": "conteneurs"
       },
       {
-        "q": "std::vector<int> V; V.push_back(4); V.push_back(9); V.clear(); Que vaut V.size() ?",
+        "q": "Voici le code :\n```\nstd::vector<int> V;\nV.push_back(4);\nV.push_back(9);\nV.clear();\n```\nQue vaut `V.size()` après ces lignes ?",
         "choices": [
           "2",
           "0",
@@ -3079,7 +3079,7 @@
         "topic": "conteneurs"
       },
       {
-        "q": "Quelle différence entre V[10] et V.at(10) sur un vector de 3 éléments ?",
+        "q": "Le vecteur `V` (un `std::vector<int>`) contient 3 éléments. Quelle différence y a-t-il entre `V[10]` et `V.at(10)` ?",
         "choices": [
           "Aucune, at est juste un autre nom",
           "[] agrandit le vecteur, at non",
@@ -3092,7 +3092,7 @@
         "topic": "conteneurs"
       },
       {
-        "q": "std::map<std::string, int> Inv; std::cout << Inv[\"Potion\"]; (la clé n'existe pas). Que se passe-t-il ?",
+        "q": "La map `Inv` est vide, la clé `\"Potion\"` n'y existe donc pas. Voici le code :\n```\nstd::map<std::string, int> Inv;\nstd::cout << Inv[\"Potion\"];\n```\nQue se passe-t-il ?",
         "choices": [
           "Erreur de compilation",
           "La clé est créée avec la valeur 0, qui s'affiche",
@@ -3105,7 +3105,7 @@
         "topic": "conteneurs"
       },
       {
-        "q": "Que signifie le <int> dans std::vector<int> ?",
+        "q": "Que signifie le `<int>` dans `std::vector<int>` ?",
         "choices": [
           "Le nombre d'éléments créés dès le départ dans le vecteur",
           "Le type des éléments (c'est un template)",

@@ -83,7 +83,7 @@
       {
         "title": "À quoi sert la donnée ? À décider",
         "front": "À quoi sert une donnée pour une entreprise ? Donne des exemples de décisions en game dev",
-        "body": "La valeur de la donnée tient en une phrase : c'est un **outil d'aide à la décision**. Les exemples donnés parlent directement au jeu vidéo : **développer un produit ou un jeu** sur un marché donné, **choisir un segment cible** pour son jeu, **décider de garder ou de changer une feature** ou une mécanique, **bannir un joueur**, **ajuster l'équilibrage**, **investir** dans une technologie ou **embaucher**. Sans données, ces décisions se prennent à l'intuition ; avec, on peut les mesurer, les comparer, les justifier.",
+        "body": "La valeur de la donnée tient en une phrase : c'est un **outil d'aide à la décision**. Les exemples typiques parlent directement au jeu vidéo : **développer un produit ou un jeu** sur un marché donné, **choisir un segment cible** pour son jeu, **décider de garder ou de changer une feature** ou une mécanique, **bannir un joueur**, **ajuster l'équilibrage**, **investir** dans une technologie ou **embaucher**. Sans données, ces décisions se prennent à l'intuition ; avec, on peut les mesurer, les comparer, les justifier.",
         "keypoints": [
           "Valeur de la donnée = **aide à la décision**",
           "Garder ou changer une **mécanique de jeu**",
@@ -198,7 +198,7 @@
         "topic": "stockage"
       },
       {
-        "q": "Parmi IaaS, PaaS et SaaS, lequel offre le plus de flexibilité ?",
+        "q": "Parmi les trois niveaux d'offre du cloud, IaaS, PaaS et SaaS, lequel offre le plus de flexibilité ?",
         "choices": [
           "L'IaaS, où l'on gère soi-même machines et installation",
           "Le PaaS, qui laisse le code libre mais gère les machines",
@@ -206,8 +206,8 @@
           "Les trois, la flexibilité ne dépend que du prestataire"
         ],
         "answer": 0,
-        "explain": "Deux flèches opposées : flexibilité maximale en bas (IaaS), valeur livrée maximale en haut (SaaS). Plus c'est prêt à l'emploi, moins on contrôle.",
-        "difficulty": "difficile",
+        "explain": "Plus l'offre est prête à l'emploi, moins on contrôle : l'IaaS donne le plus de flexibilité (on installe tout soi-même), le SaaS livre le plus de valeur immédiate (logiciel fini) mais laisse peu de liberté.",
+        "difficulty": "moyen",
         "topic": "cloud"
       },
       {
@@ -258,7 +258,7 @@
           "matplotlib, dont dépendent tous les outils de visualisation"
         ],
         "answer": 0,
-        "explain": "Le schéma place numpy au centre : vecteurs et matrices. pandas, scipy, scikit-learn sont « basés sur » numpy, matplotlib et les frameworks de deep learning sont compatibles avec.",
+        "explain": "numpy fournit les vecteurs et matrices sur lesquels sont construits pandas, scipy et scikit-learn ; matplotlib et les frameworks de deep learning sont compatibles avec. pandas lit les csv, mais il repose lui-même sur numpy.",
         "difficulty": "moyen",
         "topic": "outils"
       },
@@ -284,7 +284,7 @@
           "Resté stable, la capacité ayant augmenté à coût égal"
         ],
         "answer": 0,
-        "explain": "Le graphique de Komorowski est en échelle logarithmique : d'environ 200 000 dollars le Go en 1980 à moins de 0,1 dollar en 2009, soit un facteur de plusieurs millions.",
+        "explain": "D'environ 200 000 dollars le Go en 1980 à moins de 0,1 dollar en 2009 : un facteur de plusieurs millions. C'est ce qui explique qu'aujourd'hui on stocke presque tout.",
         "difficulty": "moyen",
         "topic": "stockage"
       }
@@ -475,9 +475,9 @@
         "tier": 2
       },
       {
-        "title": "Teachable Machine : l'expérience et sa leçon",
-        "front": "Avec un classifieur d'images entraîné sur Teachable Machine, que se passe-t-il avec une image qui n'a rien à voir, et comment corriger ?",
-        "body": "L'expérience à faire soi-même : collecter au moins 5 images par catégorie, créer un projet de **classification d'images** sur teachablemachine.withgoogle.com, **annoter** les images, **entraîner**, puis **tester** avec de nouvelles images, dont des images ambiguës. Dernière étape : montrer une image **qui n'a rien à voir** avec les catégories. Le modèle répond quand même l'une des classes, souvent avec une confiance élevée, parce qu'il **ne connaît que ces classes** : il choisit la moins mauvaise. La correction proposée : ajouter une **classe « autre »** remplie d'images variées, pour que « rien à voir » devienne une réponse possible. Leçon générale : un modèle ne prédit que dans le monde qu'on lui a montré.",
+        "title": "Teachable Machine : une image hors sujet",
+        "front": "Un classifieur d'images entraîné sur quelques catégories reçoit une image qui n'a rien à voir. Que se passe-t-il, et comment corriger ?",
+        "body": "**Teachable Machine** (teachablemachine.withgoogle.com) est un outil web gratuit de Google : on y entraîne un petit **classifieur d'images** dans le navigateur, sans écrire de code. L'expérience, facultative mais instructive : collecter au moins 5 images par catégorie, **annoter**, **entraîner**, puis **tester** avec de nouvelles images, dont des images ambiguës. Dernière étape : montrer une image **qui n'a rien à voir** avec les catégories (une voiture à un modèle chat / chien / hamster). Le modèle répond quand même l'une des classes, souvent avec une confiance élevée, parce qu'il **ne connaît que ces classes** : il choisit la moins mauvaise. La correction : ajouter une **classe « autre »** remplie d'images variées, pour que « rien à voir » devienne une réponse possible. Leçon générale, valable pour tout classifieur : un modèle ne prédit que dans le monde qu'on lui a montré.",
         "keypoints": [
           "5 images par catégorie, annoter, entraîner, tester sur du **jamais vu**",
           "Image hors sujet → le modèle choisit **quand même une classe**",
@@ -618,15 +618,15 @@
         "topic": "projet ML"
       },
       {
-        "q": "Sur Teachable Machine, on donne au modèle une image qui n'a rien à voir avec ses catégories. Que se passe-t-il, et comment corriger ?",
+        "q": "On entraîne un classifieur d'images sur trois catégories seulement (par exemple chat, chien, hamster), avec un outil comme Teachable Machine. On lui montre ensuite une photo de voiture. Que se passe-t-il, et comment corriger ?",
         "choices": [
-          "Il choisit quand même une classe ; on ajoute une classe « autre »",
-          "Il répond « inconnu » ; on abaisse le seuil de confiance",
-          "Il renvoie 50 % sur chaque classe ; on ajoute des images par classe",
-          "Il refuse l'image ; on réentraîne avec des images plus variées"
+          "Il choisit quand même une des trois classes ; on ajoute une classe « autre »",
+          "Il répond « inconnu » de lui-même ; on abaisse son seuil de confiance",
+          "Il renvoie 33 % sur chaque classe ; on ajoute des images par classe",
+          "Il refuse l'image ; on le réentraîne avec des photos plus variées"
         ],
         "answer": 0,
-        "explain": "Le modèle ne connaît que les classes vues : il prend la moins mauvaise, souvent avec une confiance élevée. Lui donner une classe « rien à voir » lui permet de la choisir.",
+        "explain": "Un classifieur ne connaît que les classes vues à l'entraînement : il prend la moins mauvaise, souvent avec une confiance élevée. Lui donner une classe « autre », remplie d'images variées, rend la réponse « rien à voir » possible.",
         "difficulty": "moyen",
         "topic": "Teachable Machine"
       },
@@ -743,7 +743,7 @@
         "kind": "doc"
       },
       {
-        "label": "Teachable Machine – l'exercice de classification d'images",
+        "label": "Teachable Machine – entraîner un classifieur d'images dans le navigateur",
         "url": "https://teachablemachine.withgoogle.com",
         "kind": "doc"
       },
@@ -918,7 +918,7 @@
       {
         "title": "Garbage in, garbage out et courbes d'apprentissage",
         "front": "Que signifie « garbage in, garbage out » ? Que montre une courbe d'apprentissage ?",
-        "body": "**Garbage in, garbage out** : si les données d'entrée sont fausses, biaisées ou mal annotées, le modèle apprend ces erreurs et les reproduit. Aucun algorithme ne rattrape des données pourries, d'où le poids de l'étape 2 du projet. La **courbe d'apprentissage** trace l'erreur en fonction de la **taille du jeu d'entraînement** : avec peu de données, l'erreur d'entraînement est très basse (facile de mémoriser 100 exemples) et l'erreur de validation très haute ; quand on ajoute des données, l'erreur de validation **baisse** et les deux courbes se **rapprochent**. Plus de données = moins de par cœur, meilleure généralisation.",
+        "body": "**Garbage in, garbage out** : si les données d'entrée sont fausses, biaisées ou mal annotées, le modèle apprend ces erreurs et les reproduit. Aucun algorithme ne rattrape des données pourries, d'où le poids de l'étape « collecte et préparation des données » d'un projet de machine learning (l'étape 2 sur 5, voir chapitre 2). La **courbe d'apprentissage** trace l'erreur en fonction de la **taille du jeu d'entraînement** : avec peu de données, l'erreur d'entraînement est très basse (facile de mémoriser 100 exemples) et l'erreur de validation très haute ; quand on ajoute des données, l'erreur de validation **baisse** et les deux courbes se **rapprochent**. Plus de données = moins de par cœur, meilleure généralisation.",
         "keypoints": [
           "**Garbage in, garbage out** : données fausses → modèle faux",
           "Aucun algorithme ne compense de mauvaises données",
@@ -982,7 +982,7 @@
         "topic": "features"
       },
       {
-        "q": "Dans F_θ(x), que représente θ, illustré par une table de mixage ?",
+        "q": "En machine learning, on note souvent un modèle F_θ(x). Que représente θ ?",
         "choices": [
           "Les paramètres du modèle, réglés par l'entraînement",
           "Les hyperparamètres fixés à la main, comme le learning rate",
@@ -990,7 +990,7 @@
           "Le seuil de décision, réglé après l'entraînement"
         ],
         "answer": 0,
-        "explain": "θ (ou w) désigne les poids : les boutons que l'entraînement tourne jusqu'à ce que la loss soit minimale. Le learning rate, lui, est choisi par l'humain.",
+        "explain": "θ (ou w) désigne les poids, qu'on imagine comme les boutons d'une table de mixage : l'entraînement les tourne jusqu'à ce que la loss soit minimale. Le learning rate, lui, est choisi par l'humain.",
         "difficulty": "moyen",
         "topic": "modèle"
       },
@@ -1008,15 +1008,15 @@
         "topic": "loss"
       },
       {
-        "q": "Que produit la procédure d'entraînement à la fin ?",
+        "q": "Avant entraînement, un modèle s'écrit w0 + w1·X1 + w2·X2. Que produit la procédure d'entraînement à la fin ?",
         "choices": [
           "Une fonction unique, avec des valeurs de poids fixées",
           "Une famille de fonctions, parmi lesquelles on choisira ensuite",
           "Un dataset augmenté des prédictions du modèle",
-          "Une loss minimale, indépendante des poids"
+          "Une loss minimale, indépendante des poids choisis"
         ],
         "answer": 0,
-        "explain": "Avant : une famille (w0 + w1·X1 + w2·X2). Après : une seule fonction, par exemple 50 + 100·X1 + 50·X2. La famille est l'entrée de l'entraînement, pas sa sortie.",
+        "explain": "Avant : une famille (toutes les valeurs possibles de w0, w1, w2). Après : une seule fonction, par exemple 50 + 100·X1 + 50·X2. La famille est l'entrée de l'entraînement, pas sa sortie.",
         "difficulty": "moyen",
         "topic": "entraînement"
       },
@@ -1095,19 +1095,19 @@
         ],
         "answer": 0,
         "explain": "C'est la régularisation L2 : des poids grands coûtent cher, donc l'entraînement garde des poids petits et une fonction plus lisse, qui généralise mieux. λ règle la force de la contrainte.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "régularisation"
       },
       {
-        "q": "Dans l'image de l'athlète et du chronomètre, qui est le chronomètre ?",
+        "q": "On compare souvent l'entraînement à un athlète qui s'entraîne avec un chronomètre : l'athlète produit la performance, le chronomètre la mesure sans courir. Dans un projet de machine learning, qui joue le rôle du chronomètre ?",
         "choices": [
-          "La loss, qui mesure la performance sans y participer",
-          "Le modèle, qui produit les prédictions à chaque tour",
+          "La loss, qui mesure l'erreur des prédictions sans en produire",
+          "Le modèle, qui produit les prédictions à chaque itération",
           "Le learning rate, qui règle le rythme de l'entraînement",
-          "Le jeu de test, qui décide de la mise en production"
+          "Le jeu de test, qui décide seul de la mise en production"
         ],
         "answer": 0,
-        "explain": "Le modèle court (il prédit), la loss chronomètre (elle note). On entraîne l'athlète, jamais le chronomètre, mais c'est lui qui dit si on progresse.",
+        "explain": "Le modèle est l'athlète (il prédit), la loss est le chronomètre (elle note). On entraîne le modèle, jamais la loss, mais c'est elle qui dit si l'entraînement progresse.",
         "difficulty": "facile",
         "topic": "modèle vs loss"
       },
@@ -1285,7 +1285,7 @@
       {
         "title": "Calculer une prédiction à la main",
         "front": "Price = 100 + 100·size + 10·nb_rooms + 10·garden. Prix d'une maison de 100 m², 3 pièces, avec jardin ?",
-        "body": "Exercice type : **Price = 100 + 100·size + 10·nb_rooms + 10·garden_or_not**, pour une maison de **100 m², 3 pièces et un jardin**. On remplace chaque feature par sa valeur : 100 + 100·**100** + 10·**3** + 10·**1** = 100 + 10 000 + 30 + 10 = **10 140**. La même maison sans jardin : garden_or_not = 0, donc 10 130. C'est tout ce que fait un modèle linéaire à l'inférence : des multiplications et une addition. Le calcul est trivial ; la difficulté du machine learning est ailleurs, dans le **choix des poids**.",
+        "body": "Exemple : **Price = 100 + 100·size + 10·nb_rooms + 10·garden_or_not**, pour une maison de **100 m², 3 pièces et un jardin**. On remplace chaque feature par sa valeur : 100 + 100·**100** + 10·**3** + 10·**1** = 100 + 10 000 + 30 + 10 = **10 140**. La même maison sans jardin : garden_or_not = 0, donc 10 130. C'est tout ce que fait un modèle linéaire à l'inférence : des multiplications et une addition. Le calcul est trivial ; la difficulté du machine learning est ailleurs, dans le **choix des poids**.",
         "keypoints": [
           "Remplacer chaque feature par sa valeur, multiplier, additionner",
           "100 + 100·100 + 10·3 + 10·1 = **10 140**",
@@ -1297,7 +1297,7 @@
       {
         "title": "La MSE : mean squared error",
         "front": "Donne la formule de la MSE et calcule-la pour y = [2, 4] et ŷ = [3, 3]",
-        "body": "La loss standard de la régression est la **MSE**, erreur quadratique moyenne : **MSE = (1/n) · Σ (ŷi − yi)²**. Pour chaque exemple i, on calcule l'**erreur** ŷi − yi (prédiction moins attendu), on la met **au carré**, puis on fait la **moyenne** sur les n exemples. Exemple : y = [2, 4], ŷ = [3, 3]. Erreurs : 3 − 2 = 1 et 3 − 4 = −1. Carrés : 1 et 1. Moyenne : (1 + 1) / 2 = **1**. En C++ : une boucle qui accumule error·error puis divise par y.size(). Une MSE de 0 signifie des prédictions parfaites.",
+        "body": "La loss standard de la régression est la **MSE**, erreur quadratique moyenne : **MSE = (1/n) · Σ (ŷi − yi)²**. Pour chaque exemple i, on calcule l'**erreur** ŷi − yi (prédiction moins attendu), on la met **au carré**, puis on fait la **moyenne** sur les n exemples. Exemple : y = [2, 4], ŷ = [3, 3]. Erreurs : 3 − 2 = 1 et 3 − 4 = −1. Carrés : 1 et 1. Moyenne : (1 + 1) / 2 = **1**. En code : une boucle qui accumule error × error, puis divise par le nombre d'exemples n. Une MSE de 0 signifie des prédictions parfaites.",
         "keypoints": [
           "**MSE = (1/n) Σ (ŷi − yi)²**",
           "Pour chaque exemple : erreur → carré → puis moyenne",
@@ -1398,7 +1398,7 @@
         "topic": "modèle"
       },
       {
-        "q": "À quoi sert l'astuce x0 = 1 ?",
+        "q": "En régression linéaire, à quoi sert d'ajouter une feature fictive x0 qui vaut toujours 1 ?",
         "choices": [
           "À écrire le biais comme un poids ordinaire dans le produit scalaire",
           "À ramener toutes les features entre 0 et 1 avant le calcul",
@@ -1411,7 +1411,7 @@
         "topic": "produit scalaire"
       },
       {
-        "q": "Price = 100 + 100·size + 10·nb_rooms + 10·garden. Prix prédit pour 50 m², 2 pièces, sans jardin ?",
+        "q": "Un modèle prédit Price = 100 + 100·size + 10·nb_rooms + 10·garden_or_not (garden_or_not vaut 1 avec jardin, 0 sans). Prix prédit pour 50 m², 2 pièces, sans jardin ?",
         "choices": [
           "5 120",
           "5 130",
@@ -1419,12 +1419,12 @@
           "5 100"
         ],
         "answer": 0,
-        "explain": "100 + 100·50 + 10·2 + 10·0 = 100 + 5 000 + 20 + 0 = 5 120. 5 130 compterait un jardin, 5 020 oublie les pièces, 5 100 oublie pièces et jardin… et garde le biais.",
+        "explain": "100 + 100·50 + 10·2 + 10·0 = 100 + 5 000 + 20 + 0 = 5 120. 5 130 compte un jardin qui n'existe pas, 5 100 oublie les 2 pièces, 5 020 oublie le biais de 100.",
         "difficulty": "moyen",
         "topic": "prédiction"
       },
       {
-        "q": "Dans un modèle entraîné, le poids de garden_or_not vaut −50 000. Que signifie ce signe ?",
+        "q": "Dans une régression linéaire entraînée sur des prix de maisons, le poids de la feature garden_or_not (1 si la maison a un jardin, 0 sinon) vaut −50 000. Que signifie ce signe ?",
         "choices": [
           "Un jardin fait baisser la prédiction de 50 000",
           "Un jardin fait monter la prédiction de 50 000",
@@ -1450,16 +1450,16 @@
         "topic": "MSE"
       },
       {
-        "q": "y = [2, 4] et ŷ = [3, 3]. Quelle est la MSE ?",
+        "q": "Valeurs attendues y = [2, 4, 6], prédictions ŷ = [3, 3, 3]. Quelle est la MSE ?",
         "choices": [
-          "1",
-          "0",
-          "2",
-          "0,5"
+          "11/3 ≈ 3,67",
+          "11",
+          "−1",
+          "5/3 ≈ 1,67"
         ],
         "answer": 0,
-        "explain": "Erreurs 3−2 = 1 et 3−4 = −1, carrés 1 et 1, moyenne 1. Sans le carré la somme des erreurs ferait 0 ; sans la moyenne, 2.",
-        "difficulty": "moyen",
+        "explain": "Erreurs ŷ − y : 1, −1, −3. Carrés : 1, 1, 9, somme 11, moyenne 11/3 ≈ 3,67. 11 oublie la moyenne, −1 est la moyenne des erreurs sans carré, 5/3 la moyenne des erreurs en valeur absolue (la MAE).",
+        "difficulty": "difficile",
         "topic": "MSE"
       },
       {
@@ -1528,7 +1528,7 @@
         "topic": "logistique"
       },
       {
-        "q": "Deux jeux de poids prédisent 160 000 et 210 000 pour la même maison. Comment décider lequel garder ?",
+        "q": "Pour une régression linéaire sur des prix de maisons, deux jeux de poids prédisent 160 000 et 210 000 pour la même maison. Comment décider lequel garder ?",
         "choices": [
           "Comparer la loss de chaque jeu de poids sur les ventes réelles",
           "Prendre la moyenne des deux prédictions, soit 185 000",
@@ -1536,7 +1536,7 @@
           "Garder le jeu de poids qui donne le prix le plus élevé"
         ],
         "answer": 0,
-        "explain": "X → modèle → prédiction, comparée aux valeurs attendues par la fonction d'erreur. Le signe des poids ou la hauteur du prix ne disent rien de la qualité.",
+        "explain": "On calcule l'erreur (la loss) de chaque jeu de poids sur des ventes dont on connaît le vrai prix, et la plus petite gagne. Le signe des poids ou la hauteur du prix ne disent rien de la qualité.",
         "difficulty": "moyen",
         "topic": "loss"
       },
@@ -1550,11 +1550,11 @@
         ],
         "answer": 0,
         "explain": "La BCE compare une probabilité prédite à un label 0/1 et punit très fort les erreurs faites avec confiance. Le taux d'erreur n'est pas dérivable, la sigmoïde est le modèle, pas la loss.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "BCE"
       },
       {
-        "q": "Un seul exemple, y = 1. Que vaut la BCE quand ŷ tend vers 0 ?",
+        "q": "Pour un seul exemple de label y = 1, que vaut la BCE (entropie croisée binaire) quand la probabilité prédite ŷ tend vers 0 ?",
         "choices": [
           "+∞ : sûr de lui et faux, le coût explose",
           "0 : le carré de l'erreur reste borné",
@@ -1858,7 +1858,7 @@
         ],
         "answer": 0,
         "explain": "Chaîne : extérieure 3u³ → 9u², intérieure x − 2 → 1. Oublier le 3 devant donne 3(x − 2)², oublier de baisser l'exposant donne 9(x − 2)³.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "chaîne"
       },
       {
@@ -1871,7 +1871,7 @@
         ],
         "answer": 0,
         "explain": "Extérieure exp(u) → exp(u) inchangée, intérieure −x² → −2x, on multiplie. Répondre exp(−x²) seul, c'est oublier la dérivée de l'intérieure.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "chaîne"
       },
       {
@@ -1884,7 +1884,7 @@
         ],
         "answer": 0,
         "explain": "Règle du produit : (1/x)·x + log(x)·1 = 1 + log(x). Multiplier les deux dérivées entre elles (1/x fois 1) est l'erreur classique.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "règles"
       },
       {
@@ -2040,7 +2040,7 @@
         ],
         "answer": 0,
         "explain": "Produit : (x)′ · exp(x) + x · (exp(x))′ = exp(x) + x·exp(x) = (1 + x)·exp(x). Dériver chaque facteur séparément et multiplier (1 × exp(x)) est l'erreur classique.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "règles"
       },
       {
@@ -2255,13 +2255,13 @@
       {
         "title": "Gradient de la MSE sur n exemples",
         "front": "Donne le gradient de la MSE d'une régression à une variable sur n exemples",
-        "body": "Sur tout le dataset, la loss est la moyenne : **MSE(w0, w1) = (1/n) Σ (w0 + w1·xi − yi)²**. La dérivée d'une somme est la somme des dérivées, et le 1/n reste devant. En notant **ei = w0 + w1·xi − yi** l'erreur sur l'exemple i : **∂MSE/∂w0 = (2/n) Σ ei** et **∂MSE/∂w1 = (2/n) Σ ei·xi**. En mots : pour w0, **deux fois la moyenne des erreurs** ; pour w1, **deux fois la moyenne des erreurs pondérées par la feature**. C'est mot pour mot ce que fait une fonction linear_mse_gradient en C++ : une boucle qui accumule error et error·X[i], puis multiplie par 2/n. Pour p features, on aurait une composante par feature, chacune en Σ ei·x_i,j.",
+        "body": "Sur tout le dataset, la loss est la moyenne : **MSE(w0, w1) = (1/n) Σ (w0 + w1·xi − yi)²**. La dérivée d'une somme est la somme des dérivées, et le 1/n reste devant. En notant **ei = w0 + w1·xi − yi** l'erreur sur l'exemple i : **∂MSE/∂w0 = (2/n) Σ ei** et **∂MSE/∂w1 = (2/n) Σ ei·xi**. En mots : pour w0, **deux fois la moyenne des erreurs** ; pour w1, **deux fois la moyenne des erreurs pondérées par la feature**. En code, c'est une simple boucle (appelons-la linear_mse_gradient(X, y, w)) qui accumule error et error·X[i] sur les exemples, puis multiplie les deux sommes par 2/n. Pour p features, on aurait une composante par feature, chacune en Σ ei·x_i,j.",
         "keypoints": [
           "MSE = (1/n) Σ (w0 + w1·xi − yi)², ei = erreur de l'exemple i",
           "**∂MSE/∂w0 = (2/n) Σ ei**",
           "**∂MSE/∂w1 = (2/n) Σ ei·xi**",
           "Moyenne des erreurs, et moyenne des erreurs × feature, fois 2",
-          "= la fonction linear_mse_gradient en C++"
+          "En code : une boucle qui accumule error et error·x, puis × 2/n"
         ],
         "tier": 3
       },
@@ -2588,7 +2588,7 @@
         ],
         "answer": 0,
         "explain": "Règle de la chaîne : 2u fois ∂u/∂w1, et u = w0 + w1·x − y a pour dérivée x par rapport à w1 (le coefficient de w1). x n'est pas une variable ici, c'est une donnée.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "gradient de la loss"
       },
       {
@@ -2601,7 +2601,7 @@
         ],
         "answer": 0,
         "explain": "Le gradient pointe vers la montée la plus raide ; son opposé, −∇f = (−3, 4), est la descente la plus raide. (4, 3) et (−4, −3) sont perpendiculaires : f n'y varie presque pas.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "gradient"
       }
     ],
@@ -2766,7 +2766,7 @@
       },
       {
         "title": "Depuis l'autre côté : départ x0 = 1",
-        "front": "Même fonction, même α = 0,1, mais x0 = 1. Que change le signe de la pente ?",
+        "front": "f(x) = (x − 2)², α = 0,1, mais départ x0 = 1 (à gauche du fond). Que change le signe de la pente ?",
         "body": "En x = 1, on est **à gauche** du fond (qui est en 2). La pente y est **négative** : f′(1) = 2 × (1 − 2) = **−2**. La formule fait le reste.\n**Itération 1** : pas = 0,1 × (−2) = −0,2. x1 = 1 − (−0,2) = 1 + 0,2 = **1,2**.\n**Itération 2** : pente 2 × (1,2 − 2) = −1,6. x2 = 1,2 + 0,16 = **1,36**.\n**Itération 3** : pente −1,28. x3 = **1,488**.\n**Itération 4** : pente −1,024. x4 = **1,5904**.\n**Itération 5** : pente −0,8192. x5 = **1,67232**.\nCette fois **x augmente** à chaque tour : soustraire un nombre négatif, c'est ajouter. On converge encore vers **2**, par la gauche. C'est la force de la formule : **le signe de la dérivée choisit la direction tout seul**. On n'a jamais besoin de savoir de quel côté est le fond.",
         "keypoints": [
           "f′(1) = **−2** : pente négative, on est à gauche du fond",
@@ -2778,8 +2778,8 @@
       },
       {
         "title": "Le learning rate α : trop petit, trop grand",
-        "front": "Refais le départ x0 = 3 avec α = 0,3, puis α = 1 et α = 1,1. Quelle règle en tirer ?",
-        "body": "**α = 0,3** : x1 = 3 − 0,3 × 2 = **2,4** ; puis 2,4 − 0,3 × 0,8 = **2,16** ; **2,064** ; **2,0256** ; **2,01024**. Après 5 tours on est à 2,01, contre 2,33 avec α = 0,1 : un pas plus grand va **plus vite**. Jusqu'où peut-on pousser ?\n**α = 1** : x1 = 3 − 1 × 2 = 1. Pente en 1 : −2. x2 = 1 + 2 = 3. Puis 1, puis 3… On **saute par-dessus** le fond à chaque tour sans jamais s'en approcher : ça **oscille**.\n**α = 1,1** : x1 = 3 − 2,2 = 0,8. Pente −2,4, x2 = 0,8 + 2,64 = 3,44. Pente 2,88, x3 = 0,272… Les valeurs s'éloignent de plus en plus : ça **diverge**, la loss explose.\nLa règle : **trop petit = lent**, **trop grand = oscillation ou divergence**. Il n'y a pas de valeur magique, ça dépend de la fonction : on essaie 0,1, 0,01, 0,001 et on regarde si la loss baisse. Dans un code, on croise souvent `learning_rate = 0.01f`. Anecdote : sur cette parabole précise, α = 0,5 tombe pile sur 2 en un pas, mais c'est une coïncidence, pas une règle.",
+        "front": "f(x) = (x − 2)², départ x0 = 3 : que se passe-t-il avec α = 0,3, puis α = 1 et α = 1,1 ? Quelle règle en tirer ?",
+        "body": "**α = 0,3** : x1 = 3 − 0,3 × 2 = **2,4** ; puis 2,4 − 0,3 × 0,8 = **2,16** ; **2,064** ; **2,0256** ; **2,01024**. Après 5 tours on est à 2,01, contre 2,33 avec α = 0,1 : un pas plus grand va **plus vite**. Jusqu'où peut-on pousser ?\n**α = 1** : x1 = 3 − 1 × 2 = 1. Pente en 1 : −2. x2 = 1 + 2 = 3. Puis 1, puis 3… On **saute par-dessus** le fond à chaque tour sans jamais s'en approcher : ça **oscille**.\n**α = 1,1** : x1 = 3 − 2,2 = 0,8. Pente −2,4, x2 = 0,8 + 2,64 = 3,44. Pente 2,88, x3 = 0,272… Les valeurs s'éloignent de plus en plus : ça **diverge**, la loss explose.\nLa règle : **trop petit = lent**, **trop grand = oscillation ou divergence**. Il n'y a pas de valeur magique, ça dépend de la fonction : on essaie 0,1, 0,01, 0,001 et on regarde si la loss baisse. Dans un code, on croise souvent `learning_rate = 0.01`. Anecdote : sur cette parabole précise, α = 0,5 tombe pile sur 2 en un pas, mais c'est une coïncidence, pas une règle.",
         "keypoints": [
           "α = 0,3 : 3 → 2,4 → 2,16 → 2,064 → 2,0256 → **2,01024** (plus rapide)",
           "α = 1 : 3 → 1 → 3 → 1… **oscille**",
@@ -2792,7 +2792,7 @@
       {
         "title": "Deux variables : le gradient remplace la pente",
         "front": "f(x, y) = (x − 2)² + (y + 1)², départ (3, 0), α = 0,1. Comment met-on à jour deux variables ?",
-        "body": "Avec plusieurs variables, il y a une pente **par variable** : les dérivées partielles, rangées dans le **gradient**. La formule devient **w ← w − α · ∇f(w)**, ce qui veut dire : **chaque variable fait son propre pas avec sa propre pente, toutes en même temps**.\nIci ∇f(x, y) = (**2(x − 2)**, **2(y + 1)**).\n**Départ** (3, 0).\n**Itération 1** : pentes (2 × 1, 2 × 1) = (2, 2). x = 3 − 0,2 = **2,8** ; y = 0 − 0,2 = **−0,2**.\n**Itération 2** : pentes (1,6 ; 1,6). x = **2,64** ; y = **−0,36**.\n**Itération 3** : x = **2,512** ; y = **−0,488**.\n**Itération 4** : x = **2,4096** ; y = **−0,5904**.\n**Itération 5** : x = **2,32768** ; y = **−0,67232**.\nLe point glisse vers **(2, −1)**, le fond du bol (là où x − 2 = 0 et y + 1 = 0). Chaque coordonnée descend indépendamment, guidée par sa pente. Avec un million de poids, c'est pareil : un million de petits pas simultanés.",
+        "body": "Avec plusieurs variables, il y a une pente **par variable** : les dérivées partielles, rangées dans le **gradient**. La formule devient **w ← w − α · ∇f(w)**, ce qui veut dire : **chaque variable fait son propre pas avec sa propre pente, toutes en même temps**.\nExemple : **f(x, y) = (x − 2)² + (y + 1)²**, α = 0,1. Son gradient : ∇f(x, y) = (**2(x − 2)**, **2(y + 1)**).\n**Départ** (3, 0).\n**Itération 1** : pentes (2 × 1, 2 × 1) = (2, 2). x = 3 − 0,2 = **2,8** ; y = 0 − 0,2 = **−0,2**.\n**Itération 2** : pentes (1,6 ; 1,6). x = **2,64** ; y = **−0,36**.\n**Itération 3** : x = **2,512** ; y = **−0,488**.\n**Itération 4** : x = **2,4096** ; y = **−0,5904**.\n**Itération 5** : x = **2,32768** ; y = **−0,67232**.\nLe point glisse vers **(2, −1)**, le fond du bol (là où x − 2 = 0 et y + 1 = 0). Chaque coordonnée descend indépendamment, guidée par sa pente. Avec un million de poids, c'est pareil : un million de petits pas simultanés.",
         "keypoints": [
           "**w ← w − α · ∇f(w)** : chaque variable avec sa dérivée partielle, en même temps",
           "∇f = (2(x − 2), 2(y + 1))",
@@ -2829,7 +2829,7 @@
       {
         "title": "Coder l'algorithme une fois pour toutes",
         "front": "Comment écrire une fonction gradient_descent générique, réutilisable pour n'importe quelle fonction ?",
-        "body": "L'algorithme ne dépend pas de la fonction à minimiser : seule la **dérivée** change. On écrit donc une fonction qui reçoit la dérivée **en paramètre**.\n`gradient_descent(n_iterations, learning_rate, x_init, f_derivative)` :\n`x = x_init`\nrépéter `n_iterations` fois :\n    `g = f_derivative(x)` (la pente, ou le gradient, à l'endroit actuel)\n    pour chaque composante j : `x[j] = x[j] − learning_rate × g[j]`\nrenvoyer `x`\nx est un **vecteur** (une case par variable), et **f_derivative** est **une fonction qu'on passe comme argument** (en C++ un `std::function`, en Python n'importe quelle fonction). Pour minimiser (x − 2)², on passe la dérivée 2(x − 2). Pour entraîner une régression linéaire, on passe le gradient de la MSE. Même code, seul le paramètre change : c'est ce qu'on appelle un algorithme **générique**.",
+        "body": "L'algorithme ne dépend pas de la fonction à minimiser : seule la **dérivée** change. On écrit donc une fonction qui reçoit la dérivée **en paramètre**.\n`gradient_descent(n_iterations, learning_rate, x_init, f_derivative)` :\n`x = x_init`\nrépéter `n_iterations` fois :\n    `g = f_derivative(x)` (la pente, ou le gradient, à l'endroit actuel)\n    pour chaque composante j : `x[j] = x[j] − learning_rate × g[j]`\nrenvoyer `x`\nx est un **vecteur** (une case par variable), et **f_derivative** est **une fonction qu'on passe comme argument** (en Python, n'importe quelle fonction peut être passée ainsi). Pour minimiser (x − 2)², on passe la dérivée 2(x − 2). Pour entraîner une régression linéaire, on passe le gradient de la MSE. Même code, seul le paramètre change : c'est ce qu'on appelle un algorithme **générique**.",
         "keypoints": [
           "Entrées : nb d'itérations, α, point de départ (vecteur), **fonction gradient**",
           "Boucle : `g = f_derivative(x)` puis `x[j] -= learning_rate · g[j]`",
@@ -2867,7 +2867,7 @@
         "topic": "principe"
       },
       {
-        "q": "f(x) = (x − 2)², x0 = 3, α = 0,1. Que vaut x1 ?",
+        "q": "On applique la descente de gradient (on part de x0 et on répète x ← x − α·f′(x), α étant le learning rate) à f(x) = (x − 2)², avec x0 = 3 et α = 0,1. Que vaut x1, après une itération ?",
         "choices": [
           "2,8",
           "3,2",
@@ -2880,7 +2880,7 @@
         "topic": "corrigé"
       },
       {
-        "q": "f(x) = (x − 2)², x0 = 3, α = 0,1. Que vaut x2, après deux itérations ?",
+        "q": "On applique la descente de gradient (on part de x0 et on répète x ← x − α·f′(x), α étant le learning rate) à f(x) = (x − 2)², avec x0 = 3 et α = 0,1. Que vaut x2, après deux itérations ?",
         "choices": [
           "2,64",
           "2,6",
@@ -2888,12 +2888,12 @@
           "2,48"
         ],
         "answer": 0,
-        "explain": "f′(2,8) = 1,6. x2 = 2,8 − 0,16 = 2,64. Le pas n'est plus 0,2 comme au premier tour : la pente a diminué.",
-        "difficulty": "moyen",
+        "explain": "f′(x) = 2(x − 2). f′(3) = 2, x1 = 3 − 0,2 = 2,8. f′(2,8) = 1,6, x2 = 2,8 − 0,16 = 2,64. Le pas n'est plus 0,2 comme au premier tour : la pente a diminué. 2,6 réutilise le premier pas.",
+        "difficulty": "difficile",
         "topic": "corrigé"
       },
       {
-        "q": "Vers quelle valeur converge la descente de gradient sur (x − 2)² ?",
+        "q": "On applique la descente de gradient à f(x) = (x − 2)² avec un petit learning rate. Vers quelle valeur de x converge-t-elle ?",
         "choices": [
           "2",
           "0",
@@ -2906,7 +2906,7 @@
         "topic": "corrigé"
       },
       {
-        "q": "f(x) = (x − 2)², x0 = 1, α = 0,1. Que vaut x1 ?",
+        "q": "On applique la descente de gradient (on part de x0 et on répète x ← x − α·f′(x), α étant le learning rate) à f(x) = (x − 2)², avec x0 = 1 et α = 0,1. Que vaut x1, après une itération ?",
         "choices": [
           "1,2",
           "0,8",
@@ -2928,11 +2928,11 @@
         ],
         "answer": 0,
         "explain": "Sur (x − 2)², les pas valent 0,2 puis 0,16 puis 0,128 : la dérivée 2(x − 2) tend vers 0 quand x approche de 2. α, lui, ne bouge pas.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "principe"
       },
       {
-        "q": "f(x) = (x − 2)², x0 = 3, α = 0,3. Que vaut x1 ?",
+        "q": "On applique la descente de gradient (on part de x0 et on répète x ← x − α·f′(x), α étant le learning rate) à f(x) = (x − 2)², avec x0 = 3 et un learning rate plus grand, α = 0,3. Que vaut x1 ?",
         "choices": [
           "2,4",
           "2,7",
@@ -2958,7 +2958,7 @@
         "topic": "learning rate"
       },
       {
-        "q": "f(x) = (x − 2)², x0 = 3, α = 1. Que se passe-t-il ?",
+        "q": "On applique la descente de gradient (on part de x0 et on répète x ← x − α·f′(x), α étant le learning rate) à f(x) = (x − 2)², avec x0 = 3 et α = 1. Que se passe-t-il au fil des itérations ?",
         "choices": [
           "x alterne entre 3 et 1 sans converger",
           "x atteint 2 dès la première itération",
@@ -2984,7 +2984,7 @@
         "topic": "multi-variables"
       },
       {
-        "q": "f(x, y) = (x − 2)² + (y + 1)², départ (3, 0), α = 0,1. Où est-on après une itération ?",
+        "q": "On applique la descente de gradient (chaque variable fait le pas −α × sa dérivée partielle) à f(x, y) = (x − 2)² + (y + 1)², départ (3, 0), α = 0,1. Où est-on après une itération ?",
         "choices": [
           "(2,8 ; −0,2)",
           "(2,8 ; 0,2)",
@@ -3023,7 +3023,7 @@
         "topic": "convergence"
       },
       {
-        "q": "On code une descente de gradient générique gradient_descent(n_iterations, learning_rate, x_init, f_derivative). Pourquoi la fonction gradient f_derivative est-elle passée en paramètre plutôt que codée en dur ?",
+        "q": "On code une descente de gradient générique gradient_descent(n_iterations, learning_rate, x_init, f_derivative) : elle part de x_init et répète n_iterations fois x ← x − learning_rate · f_derivative(x), puis renvoie x. Pourquoi la fonction gradient f_derivative est-elle un paramètre plutôt que codée en dur ?",
         "choices": [
           "Pour que le même code minimise toute fonction dont on fournit le gradient",
           "Pour éviter de recalculer le gradient à chaque itération de la boucle",
@@ -3058,7 +3058,7 @@
         ],
         "answer": 0,
         "explain": "Boîte noire : sans formule, pas de dérivée, donc pas de pente à suivre. Plusieurs variables (gradient) ou plusieurs minima (risque de minimum local) ne l'empêchent pas de tourner, et une dérivée négative fait simplement augmenter x.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "boîte noire"
       },
       {
@@ -3202,19 +3202,19 @@
       {
         "title": "Brique 1 : prédire",
         "front": "Que fait linear_regression_predict(X, weights) ? Prédictions pour X = [1, 2] avec w = (0, 0) puis w = (0,8 ; 1,3) ?",
-        "body": "Pour **chaque valeur x** de la liste X, on calcule **weights[0] + weights[1] × x** et on range le résultat dans une liste de sortie. On obtient **autant de prédictions que d'exemples**.\nAvec X = [1, 2] :\n**w = (0, 0)** : 0 + 0 × 1 = **0** et 0 + 0 × 2 = **0** → prédictions [0, 0]. Une droite plate à hauteur zéro : le modèle « ne sait rien ».\n**w = (0,8 ; 1,3)** : 0,8 + 1,3 × 1 = **2,1** et 0,8 + 1,3 × 2 = **3,4** → prédictions [2,1 ; 3,4].\nEn code : une boucle `for (float x : X)` qui fait `predictions.push_back(weights[0] + weights[1] * x)`. C'est aussi ce qu'on appelle l'**inférence** : une fois les poids trouvés, prédire ne coûte qu'une multiplication et une addition par exemple.",
+        "body": "Pour **chaque valeur x** de la liste X, on calcule **weights[0] + weights[1] × x** et on range le résultat dans une liste de sortie. On obtient **autant de prédictions que d'exemples**.\nAvec X = [1, 2] :\n**w = (0, 0)** : 0 + 0 × 1 = **0** et 0 + 0 × 2 = **0** → prédictions [0, 0]. Une droite plate à hauteur zéro : le modèle « ne sait rien ».\n**w = (0,8 ; 1,3)** : 0,8 + 1,3 × 1 = **2,1** et 0,8 + 1,3 × 2 = **3,4** → prédictions [2,1 ; 3,4].\nEn code : une boucle sur les x de X qui ajoute `weights[0] + weights[1] * x` à la liste `predictions`. C'est aussi ce qu'on appelle l'**inférence** : une fois les poids trouvés, prédire ne coûte qu'une multiplication et une addition par exemple.",
         "keypoints": [
           "Pour chaque x : **weights[0] + weights[1] × x**",
           "X = [1, 2], w = (0, 0) → **[0, 0]**",
           "X = [1, 2], w = (0,8 ; 1,3) → **[2,1 ; 3,4]**",
-          "Autant de prédictions que d'exemples ; boucle for + push_back"
+          "Autant de prédictions que d'exemples , une boucle sur X"
         ],
         "tier": 1
       },
       {
         "title": "Brique 2 : mesurer l'erreur avec la MSE",
         "front": "Comment coder mse(y, y_pred) ? Calcule-la pour y = [3, 5] et ŷ = [0, 0]",
-        "body": "Trois gestes : pour chaque exemple, **erreur = prédiction − attendu** ; on met l'erreur **au carré** ; à la fin on fait la **moyenne**.\ny = [3, 5], ŷ = [0, 0] :\nerreurs : 0 − 3 = **−3** et 0 − 5 = **−5**\ncarrés : **9** et **25**\nmoyenne : (9 + 25) / 2 = **17**\nEn code : une somme de `error * error` dans une boucle, puis `/ y.size()`. Détail utile : dans la MSE, écrire y − ŷ ou ŷ − y **ne change rien**, le carré efface le signe. Ce ne sera plus vrai pour le gradient.\nÀ quoi sert le nombre 17 ? À **suivre** l'entraînement (il doit baisser à chaque itération) et à **évaluer** le modèle final sur le jeu de test. MSE = 0 voudrait dire des prédictions parfaites.",
+        "body": "Trois gestes : pour chaque exemple, **erreur = prédiction − attendu** ; on met l'erreur **au carré** ; à la fin on fait la **moyenne**.\ny = [3, 5], ŷ = [0, 0] :\nerreurs : 0 − 3 = **−3** et 0 − 5 = **−5**\ncarrés : **9** et **25**\nmoyenne : (9 + 25) / 2 = **17**\nEn code : une somme de `error * error` dans une boucle, puis une division par le nombre d'exemples n. Détail utile : dans la MSE, écrire y − ŷ ou ŷ − y **ne change rien**, le carré efface le signe. Ce ne sera plus vrai pour le gradient.\nÀ quoi sert le nombre 17 ? À **suivre** l'entraînement (il doit baisser à chaque itération) et à **évaluer** le modèle final sur le jeu de test. MSE = 0 voudrait dire des prédictions parfaites.",
         "keypoints": [
           "erreur → carré → **moyenne**",
           "y = [3, 5], ŷ = [0, 0] → erreurs [−3, −5] → carrés [9, 25] → **MSE = 17**",
@@ -3237,12 +3237,12 @@
       },
       {
         "title": "Brique 4 : mettre à jour les poids",
-        "front": "Comment passe-t-on du gradient aux nouveaux poids ? Comment réutiliser gradient_descent ?",
-        "body": "Chaque poids fait un pas **à l'opposé** de sa composante du gradient :\n**w0 ← w0 − α × grad0**\n**w1 ← w1 − α × grad1**\nGradient négatif → le poids **augmente** ; positif → il **diminue**. α (le learning rate, par exemple 0,1) règle la taille du pas.\nPas besoin d'écrire une nouvelle boucle : la fonction générique `gradient_descent(n_iterations, learning_rate, x_init, f_derivative)` fait exactement ça pour n'importe quel gradient. Il suffit de lui donner **le point de départ** (les poids actuels) et **la fonction gradient**. En C++, on passe une **lambda** qui garde X et y sous la main : `[&](const vector<float>& w) { return linear_mse_gradient(X, y, w); }`. Ainsi f_derivative(w) renvoie le gradient de la MSE au point w, et la descente de gradient ne voit qu'une fonction w → gradient, exactement comme pour (x − 2)².",
+        "front": "Comment passe-t-on du gradient aux nouveaux poids ? Comment réutiliser une fonction gradient_descent générique ?",
+        "body": "Chaque poids fait un pas **à l'opposé** de sa composante du gradient :\n**w0 ← w0 − α × grad0**\n**w1 ← w1 − α × grad1**\nGradient négatif → le poids **augmente** ; positif → il **diminue**. α (le learning rate, par exemple 0,1) règle la taille du pas.\nPas besoin d'écrire une nouvelle boucle : la fonction générique `gradient_descent(n_iterations, learning_rate, x_init, f_derivative)` du chapitre 7 fait exactement ça. Elle part de x_init et répète `x ← x − learning_rate × f_derivative(x)`. Il suffit de lui donner **le point de départ** (les poids actuels) et **la fonction gradient**.\nPetit problème : gradient_descent appelle f_derivative avec **un seul argument**, le point actuel. Or le gradient de la MSE dépend des poids w **et** des données X, y. Solution : on fournit une fonction qui **ne dépend que des poids**, X et y étant fixés une fois pour toutes. En pseudo-code :\n`gradient_de_w(w) = linear_mse_gradient(X, y, w)`\nEn Python, ça s'écrit `lambda w: linear_mse_gradient(X, y, w)`. La descente de gradient ne voit alors qu'une fonction w → gradient, exactement comme la dérivée 2(x − 2) pour (x − 2)² : les données restent figées pendant l'entraînement, seuls les poids bougent.",
         "keypoints": [
           "**w0 ← w0 − α·grad0**, **w1 ← w1 − α·grad1**",
           "Gradient négatif → poids augmente ; positif → diminue",
-          "gradient_descent générique + lambda `[&](w) { return linear_mse_gradient(X, y, w); }`",
+          "gradient_descent attend une fonction **des poids seuls** : on lui passe gradient_de_w(w) = linear_mse_gradient(X, y, w), avec X et y fixés",
           "Même algorithme que pour (x − 2)², seul le gradient change"
         ],
         "tier": 2
@@ -3262,7 +3262,7 @@
       },
       {
         "title": "Les itérations suivantes : la MSE fond",
-        "front": "Continue l'exemple sur 2 itérations de plus. Que deviennent les poids et la MSE ?",
+        "front": "X = [1, 2], y = [3, 5], α = 0,1 : après une itération, les poids valent (0,8 ; 1,3). Déroule 2 itérations de plus. Que deviennent les poids et la MSE ?",
         "body": "**Itération 2**, départ w = (0,8 ; 1,3). Prédictions [2,1 ; 3,4], erreurs [−0,9 ; −1,6].\ngrad0 = 2 × moyenne(−0,9 ; −1,6) = 2 × (−1,25) = **−2,5**\ngrad1 = 2 × moyenne(−0,9×1 ; −1,6×2) = 2 × moyenne(−0,9 ; −3,2) = **−4,1**\nw0 = 0,8 + 0,25 = **1,05** ; w1 = 1,3 + 0,41 = **1,71**\nPrédictions [2,76 ; 4,47], erreurs [−0,24 ; −0,53], **MSE ≈ 0,169**.\n**Itération 3**, départ (1,05 ; 1,71).\ngrad0 = 2 × (−0,385) = **−0,77** ; grad1 = 2 × moyenne(−0,24 ; −1,06) = **−1,30**\nw0 ≈ **1,127** ; w1 ≈ **1,84**\nPrédictions [2,97 ; 4,81], erreurs [−0,03 ; −0,19], **MSE ≈ 0,019**.\nLa MSE fait **17 → 1,685 → 0,169 → 0,019** : divisée par 10 à chaque tour au début. Les poids (1,13 ; 1,84) se rapprochent de (1, 2). Les gradients rétrécissent avec les erreurs, donc les pas aussi, comme sur la parabole. Après quelques dizaines d'itérations, la droite passe par les deux points.",
         "keypoints": [
           "Itération 2 : gradient (−2,5 ; −4,1) → w = **(1,05 ; 1,71)**, MSE ≈ **0,169**",
@@ -3275,7 +3275,7 @@
       {
         "title": "Ranger les briques dans une classe LinearRegression",
         "front": "Quelles méthodes a la classe LinearRegression et que fait fit ?",
-        "body": "Une classe **LinearRegression** garde les poids dans un attribut `weights` et expose cinq méthodes.\n**setWeights(w)** / **getWeights()** : écrire et lire les poids (pour partir de (0, 0) ou de petites valeurs aléatoires, et pour afficher le résultat).\n**predict(X)** : la brique 1, avec les poids de l'objet.\n**mse(X, y)** : prédit puis mesure, l'erreur du modèle sur un jeu de données.\n**fit(X, y, learning_rate)** : **l'entraînement**. Elle appelle `gradient_descent(n_iterations, learning_rate, weights, lambda du gradient de la MSE)` et range le vecteur renvoyé dans `weights`. C'est toute la boucle des quatre briques, en une ligne.\nUtilisation typique : `model.fit(X_train, y_train, 0.01)`, puis `model.mse(X_test, y_test)` pour voir si ça généralise, puis `model.predict(nouveaux_x)`. Bonus : une classe Vector avec + et * surchargés permet d'écrire `w = w − alpha * g` directement.",
+        "body": "Une classe **LinearRegression** garde les poids dans un attribut `weights` et expose cinq méthodes.\n**setWeights(w)** / **getWeights()** : écrire et lire les poids (pour partir de (0, 0) ou de petites valeurs aléatoires, et pour afficher le résultat).\n**predict(X)** : la brique 1, avec les poids de l'objet.\n**mse(X, y)** : prédit puis mesure, l'erreur du modèle sur un jeu de données.\n**fit(X, y, learning_rate)** : **l'entraînement**. Elle appelle `gradient_descent(n_iterations, learning_rate, weights, gradient_de_w)`, où gradient_de_w(w) renvoie le gradient de la MSE en w (X et y fixés), et range le vecteur renvoyé dans `weights`. C'est toute la boucle des quatre briques, en une ligne.\nUtilisation typique : `model.fit(X_train, y_train, 0.01)`, puis `model.mse(X_test, y_test)` pour voir si ça généralise, puis `model.predict(nouveaux_x)`.",
         "keypoints": [
           "Attribut `weights` ; **setWeights / getWeights**",
           "**predict(X)**, **mse(X, y)**",
@@ -3337,7 +3337,7 @@
         "topic": "mse"
       },
       {
-        "q": "On code le gradient de la MSE d'une régression ŷ = w0 + w1·x : grad0 pour w0, grad1 pour w1, avec error = prediction − y[i]. Qu'accumule grad1 à chaque exemple i ?",
+        "q": "On code le gradient de la MSE d'une régression ŷ = w0 + w1·x sur n exemples (X[i], y[i]) : grad0 pour w0, grad1 pour w1, avec error = prediction − y[i]. Qu'ajoute-t-on à grad1 pour chaque exemple i ?",
         "choices": [
           "error · X[i]",
           "error",
@@ -3376,7 +3376,7 @@
         "topic": "descente"
       },
       {
-        "q": "Une classe LinearRegression expose predict, mse, fit, setWeights et getWeights. Que fait fit(X, y, learning_rate) ?",
+        "q": "Une classe LinearRegression garde ses poids et expose predict, mse, fit, setWeights et getWeights. Que fait fit(X, y, learning_rate) ?",
         "choices": [
           "Lance la descente de gradient sur la MSE et remplace les poids par le résultat",
           "Calcule les prédictions sur X et renvoie la MSE obtenue avec les poids actuels",
@@ -3384,12 +3384,12 @@
           "Initialise les poids à partir de la moyenne de y et de la pente moyenne"
         ],
         "answer": 0,
-        "explain": "fit = entraînement : gradient_descent(n_iter, learning_rate, weights, gradient de la MSE), puis weights = résultat. Calculer la MSE, c'est la méthode mse.",
+        "explain": "fit = l'entraînement : elle lance la descente de gradient sur la MSE en partant des poids actuels, puis range les poids obtenus dans l'objet. Calculer la MSE, c'est la méthode mse.",
         "difficulty": "facile",
         "topic": "classe"
       },
       {
-        "q": "Régression linéaire sur X = [1, 2], y = [3, 5], poids (0, 0). Quelle est la MSE ?",
+        "q": "Régression linéaire ŷ = w0 + w1·x, données X = [1, 2] et y = [3, 5], poids (w0, w1) = (0, 0). Quelle est la MSE ?",
         "choices": [
           "17",
           "8",
@@ -3402,7 +3402,7 @@
         "topic": "exemple"
       },
       {
-        "q": "Régression linéaire sur X = [1, 2], y = [3, 5]. Quel est le gradient de la MSE par rapport aux poids (w0, w1), en (0, 0) ?",
+        "q": "Régression linéaire ŷ = w0 + w1·x, données X = [1, 2] et y = [3, 5]. Quel est le gradient de la MSE par rapport aux poids (w0, w1), au point (0, 0) ?",
         "choices": [
           "(−8, −13)",
           "(8, 13)",
@@ -3415,7 +3415,7 @@
         "topic": "exemple"
       },
       {
-        "q": "Régression linéaire sur X = [1, 2], y = [3, 5], poids initiaux (0, 0), α = 0,1. Que valent les poids après une itération ?",
+        "q": "Régression linéaire ŷ = w0 + w1·x, données X = [1, 2] et y = [3, 5], poids initiaux (w0, w1) = (0, 0), learning rate α = 0,1. Que valent les poids après une itération de descente de gradient sur la MSE ?",
         "choices": [
           "(0,8 ; 1,3)",
           "(−0,8 ; −1,3)",
@@ -3423,12 +3423,12 @@
           "(0,8 ; 0,5)"
         ],
         "answer": 0,
-        "explain": "w0 = 0 − 0,1·(−8) = 0,8 ; w1 = 0 − 0,1·(−13) = 1,3. Le signe négatif du gradient fait monter les poids.",
+        "explain": "Gradient en (0, 0) : (−8, −13). w0 = 0 − 0,1·(−8) = 0,8 ; w1 = 0 − 0,1·(−13) = 1,3. Le signe négatif du gradient fait monter les poids.",
         "difficulty": "difficile",
         "topic": "exemple"
       },
       {
-        "q": "Régression linéaire sur X = [1, 2], y = [3, 5], poids (0,8 ; 1,3). Que vaut la MSE ?",
+        "q": "Régression linéaire ŷ = w0 + w1·x, données X = [1, 2] et y = [3, 5], poids (w0, w1) = (0,8 ; 1,3). Que vaut la MSE ?",
         "choices": [
           "1,685",
           "3,37",
@@ -3441,7 +3441,7 @@
         "topic": "exemple"
       },
       {
-        "q": "Vers quels poids (biais, pente) converge une régression linéaire entraînée sur X = [1, 2], y = [3, 5] ?",
+        "q": "Régression linéaire ŷ = w0 + w1·x, entraînée par descente de gradient sur X = [1, 2], y = [3, 5]. Vers quels poids (w0, w1) = (biais, pente) converge-t-elle ?",
         "choices": [
           "(1, 2)",
           "(2, 1)",
@@ -3449,12 +3449,12 @@
           "(3, 5)"
         ],
         "answer": 0,
-        "explain": "3 = 2·1 + 1 et 5 = 2·2 + 1 : les points sont sur la droite y = 2x + 1, biais 1 et pente 2, MSE finale 0. (0,8 ; 1,3) n'est que la première étape.",
+        "explain": "3 = 2·1 + 1 et 5 = 2·2 + 1 : les points sont sur la droite y = 2x + 1, biais 1 et pente 2, MSE finale 0. (0,8 ; 1,3) n'est que le résultat de la première itération depuis (0, 0) avec α = 0,1.",
         "difficulty": "moyen",
         "topic": "exemple"
       },
       {
-        "q": "Dans le calcul du gradient de la MSE, on code l'erreur comme error = y[i] − prediction au lieu de prediction − y[i], puis on met à jour w ← w − α·g. Conséquence ?",
+        "q": "On code le gradient de la MSE d'une régression linéaire en écrivant l'erreur error = y[i] − prediction au lieu de prediction − y[i], puis on met à jour les poids par w ← w − α·g. Quelle est la conséquence ?",
         "choices": [
           "Le gradient est inversé et la mise à jour w − α·g fait monter la loss",
           "La MSE devient négative et l'entraînement s'arrête aussitôt",
@@ -3480,16 +3480,16 @@
         "topic": "modèle"
       },
       {
-        "q": "La fonction générique gradient_descent attend une fonction gradient qui ne prend que les poids w. Pour entraîner la régression, on lui passe la lambda [&](w) { return linear_mse_gradient(X, y, w); }. Pourquoi une lambda ?",
+        "q": "Une fonction générique gradient_descent(n_iterations, learning_rate, x_init, f_derivative) minimise une fonction en répétant x ← x − learning_rate · f_derivative(x), où f_derivative ne reçoit que le point x. Pour entraîner une régression linéaire, le gradient de la MSE dépend des poids w mais aussi des données X et y. Que faut-il passer comme f_derivative ?",
         "choices": [
-          "Pour fournir une fonction qui ne dépend que de w, X et y étant capturés",
-          "Pour éviter la copie de X et y à chaque itération de la boucle",
-          "Pour que gradient_descent puisse modifier X et y pendant l'entraînement",
-          "Pour différer le calcul du gradient jusqu'à la fin de la boucle"
+          "Une fonction de w seul, qui calcule le gradient de la MSE avec X et y fixés",
+          "La fonction de gradient telle quelle, qui attend X, y et w en entrée",
+          "Le gradient calculé une seule fois en (0, 0), réutilisé à chaque tour",
+          "Une fonction de X et y seuls, qui met elle-même à jour les poids"
         ],
         "answer": 0,
-        "explain": "gradient_descent attend une fonction w → gradient. La lambda fixe le dataset et ne laisse varier que les poids.",
-        "difficulty": "moyen",
+        "explain": "gradient_descent appelle f_derivative(w) avec un seul argument. On l'enveloppe donc : gradient_de_w(w) = linear_mse_gradient(X, y, w), X et y restant fixés (en Python : lambda w: linear_mse_gradient(X, y, w)). Une fonction à trois arguments ne serait pas appelable ainsi, et un gradient calculé une seule fois ne suivrait pas les poids qui bougent.",
+        "difficulty": "difficile",
         "topic": "descente"
       },
       {
@@ -3506,7 +3506,7 @@
         "topic": "pipeline"
       },
       {
-        "q": "Après entraînement sur X = [1, 2], y = [3, 5], les poids valent (1, 2). Quelle droite le modèle a-t-il trouvée ?",
+        "q": "Une régression linéaire ŷ = w0 + w1·x, entraînée sur X = [1, 2], y = [3, 5], finit avec (w0, w1) = (1, 2). Quelle droite a-t-elle trouvée ?",
         "choices": [
           "ŷ = 1 + 2x",
           "ŷ = 2 + 1·x",
@@ -3514,12 +3514,12 @@
           "ŷ = (1 + 2)·x"
         ],
         "answer": 0,
-        "explain": "weights[0] est le biais (1) et weights[1] la pente (2) : ŷ = 1 + 2x, qui passe bien par (1, 3) et (2, 5).",
+        "explain": "w0 est le biais (1) et w1 la pente (2) : ŷ = 1 + 2x, qui passe bien par (1, 3) et (2, 5).",
         "difficulty": "facile",
         "topic": "résultat"
       },
       {
-        "q": "Régression linéaire sur X = [1, 2], y = [3, 5], poids (0,8 ; 1,3). Quel est le gradient de la MSE par rapport aux poids (w0, w1) ?",
+        "q": "Régression linéaire ŷ = w0 + w1·x, données X = [1, 2] et y = [3, 5], poids (w0, w1) = (0,8 ; 1,3). Quel est le gradient de la MSE par rapport à (w0, w1) ?",
         "choices": [
           "(−2,5 ; −4,1)",
           "(2,5 ; 4,1)",
@@ -3794,7 +3794,7 @@
         ],
         "answer": 0,
         "explain": "3/6 + 2/6 − 1/6 = 4/6 : le 6 est à la fois pair et > 4, on le retire une fois. 5/6 le compte deux fois ; 1/6 est le ET, pas le OU.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "ou"
       },
       {
@@ -3911,7 +3911,7 @@
         ],
         "answer": 0,
         "explain": "6 × 0,5 + (1 + 2 + 3 + 4 + 5) × 0,1 = 3 + 1,5 = 4,5. Les probabilités somment bien à 1 : 0,5 + 5 × 0,1.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "espérance"
       },
       {
@@ -3928,12 +3928,12 @@
         "topic": "vraisemblance"
       },
       {
-        "q": "Avec ε-greedy et ε = 0,1, que fait l'agent 90 % du temps ?",
+        "q": "Avec la stratégie ε-greedy, qui arbitre entre explorer et exploiter, et ε = 0,1, que fait l'agent 90 % du temps ?",
         "choices": [
           "Il exploite : il prend le meilleur choix connu",
           "Il explore : il prend un choix au hasard",
-          "Il alterne : un choix connu, puis un choix au hasard",
-          "Il attend : il ne choisit rien tant qu'il n'est pas sûr"
+          "Il alterne : un choix connu, puis un au hasard",
+          "Il attend : il ne choisit rien tant qu'il hésite"
         ],
         "answer": 0,
         "explain": "Probabilité 1 − ε = 0,9 d'exploiter (greedy), ε = 0,1 d'explorer au hasard. C'est le tirage au sort qui décide à chaque tour, pas une alternance.",
@@ -3963,7 +3963,7 @@
         ],
         "answer": 0,
         "explain": "La sigmoïde donne la probabilité de la classe 1 sachant l'entrée x. Le prior P(classe = 1) ne dépend pas de x, et P(x | classe) est le terme de vraisemblance de Bayes.",
-        "difficulty": "moyen",
+        "difficulty": "difficile",
         "topic": "lien ML"
       }
     ],

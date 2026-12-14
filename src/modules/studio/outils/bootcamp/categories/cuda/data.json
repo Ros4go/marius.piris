@@ -165,7 +165,7 @@
         "topic": "CUDA"
       },
       {
-        "q": "Qu'a changé CUDA par rapport au GPGPU des années 2000 ?",
+        "q": "Qu'a changé CUDA par rapport au GPGPU des années 2000, où l'on détournait les shaders graphiques pour calculer ?",
         "choices": [
           "Plus besoin de déguiser un calcul en rendu graphique",
           "Les GPU sont devenus programmables pour la première fois",
@@ -199,12 +199,12 @@
           "De son exécution des instructions dans le désordre"
         ],
         "answer": 0,
-        "explain": "Un cœur de GPU tourne autour de 1,5 à 2 GHz, souvent moins qu'un CPU, avec peu de cache et sans exécution dans le désordre. La force du GPU est le nombre de cœurs.",
+        "explain": "Un cœur de GPU tourne autour de 1,5 à 2,5 GHz, souvent moins qu'un CPU, avec peu de cache et sans exécution dans le désordre. La force du GPU est le nombre de cœurs.",
         "difficulty": "moyen",
         "topic": "CPU vs GPU"
       },
       {
-        "q": "À quoi un GPU consacre-t-il l'essentiel de la surface de sa puce ?",
+        "q": "Par rapport à un CPU, à quoi un GPU consacre-t-il l'essentiel de la surface de sa puce ?",
         "choices": [
           "Aux unités de calcul",
           "Aux mémoires cache",
@@ -217,7 +217,7 @@
         "topic": "CPU vs GPU"
       },
       {
-        "q": "Qu'appelle-t-on le parallélisme de données ?",
+        "q": "En calcul parallèle, qu'appelle-t-on le parallélisme de données ?",
         "choices": [
           "La même opération sur beaucoup de données indépendantes",
           "Des traitements différents qui tournent en même temps",
@@ -230,7 +230,7 @@
         "topic": "parallélisme"
       },
       {
-        "q": "Lequel de ces traitements profitera le moins d'un GPU ?",
+        "q": "Lequel de ces traitements profitera le moins d'un portage sur GPU ?",
         "choices": [
           "Une suite où chaque terme dépend du précédent",
           "Un filtre appliqué à chaque pixel d'une image",
@@ -243,7 +243,7 @@
         "topic": "parallélisme"
       },
       {
-        "q": "Pourquoi porter sur GPU un calcul sur quelques milliers d'éléments peut-il le ralentir ?",
+        "q": "Pourquoi porter sur GPU un calcul simple portant sur quelques milliers d'éléments peut-il le ralentir ?",
         "choices": [
           "Les copies et le lancement coûtent plus que le calcul",
           "Le GPU refuse les tableaux de moins d'un million d'éléments",
@@ -256,7 +256,7 @@
         "topic": "limites"
       },
       {
-        "q": "Ton programme passe 80 % de son temps à attendre des lectures sur le disque. Qu'apportera le GPU ?",
+        "q": "Ton programme passe 80 % de son temps à attendre des lectures sur le disque. Qu'apportera le portage de ses calculs sur GPU ?",
         "choices": [
           "Presque rien : le calcul n'est pas le goulot",
           "Une accélération sur 80 % du temps total du programme",
@@ -269,7 +269,7 @@
         "topic": "limites"
       },
       {
-        "q": "Que dit la loi d'Amdahl ?",
+        "q": "En calcul parallèle, que dit la loi d'Amdahl ?",
         "choices": [
           "La partie séquentielle limite l'accélération possible",
           "La puissance des GPU double à peu près tous les deux ans",
@@ -282,7 +282,7 @@
         "topic": "Amdahl"
       },
       {
-        "q": "Un programme est parallélisable à 90 %. Quelle accélération maximale, même avec un GPU infiniment rapide ?",
+        "q": "Un programme est parallélisable à 90 % (les 10 % restants sont séquentiels). D'après la loi d'Amdahl, quelle accélération maximale peut-on espérer, même avec un GPU infiniment rapide ?",
         "choices": [
           "10×",
           "90×",
@@ -321,9 +321,9 @@
         "topic": "histoire"
       },
       {
-        "q": "Qu'apporte une architecture GPU « unifiée » par rapport aux générations précédentes ?",
+        "q": "Vers 2006 (GeForce 8800), les GPU NVIDIA sont passés à une architecture « unifiée ». Qu'apportait-elle par rapport aux générations précédentes ?",
         "choices": [
-          "Un seul type de cœur pour toutes les étapes",
+          "Un seul type de cœur pour toutes les étapes du rendu",
           "Le CPU et le GPU réunis sur la même puce",
           "Une mémoire commune entre le CPU et le GPU",
           "Un pilote unique pour toutes les marques de cartes"
@@ -347,7 +347,7 @@
         "topic": "usages"
       },
       {
-        "q": "Pourquoi un moteur de jeu utilise-t-il plutôt des compute shaders que CUDA pour ses calculs GPU ?",
+        "q": "Pourquoi un moteur de jeu vidéo utilise-t-il plutôt des compute shaders (DirectX, Vulkan) que CUDA pour ses calculs sur GPU ?",
         "choices": [
           "Les compute shaders marchent sur toutes les cartes",
           "CUDA ne sait pas faire de calcul en temps réel",
@@ -386,7 +386,7 @@
         "topic": "alternatives"
       },
       {
-        "q": "Que mesurent les FLOPS d'un processeur ?",
+        "q": "Que mesurent les FLOPS d'un processeur (CPU ou GPU) ?",
         "choices": [
           "Ses opérations flottantes par seconde",
           "Ses millions d'instructions par seconde",
@@ -399,7 +399,7 @@
         "topic": "FLOPS"
       },
       {
-        "q": "Une GeForce annonce 35 TFLOPS, une carte de calcul 7,5 TFLOPS. Que vérifier avant de dire que la GeForce calcule plus vite ?",
+        "q": "Une GeForce annonce 35 TFLOPS, une carte de calcul pour datacenter 7,5 TFLOPS. Que vérifier avant de dire que la GeForce calcule plus vite ?",
         "choices": [
           "S'il s'agit de FP32 ou de FP64",
           "La quantité de mémoire vidéo",
@@ -407,12 +407,12 @@
           "La version du bus PCI Express"
         ],
         "answer": 0,
-        "explain": "Les 35 TFLOPS d'une RTX 3090 sont en FP32 ; en FP64 elle tombe à environ 0,56. Une Tesla V100 fait 7,5 TFLOPS en FP64 : plus de dix fois mieux en double précision.",
+        "explain": "Les 35 TFLOPS d'une RTX 3090 sont en FP32 (simple précision) ; en FP64 (double précision) elle tombe à environ 0,56. Une Tesla V100 fait environ 7 à 8 TFLOPS en FP64 : plus de dix fois mieux en double précision.",
         "difficulty": "difficile",
         "topic": "FLOPS"
       },
       {
-        "q": "Sur une carte graphique grand public, pourquoi préférer les float aux double ?",
+        "q": "Sur une carte graphique grand public (GeForce), pourquoi préférer les float aux double dans un kernel CUDA ?",
         "choices": [
           "Le calcul en double y est des dizaines de fois plus lent",
           "Les double sont refusés par le compilateur sur ces cartes",
@@ -425,7 +425,7 @@
         "topic": "FLOPS"
       },
       {
-        "q": "En double (le type par défaut en C++), que vaut le test 0,1 + 0,2 == 0,3 ?",
+        "q": "En C++, avec des double (le type par défaut des littéraux comme `0.1`), que vaut le test `0.1 + 0.2 == 0.3` ?",
         "choices": [
           "Faux",
           "Vrai",
@@ -438,7 +438,7 @@
         "topic": "flottants"
       },
       {
-        "q": "Une somme d'un million de float donne 2498,12 sur GPU et 2498,11 sur CPU. Explication la plus probable ?",
+        "q": "La somme d'un million de float donne 2498,12 avec un kernel CUDA et 2498,11 avec une boucle CPU. Quelle est l'explication la plus probable ?",
         "choices": [
           "Les additions ne sont pas faites dans le même ordre",
           "Le GPU arrondit chaque valeur à deux décimales avant la somme",
@@ -451,7 +451,7 @@
         "topic": "flottants"
       },
       {
-        "q": "Quelle est la bonne façon de vérifier qu'un résultat GPU en float correspond au résultat CPU ?",
+        "q": "Quelle est la bonne façon de vérifier qu'un résultat calculé sur GPU en float correspond au résultat de référence calculé sur CPU ?",
         "choices": [
           "Un écart relatif sous une petite tolérance",
           "Une égalité stricte avec l'opérateur ==, au bit près",
@@ -462,6 +462,20 @@
         "explain": "Les arrondis diffèrent légèrement : on accepte un petit écart relatif (1e-5 par exemple). Comparer les parties entières ou tolérer 1 laisserait passer de vraies erreurs.",
         "difficulty": "moyen",
         "topic": "flottants"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wikipédia : Compute Unified Device Architecture (CUDA)",
+        "url": "https://fr.wikipedia.org/wiki/Compute_Unified_Device_Architecture"
+      },
+      {
+        "label": "Wikipédia : loi d'Amdahl",
+        "url": "https://fr.wikipedia.org/wiki/Loi_d%27Amdahl"
+      },
+      {
+        "label": "Blog NVIDIA : « An Even Easier Introduction to CUDA »",
+        "url": "https://developer.nvidia.com/blog/even-easier-introduction-cuda/"
       }
     ],
     "links": [
@@ -667,7 +681,7 @@
         "topic": "host / device"
       },
       {
-        "q": "Sur un PC, un kernel peut-il lire directement un tableau alloué par le CPU avec un simple malloc ?",
+        "q": "Sur un PC, un kernel CUDA (fonction exécutée sur le GPU) peut-il lire directement un tableau alloué par le CPU avec un simple malloc ?",
         "choices": [
           "Non : il faut d'abord le copier dans la mémoire du GPU",
           "Oui : le GPU lit la RAM du PC comme sa propre mémoire",
@@ -675,12 +689,12 @@
           "Non : un kernel ne reçoit aucune donnée du CPU"
         ],
         "answer": 0,
-        "explain": "Les deux mémoires sont séparées : cudaMalloc puis cudaMemcpy avant le lancement. Un kernel reçoit bien des données du CPU, mais par copie. (La mémoire unifiée et la mémoire épinglée, vues au chapitre 4, offrent d'autres possibilités.)",
+        "explain": "Les deux mémoires sont séparées : cudaMalloc puis cudaMemcpy avant le lancement. Un kernel reçoit bien des données du CPU, mais par copie. (La mémoire unifiée, cudaMallocManaged, et la mémoire épinglée offrent d'autres possibilités.)",
         "difficulty": "moyen",
         "topic": "host / device"
       },
       {
-        "q": "Qu'est-ce qui relie la mémoire du CPU à celle d'une carte graphique dans un PC ?",
+        "q": "Dans un PC, qu'est-ce qui relie la mémoire du CPU (RAM) à celle d'une carte graphique (VRAM) ?",
         "choices": [
           "Le bus PCI Express",
           "Le cache L2 du GPU",
@@ -693,7 +707,7 @@
         "topic": "host / device"
       },
       {
-        "q": "Dans quel ordre se déroule un programme CUDA type ?",
+        "q": "Dans quel ordre se déroulent les étapes d'un programme CUDA type ?",
         "choices": [
           "Réserver, copier vers le GPU, lancer, rapatrier",
           "Lancer, réserver, copier vers le GPU, rapatrier",
@@ -706,7 +720,7 @@
         "topic": "déroulé"
       },
       {
-        "q": "Le CPU obtient un pointeur avec cudaMalloc. Que peut-il en faire ?",
+        "q": "En CUDA, le CPU obtient un pointeur avec cudaMalloc, qui réserve de la mémoire sur le GPU. Que peut-il faire de ce pointeur ?",
         "choices": [
           "Le transmettre au GPU, sans lire ce qu'il désigne",
           "Lire et écrire directement les valeurs pointées",
@@ -719,7 +733,7 @@
         "topic": "déroulé"
       },
       {
-        "q": "Trois kernels s'enchaînent sur les mêmes données. Quelle organisation est la plus efficace ?",
+        "q": "Dans un programme CUDA, trois kernels (fonctions exécutées sur le GPU) s'enchaînent, chacun utilisant le résultat du précédent. Quelle organisation des données est la plus efficace ?",
         "choices": [
           "Garder les données sur le GPU entre les trois",
           "Rapatrier les données sur le CPU après chacun",
@@ -745,7 +759,7 @@
         "topic": "kernel"
       },
       {
-        "q": "Pourquoi un kernel ne peut-il pas renvoyer de valeur ?",
+        "q": "Pourquoi un kernel CUDA (fonction déclarée __global__) ne peut-il pas renvoyer de valeur ?",
         "choices": [
           "Il y a une instance par thread : chacune écrit en mémoire",
           "Le GPU ne sait pas manipuler de valeur de retour de fonction",
@@ -758,7 +772,7 @@
         "topic": "kernel"
       },
       {
-        "q": "Une fonction appelée à l'intérieur d'un kernel doit renvoyer un float. Quel qualificatif lui donner ?",
+        "q": "En CUDA, une fonction appelée à l'intérieur d'un kernel doit renvoyer un float. Quel qualificatif lui donner ?",
         "choices": [
           "__device__",
           "__global__",
@@ -784,7 +798,7 @@
         "topic": "qualificatifs"
       },
       {
-        "q": "Comment sont organisés les threads d'un lancement de kernel ?",
+        "q": "En CUDA, comment sont organisés les threads d'un lancement de kernel ?",
         "choices": [
           "Une grille de blocs, chaque bloc contenant des threads",
           "Une liste unique de threads numérotés",
@@ -797,7 +811,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Dans kernel<<<A, B>>>(), que représentent A et B ?",
+        "q": "En CUDA, dans la syntaxe de lancement `kernel<<<A, B>>>()`, que représentent A et B ?",
         "choices": [
           "A blocs de B threads chacun",
           "A threads par bloc, et B blocs",
@@ -810,7 +824,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Combien de threads au plus peut contenir un bloc sur un GPU récent ?",
+        "q": "En CUDA, combien de threads au plus peut contenir un bloc sur un GPU NVIDIA récent ?",
         "choices": [
           "1024",
           "32",
@@ -823,7 +837,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Pour traiter une image, quelle organisation des threads est la plus naturelle ?",
+        "q": "Pour traiter une image avec un kernel CUDA, à raison d'un thread par pixel, quelle organisation des threads est la plus naturelle ?",
         "choices": [
           "Des blocs et une grille en 2D, alignés sur les pixels",
           "Un seul bloc qui contient un thread par pixel",
@@ -836,7 +850,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Dans un kernel, que contient threadIdx.x ?",
+        "q": "Dans un kernel CUDA, que contient la variable threadIdx.x ?",
         "choices": [
           "Le numéro du thread dans son bloc",
           "Le numéro du thread dans toute la grille",
@@ -849,7 +863,7 @@
         "topic": "indices"
       },
       {
-        "q": "Quelle est la différence entre blockDim et gridDim ?",
+        "q": "Dans un kernel CUDA, quelle est la différence entre les variables blockDim et gridDim ?",
         "choices": [
           "blockDim : threads par bloc ; gridDim : nombre de blocs",
           "blockDim : nombre de blocs ; gridDim : threads par bloc",
@@ -862,7 +876,7 @@
         "topic": "indices"
       },
       {
-        "q": "Comment un thread calcule-t-il son indice unique dans une grille 1D ?",
+        "q": "Dans un kernel CUDA lancé sur une grille 1D, comment un thread calcule-t-il son indice global unique ?",
         "choices": [
           "Numéro du bloc × threads par bloc + numéro dans le bloc",
           "Numéro du bloc × nombre de blocs + numéro dans le bloc",
@@ -875,7 +889,7 @@
         "topic": "indices"
       },
       {
-        "q": "Le tableau compte plus d'éléments que de threads lancés. Que fait chaque thread dans une boucle à pas de grille ?",
+        "q": "Un kernel CUDA traite un tableau qui compte plus d'éléments que de threads lancés, avec une boucle « à pas de grille » (grid-stride loop). De combien chaque thread avance-t-il à chaque tour de boucle ?",
         "choices": [
           "Il avance du nombre total de threads lancés",
           "Il avance d'un élément à la fois",
@@ -888,7 +902,7 @@
         "topic": "indices"
       },
       {
-        "q": "Peut-on supposer que le bloc 0 d'une grille s'exécute avant le bloc 1 ?",
+        "q": "En CUDA, peut-on supposer que le bloc 0 d'une grille s'exécute avant le bloc 1 ?",
         "choices": [
           "Non : l'ordre des blocs n'est pas garanti",
           "Oui : les blocs partent dans l'ordre de leur numéro",
@@ -901,7 +915,7 @@
         "topic": "blocs"
       },
       {
-        "q": "Pourquoi un bloc ne doit-il jamais attendre un résultat produit par un autre bloc du même kernel ?",
+        "q": "En CUDA, pourquoi un bloc ne doit-il jamais attendre un résultat produit par un autre bloc du même kernel ?",
         "choices": [
           "L'autre bloc n'a peut-être pas encore démarré",
           "Les blocs n'ont pas accès à la mémoire globale",
@@ -914,7 +928,7 @@
         "topic": "blocs"
       },
       {
-        "q": "Qu'apporte l'indépendance des blocs ?",
+        "q": "En CUDA, les blocs d'une grille doivent être indépendants les uns des autres. Qu'est-ce que cela apporte ?",
         "choices": [
           "Le même code tourne sur un petit comme sur un gros GPU",
           "Chaque bloc dispose de sa propre mémoire vidéo",
@@ -927,7 +941,7 @@
         "topic": "blocs"
       },
       {
-        "q": "Pourquoi un kernel teste-t-il souvent si son indice est inférieur à la taille du tableau ?",
+        "q": "Pourquoi un kernel CUDA teste-t-il souvent si l'indice global de son thread est inférieur à la taille du tableau ?",
         "choices": [
           "On lance souvent un peu plus de threads que d'éléments",
           "L'indice peut être négatif pour les threads du premier bloc",
@@ -940,7 +954,7 @@
         "topic": "configuration"
       },
       {
-        "q": "Tu lances un kernel avec 2 000 threads par bloc. Que se passe-t-il ?",
+        "q": "Tu lances un kernel CUDA avec 2 000 threads par bloc. Que se passe-t-il ?",
         "choices": [
           "Il ne démarre pas, sans message si on ne vérifie pas",
           "Le GPU le découpe automatiquement en deux blocs de 1 000",
@@ -953,7 +967,7 @@
         "topic": "configuration"
       },
       {
-        "q": "Juste après le lancement d'un kernel, où en est le calcul quand le CPU passe à la ligne suivante ?",
+        "q": "Juste après le lancement d'un kernel CUDA par le CPU, où en est le calcul quand le CPU passe à la ligne suivante ?",
         "choices": [
           "Peut-être encore en cours sur le GPU",
           "Forcément terminé : le lancement est bloquant",
@@ -966,7 +980,7 @@
         "topic": "asynchrone"
       },
       {
-        "q": "Tu chronomètres un kernel avec une horloge CPU juste avant et juste après son lancement. Que mesures-tu ?",
+        "q": "Tu chronomètres un kernel CUDA avec une horloge CPU lue juste avant et juste après la ligne qui le lance, sans synchronisation. Que mesures-tu ?",
         "choices": [
           "Le temps de lancement, pas celui du calcul",
           "Le temps du calcul, copies comprises",
@@ -979,7 +993,7 @@
         "topic": "asynchrone"
       },
       {
-        "q": "Un lancement de kernel échoue. Comment le programme s'en rend-il compte ?",
+        "q": "Un lancement de kernel CUDA échoue. Comment le programme s'en rend-il compte ?",
         "choices": [
           "En appelant cudaGetLastError() juste après",
           "Le kernel renvoie un code d'erreur négatif",
@@ -992,7 +1006,7 @@
         "topic": "erreurs"
       },
       {
-        "q": "Après une erreur d'exécution dans un kernel, pourquoi chercher la première erreur plutôt que la dernière ?",
+        "q": "Après une erreur d'exécution dans un kernel CUDA (un accès hors limites, par exemple), pourquoi chercher la première erreur signalée plutôt que la dernière ?",
         "choices": [
           "L'erreur persiste : les appels suivants échouent aussi",
           "Seule la première erreur est accompagnée d'un message",
@@ -1005,7 +1019,7 @@
         "topic": "erreurs"
       },
       {
-        "q": "Que fait nvcc du code CPU contenu dans un fichier .cu ?",
+        "q": "Que fait nvcc, le compilateur CUDA, du code CPU contenu dans un fichier .cu ?",
         "choices": [
           "Il le confie au compilateur C++ du système",
           "Il le compile en PTX, exactement comme le code GPU",
@@ -1018,7 +1032,7 @@
         "topic": "compilation"
       },
       {
-        "q": "Quelle est la différence entre PTX et SASS ?",
+        "q": "Dans la compilation CUDA, quelle est la différence entre PTX et SASS ?",
         "choices": [
           "PTX est virtuel et portable, SASS natif d'une génération",
           "SASS est virtuel et portable, PTX natif d'une génération",
@@ -1031,7 +1045,7 @@
         "topic": "compilation"
       },
       {
-        "q": "Un programme compilé uniquement en code machine pour la compute capability 8.6, sans PTX, est lancé sur une carte 9.0. Que se passe-t-il ?",
+        "q": "Un programme CUDA compilé uniquement en code machine (SASS) pour la compute capability 8.6, sans PTX, est lancé sur une carte de compute capability 9.0. Que se passe-t-il ?",
         "choices": [
           "Ses kernels ne peuvent pas démarrer",
           "Il tourne, en mode de compatibilité",
@@ -1042,6 +1056,16 @@
         "explain": "Le code machine ne vaut que pour sa version majeure (ici 8). Seul le PTX embarqué permettrait au pilote de recompiler à la volée ; le pilote n'a jamais le code source.",
         "difficulty": "difficile",
         "topic": "compilation"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NVIDIA : guide de programmation CUDA C++ (officiel)",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html"
+      },
+      {
+        "label": "Blog NVIDIA : « An Even Easier Introduction to CUDA »",
+        "url": "https://developer.nvidia.com/blog/even-easier-introduction-cuda/"
       }
     ],
     "links": [
@@ -1256,7 +1280,7 @@
         "topic": "anatomie"
       },
       {
-        "q": "Deux cartes ont chacune 24 SM mais pas le même nombre de cœurs CUDA. Comment est-ce possible ?",
+        "q": "Deux cartes NVIDIA ont chacune 24 SM (multiprocesseurs) mais pas le même nombre de cœurs CUDA. Comment est-ce possible ?",
         "choices": [
           "Le nombre de cœurs par SM dépend de la génération",
           "Certains SM sont désactivés au démarrage",
@@ -1269,7 +1293,7 @@
         "topic": "anatomie"
       },
       {
-        "q": "Sur quoi un bloc de threads s'exécute-t-il ?",
+        "q": "Dans un GPU NVIDIA, sur quoi un bloc de threads CUDA s'exécute-t-il ?",
         "choices": [
           "Sur un seul SM, du début à la fin",
           "Sur un seul cœur CUDA, thread après thread",
@@ -1282,7 +1306,7 @@
         "topic": "correspondance"
       },
       {
-        "q": "Un GPU de 3 000 cœurs peut-il exécuter un kernel d'un million de threads ?",
+        "q": "Un GPU NVIDIA de 3 000 cœurs peut-il exécuter un kernel CUDA d'un million de threads ?",
         "choices": [
           "Oui : les blocs passent à tour de rôle sur les SM",
           "Non : il faut au plus un thread par cœur",
@@ -1295,7 +1319,7 @@
         "topic": "correspondance"
       },
       {
-        "q": "Pourquoi les threads d'un même bloc peuvent-ils partager une mémoire rapide, et pas ceux de blocs différents ?",
+        "q": "En CUDA, pourquoi les threads d'un même bloc peuvent-ils partager une mémoire rapide (la shared memory), et pas ceux de blocs différents ?",
         "choices": [
           "Un bloc tourne sur un seul SM, qui a cette mémoire",
           "Les blocs n'ont pas le droit d'écrire en mémoire",
@@ -1321,7 +1345,7 @@
         "topic": "warp"
       },
       {
-        "q": "Que partagent les 32 threads d'un même warp ?",
+        "q": "Sur un GPU NVIDIA, que partagent les 32 threads d'un même warp ?",
         "choices": [
           "L'instruction en cours d'exécution",
           "Leurs registres et variables locales",
@@ -1334,7 +1358,7 @@
         "topic": "warp"
       },
       {
-        "q": "Pourquoi choisir une taille de bloc multiple de 32 ?",
+        "q": "En CUDA, pourquoi choisir une taille de bloc multiple de 32 ?",
         "choices": [
           "Pour ne pas laisser de warp à moitié vide",
           "Parce qu'un bloc doit tenir dans un warp",
@@ -1347,7 +1371,7 @@
         "topic": "warp"
       },
       {
-        "q": "Pourquoi des blocs d'un seul thread sont-ils très inefficaces ?",
+        "q": "En CUDA, pourquoi lancer un kernel avec des blocs d'un seul thread est-il très inefficace ?",
         "choices": [
           "Chaque warp n'a qu'une place sur 32 utilisée",
           "Un bloc d'un thread s'exécute sur le CPU",
@@ -1360,7 +1384,7 @@
         "topic": "warp"
       },
       {
-        "q": "Lequel de ces tests provoque une divergence à l'intérieur d'un warp ?",
+        "q": "Dans un kernel CUDA, lequel de ces tests `if` provoque une divergence à l'intérieur d'un warp ?",
         "choices": [
           "Une condition sur la parité de threadIdx.x",
           "Une condition sur la parité de blockIdx.x",
@@ -1373,7 +1397,7 @@
         "topic": "divergence"
       },
       {
-        "q": "Que coûte un if / else dont la condition varie entre les threads d'un warp ?",
+        "q": "Dans un kernel CUDA, que coûte un if / else dont la condition varie entre les threads d'un même warp ?",
         "choices": [
           "Les deux branches s'exécutent l'une après l'autre",
           "Rien : chaque thread suit sa propre branche à part",
@@ -1386,7 +1410,7 @@
         "topic": "divergence"
       },
       {
-        "q": "Dans un kernel de fractale, chaque pixel fait un nombre d'itérations différent. Quel effet sur un warp ?",
+        "q": "Un kernel CUDA dessine une fractale (Mandelbrot) : chaque thread calcule un pixel avec une boucle dont le nombre d'itérations varie d'un pixel à l'autre. Quel effet cela a-t-il sur un warp ?",
         "choices": [
           "Le warp attend que son pixel le plus lent ait fini",
           "Chaque thread s'arrête et libère son cœur aussitôt",
@@ -1412,7 +1436,7 @@
         "topic": "SIMT"
       },
       {
-        "q": "Un warp attend une donnée de la mémoire vidéo. Que fait le SM pendant ce temps ?",
+        "q": "Sur un GPU NVIDIA, un warp attend une donnée de la mémoire vidéo. Que fait le SM (multiprocesseur) pendant ce temps ?",
         "choices": [
           "Il fait calculer un autre warp prêt",
           "Il attend, tous ses cœurs à l'arrêt",
@@ -1425,7 +1449,7 @@
         "topic": "latence"
       },
       {
-        "q": "Pourquoi lancer seulement quelques milliers de threads sur un GPU de plusieurs milliers de cœurs est-il lent ?",
+        "q": "Pourquoi un kernel CUDA qui ne lance que quelques milliers de threads sur un GPU de plusieurs milliers de cœurs est-il lent ?",
         "choices": [
           "Il n'y a pas assez de warps pour masquer les attentes",
           "Le GPU refuse de lancer moins d'un million de threads",
@@ -1438,7 +1462,7 @@
         "topic": "latence"
       },
       {
-        "q": "Pourquoi le changement de warp ne coûte-t-il rien sur un GPU ?",
+        "q": "Pourquoi passer d'un warp à un autre ne coûte-t-il rien sur un GPU NVIDIA ?",
         "choices": [
           "Les registres de tous les warps actifs restent en place",
           "Le GPU n'a jamais qu'un seul warp actif à la fois par SM",
@@ -1451,7 +1475,7 @@
         "topic": "latence"
       },
       {
-        "q": "Qu'est-ce qui peut limiter le nombre de warps actifs sur un SM ?",
+        "q": "Sur un GPU NVIDIA, qu'est-ce qui peut limiter le nombre de warps actifs en même temps sur un SM ?",
         "choices": [
           "Les registres et la shared memory utilisés par bloc",
           "Le nombre de cœurs du processeur central de la machine",
@@ -1464,7 +1488,7 @@
         "topic": "occupation"
       },
       {
-        "q": "Faut-il toujours viser une occupation de 100 % ?",
+        "q": "L'occupation d'un SM est le rapport entre ses warps actifs et le maximum qu'il peut accueillir. Pour un kernel CUDA, faut-il toujours viser une occupation de 100 % ?",
         "choices": [
           "Non : un kernel peut être rapide à occupation moyenne",
           "Oui : en dessous, le kernel ne démarre pas",
@@ -1477,7 +1501,7 @@
         "topic": "occupation"
       },
       {
-        "q": "Une carte a 40 SM. Pourquoi lancer 10 blocs de 1024 threads l'occupe-t-il mal ?",
+        "q": "Une carte NVIDIA a 40 SM. Pourquoi lancer un kernel CUDA de 10 blocs de 1024 threads l'occupe-t-il mal ?",
         "choices": [
           "30 SM n'ont aucun bloc à exécuter",
           "Un bloc de 1024 threads est refusé",
@@ -1490,7 +1514,7 @@
         "topic": "taille de bloc"
       },
       {
-        "q": "Pour un traitement d'image en blocs 2D, pourquoi préférer des blocs de 32 × 8 à des blocs de 8 × 32 ?",
+        "q": "Pour un traitement d'image en CUDA avec des blocs 2D (x = colonne, y = ligne), pourquoi préférer des blocs de 32 × 8 à des blocs de 8 × 32 ?",
         "choices": [
           "Chaque warp traite alors une ligne de pixels contigus",
           "Les blocs plus larges que hauts sont plus petits en mémoire",
@@ -1516,7 +1540,7 @@
         "topic": "générations"
       },
       {
-        "q": "Avec quelle génération les Tensor cores sont-ils apparus ?",
+        "q": "Avec quelle génération de GPU NVIDIA les Tensor cores sont-ils apparus ?",
         "choices": [
           "Volta",
           "Pascal",
@@ -1529,7 +1553,7 @@
         "topic": "générations"
       },
       {
-        "q": "À quoi servent les Tensor cores ?",
+        "q": "Sur un GPU NVIDIA, à quoi servent les Tensor cores ?",
         "choices": [
           "À multiplier des matrices, surtout pour l'IA",
           "À calculer les intersections pour le ray tracing",
@@ -1542,7 +1566,7 @@
         "topic": "cœurs spécialisés"
       },
       {
-        "q": "Comment un programme profite-t-il le plus souvent des Tensor cores ?",
+        "q": "Comment un programme CUDA profite-t-il le plus souvent des Tensor cores du GPU ?",
         "choices": [
           "Via des bibliothèques comme cuBLAS ou cuDNN",
           "Automatiquement, pour tout calcul en double",
@@ -1568,7 +1592,7 @@
         "topic": "familles"
       },
       {
-        "q": "Pourquoi une carte de datacenter est-elle préférée à une GeForce pour la simulation scientifique ?",
+        "q": "Pourquoi une carte NVIDIA de datacenter (A100, H100) est-elle préférée à une GeForce pour la simulation scientifique ?",
         "choices": [
           "Son calcul en double précision est bien plus rapide",
           "Elle seule peut exécuter du code CUDA",
@@ -1581,7 +1605,7 @@
         "topic": "familles"
       },
       {
-        "q": "À quoi sert NVLink ?",
+        "q": "Chez NVIDIA, à quoi sert NVLink ?",
         "choices": [
           "À relier des GPU plus vite que le PCI Express",
           "À relier le GPU à un ou plusieurs écrans",
@@ -1592,6 +1616,16 @@
         "explain": "NVLink est une liaison à haut débit entre GPU (et certains CPU), pour faire travailler plusieurs cartes ensemble. L'écran passe par HDMI ou DisplayPort.",
         "difficulty": "moyen",
         "topic": "familles"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NVIDIA : guide de programmation CUDA C++ (officiel)",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html"
+      },
+      {
+        "label": "NVIDIA : guide des bonnes pratiques CUDA C++ (officiel)",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
       }
     ],
     "links": [
@@ -1779,7 +1813,7 @@
     ],
     "quiz": [
       {
-        "q": "Pourquoi les copies entre CPU et GPU coûtent-elles cher ?",
+        "q": "Pourquoi les copies de données entre CPU et GPU coûtent-elles cher ?",
         "choices": [
           "Le bus PCI Express est bien plus lent que la VRAM",
           "Le GPU doit décompresser chaque donnée qu'il reçoit",
@@ -1792,7 +1826,7 @@
         "topic": "transferts"
       },
       {
-        "q": "Quand le GPU a-t-il le plus de chances d'être rentable ?",
+        "q": "Quand le portage d'un calcul sur GPU avec CUDA a-t-il le plus de chances d'être rentable ?",
         "choices": [
           "Beaucoup de calcul pour peu de données transférées",
           "Peu de calcul sur beaucoup de données transférées",
@@ -1800,12 +1834,12 @@
           "Des tableaux de quelques centaines d'éléments"
         ],
         "answer": 0,
-        "explain": "Les transferts ont un coût fixe par octet : il faut beaucoup d'opérations par octet transféré, ou des données qui restent sur la carte, pour l'amortir.",
+        "explain": "Le coût des transferts croît avec le volume copié : il faut beaucoup d'opérations par octet transféré, ou des données qui restent sur la carte, pour l'amortir.",
         "difficulty": "moyen",
         "topic": "transferts"
       },
       {
-        "q": "Une étape peu parallèle se trouve entre deux kernels. Pourquoi peut-il être plus rapide de la faire quand même sur le GPU ?",
+        "q": "Dans un programme CUDA, une étape peu parallélisable se trouve entre deux kernels qui travaillent sur les mêmes données. Pourquoi peut-il être plus rapide de la faire quand même sur le GPU ?",
         "choices": [
           "Pour éviter un aller-retour des données par le bus",
           "Parce que le GPU calcule toujours plus vite",
@@ -1818,7 +1852,7 @@
         "topic": "transferts"
       },
       {
-        "q": "Quelle mémoire est la plus rapide pour un thread ?",
+        "q": "Dans un kernel CUDA, quelle mémoire est la plus rapide pour un thread ?",
         "choices": [
           "Ses registres",
           "La mémoire globale",
@@ -1831,7 +1865,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Quelle mémoire est partagée par les threads d'un même bloc, et par eux seuls ?",
+        "q": "En CUDA, quelle mémoire est partagée par les threads d'un même bloc, et par eux seuls ?",
         "choices": [
           "La shared memory",
           "La mémoire globale",
@@ -1857,7 +1891,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Un kernel déclare un grand tableau local dans chaque thread et devient lent. Pourquoi ?",
+        "q": "Un kernel CUDA déclare un grand tableau local dans chaque thread et devient lent. Pourquoi ?",
         "choices": [
           "Il déborde des registres vers la mémoire globale",
           "Les tableaux locaux sont recopiés vers le CPU",
@@ -1870,7 +1904,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Lequel de ces accès en lecture est coalescé ?",
+        "q": "Dans un kernel CUDA, chaque thread n°i (i = indice global) lit une case d'un tableau de float en mémoire globale. Lequel de ces accès est coalescé (servi en un minimum de transactions pour le warp) ?",
         "choices": [
           "Le thread n°i lit la case i",
           "Le thread n°i lit la case 32 × i",
@@ -1883,7 +1917,7 @@
         "topic": "coalescence"
       },
       {
-        "q": "Image rangée ligne par ligne, blocs 2D : comment associer les pixels aux threads ?",
+        "q": "Un kernel CUDA traite une image rangée ligne par ligne en mémoire, avec des blocs de threads en 2D. Pour des accès coalescés, comment associer les pixels aux threads ?",
         "choices": [
           "Colonne via threadIdx.x, ligne via threadIdx.y",
           "Ligne via threadIdx.x, colonne via threadIdx.y",
@@ -1896,7 +1930,7 @@
         "topic": "coalescence"
       },
       {
-        "q": "Des particules sont stockées comme un tableau de structures (x, y, z, masse). Chaque thread ne lit que x. Quel problème ?",
+        "q": "Dans un kernel CUDA, des particules sont stockées comme un tableau de structures (x, y, z, masse). Chaque thread ne lit que le champ x de sa particule. Quel problème cela pose-t-il ?",
         "choices": [
           "Les x utiles sont espacés : accès mal coalescés",
           "Les structures sont interdites dans le code d'un kernel",
@@ -1909,7 +1943,7 @@
         "topic": "coalescence"
       },
       {
-        "q": "Quel mot-clé déclare un tableau en shared memory ?",
+        "q": "En CUDA, quel mot-clé déclare un tableau en shared memory ?",
         "choices": [
           "__shared__",
           "__global__",
@@ -1922,7 +1956,7 @@
         "topic": "shared"
       },
       {
-        "q": "Comment un tableau en shared memory est-il rempli ?",
+        "q": "En CUDA, comment un tableau déclaré en shared memory (__shared__) est-il rempli ?",
         "choices": [
           "Par les threads du bloc, depuis la mémoire globale",
           "Par le CPU, avec cudaMemcpy avant le lancement",
@@ -1935,12 +1969,12 @@
         "topic": "shared"
       },
       {
-        "q": "Pour un filtre 3 × 3 sur une image, quel intérêt de charger une tuile en shared memory ?",
+        "q": "Un kernel CUDA applique un filtre 3 × 3 à une image (chaque pixel de sortie dépend de ses 9 voisins), un thread par pixel. Quel intérêt de charger d'abord une tuile de l'image en shared memory ?",
         "choices": [
-          "Chaque pixel est lu une fois par bloc, au lieu de 9",
-          "Les pixels sont convertis en float plus vite",
+          "Chaque pixel est lu une fois par bloc en mémoire globale, au lieu de 9",
+          "Les pixels sont convertis en float plus vite par le GPU",
           "Le filtre peut alors écrire dans l'image d'entrée sans risque",
-          "Le bloc peut dépasser 1024 threads"
+          "Le bloc peut alors dépasser la limite de 1024 threads"
         ],
         "answer": 0,
         "explain": "Sans tuile, chaque pixel est relu par 9 threads voisins en mémoire globale. Avec elle, chaque bloc le charge une fois (les pixels de bordure le sont par les blocs voisins aussi) et les threads le relisent dans la mémoire rapide du SM.",
@@ -1948,7 +1982,7 @@
         "topic": "shared"
       },
       {
-        "q": "Que fait __syncthreads() ?",
+        "q": "Dans un kernel CUDA, que fait l'appel __syncthreads() ?",
         "choices": [
           "Chaque thread attend que tout son bloc soit arrivé",
           "Chaque thread attend tous les blocs de la grille",
@@ -1961,7 +1995,7 @@
         "topic": "syncthreads"
       },
       {
-        "q": "Pourquoi une barrière entre « chacun écrit sa case en shared memory » et « chacun lit la case d'un voisin » ?",
+        "q": "Dans un kernel CUDA, chaque thread écrit d'abord sa case dans un tableau en shared memory, puis lit la case d'un voisin. Pourquoi faut-il une barrière __syncthreads() entre ces deux étapes ?",
         "choices": [
           "Pour ne lire aucune case pas encore écrite",
           "Pour vider le cache L2 avant les lectures",
@@ -1974,7 +2008,7 @@
         "topic": "syncthreads"
       },
       {
-        "q": "Pourquoi ne faut-il jamais placer __syncthreads() dans un if que seuls certains threads prennent ?",
+        "q": "Dans un kernel CUDA, pourquoi ne faut-il jamais placer __syncthreads() dans un if que seuls certains threads du bloc prennent ?",
         "choices": [
           "Les autres threads n'atteindraient jamais la barrière",
           "La barrière serait ignorée par le compilateur",
@@ -1987,7 +2021,7 @@
         "topic": "syncthreads"
       },
       {
-        "q": "Comment combiner les résultats de tous les blocs d'une grille ?",
+        "q": "En CUDA, comment combiner les résultats calculés par tous les blocs d'une grille ?",
         "choices": [
           "Terminer le kernel, puis combiner à l'étape suivante",
           "Appeler __syncthreads() pour attendre les autres blocs",
@@ -2000,7 +2034,7 @@
         "topic": "syncthreads"
       },
       {
-        "q": "Des milliers de threads font compteur++ sur la même variable globale. Pourquoi le total est-il trop petit ?",
+        "q": "Dans un kernel CUDA, des milliers de threads font compteur++ sur la même variable en mémoire globale. Pourquoi le total final est-il trop petit ?",
         "choices": [
           "Des threads lisent la même ancienne valeur",
           "La mémoire globale refuse les écritures",
@@ -2013,7 +2047,7 @@
         "topic": "course"
       },
       {
-        "q": "Quel symptôme trahit souvent une course de données ?",
+        "q": "Dans un programme GPU, quel symptôme trahit souvent une course de données entre threads ?",
         "choices": [
           "Un résultat qui change d'une exécution à l'autre",
           "Une erreur de compilation sur la ligne fautive du kernel",
@@ -2026,7 +2060,7 @@
         "topic": "course"
       },
       {
-        "q": "Quelle fonction incrémente un compteur partagé sans perdre d'incrément ?",
+        "q": "En CUDA, quelle fonction incrémente un compteur partagé par de nombreux threads sans perdre d'incrément ?",
         "choices": [
           "atomicAdd",
           "atomicExch",
@@ -2039,7 +2073,7 @@
         "topic": "atomiques"
       },
       {
-        "q": "1 000 threads font atomicAdd sur la même case au même moment. Que se passe-t-il ?",
+        "q": "Dans un kernel CUDA, 1 000 threads font atomicAdd(&x, 1) sur la même case x au même moment. Que se passe-t-il ?",
         "choices": [
           "Le matériel les exécute l'une après l'autre",
           "Une seule des additions est réellement prise en compte",
@@ -2052,7 +2086,7 @@
         "topic": "atomiques"
       },
       {
-        "q": "Pour un histogramme, quel est l'intérêt de compter d'abord par bloc en shared memory ?",
+        "q": "Un kernel CUDA calcule l'histogramme des 256 niveaux de gris d'une image à l'aide d'opérations atomiques. Quel est l'intérêt de compter d'abord par bloc en shared memory ?",
         "choices": [
           "Des atomiques rapides, et une seule fusion par bloc",
           "On n'a alors plus besoin d'aucune opération atomique",
@@ -2078,7 +2112,7 @@
         "topic": "réduction"
       },
       {
-        "q": "Dans une réduction en arbre, combien d'étapes pour combiner les 256 valeurs d'un bloc ?",
+        "q": "Dans une réduction en arbre (à chaque étape, la moitié des valeurs est ajoutée à l'autre moitié), combien d'étapes faut-il pour combiner les 256 valeurs d'un bloc ?",
         "choices": [
           "8",
           "255",
@@ -2091,7 +2125,7 @@
         "topic": "réduction"
       },
       {
-        "q": "Une réduction écrite pour des blocs de 256 threads est lancée avec des blocs de 100. Que se passe-t-il ?",
+        "q": "Un kernel CUDA de réduction en arbre (somme des valeurs d'un bloc, en divisant par deux le nombre de valeurs à chaque étape) a été écrit pour des blocs de 256 threads. On le lance avec des blocs de 100 threads. Que se passe-t-il ?",
         "choices": [
           "Le total est faux, sans aucun message d'erreur",
           "Le total reste juste, mais le calcul est plus lent",
@@ -2104,7 +2138,7 @@
         "topic": "réduction"
       },
       {
-        "q": "Où placer les 9 coefficients d'un filtre que tous les threads lisent au même moment ?",
+        "q": "Dans un kernel CUDA, tous les threads lisent au même moment les 9 coefficients d'un filtre d'image 3 × 3. Où placer ces coefficients ?",
         "choices": [
           "En mémoire constante",
           "Dans la mémoire du CPU",
@@ -2117,7 +2151,7 @@
         "topic": "constante"
       },
       {
-        "q": "Dans quel cas la mémoire constante devient-elle peu efficace ?",
+        "q": "En CUDA, dans quel cas la mémoire constante (__constant__) devient-elle peu efficace ?",
         "choices": [
           "Quand chaque thread lit une adresse différente",
           "Quand tous les threads du warp lisent la même adresse",
@@ -2130,7 +2164,7 @@
         "topic": "constante"
       },
       {
-        "q": "Que permet cudaMallocManaged ?",
+        "q": "En CUDA, que permet l'allocation avec cudaMallocManaged ?",
         "choices": [
           "Un même pointeur utilisable par le CPU et le GPU",
           "Des transferts deux fois plus rapides",
@@ -2143,7 +2177,7 @@
         "topic": "unifiée"
       },
       {
-        "q": "La mémoire unifiée supprime-t-elle le coût des transferts entre CPU et GPU ?",
+        "q": "Sur un PC, la mémoire unifiée de CUDA (cudaMallocManaged) supprime-t-elle le coût des transferts entre CPU et GPU ?",
         "choices": [
           "Non : les données transitent toujours, automatiquement",
           "Oui : CPU et GPU lisent la même mémoire physique sur PC",
@@ -2156,7 +2190,7 @@
         "topic": "unifiée"
       },
       {
-        "q": "Pourquoi une mémoire allouée avec cudaMallocHost se transfère-t-elle plus vite qu'un tableau alloué avec malloc ?",
+        "q": "En CUDA, pourquoi un tableau alloué avec cudaMallocHost (mémoire épinglée) se transfère-t-il plus vite vers le GPU qu'un tableau alloué avec malloc ?",
         "choices": [
           "Elle est verrouillée en RAM : le GPU la lit directement",
           "Elle est stockée dans la mémoire vidéo",
@@ -2167,6 +2201,16 @@
         "explain": "Une mémoire paginable doit d'abord être recopiée dans un tampon verrouillé. La mémoire épinglée est déjà verrouillée : le GPU y accède directement (DMA), ce qui permet aussi les copies asynchrones.",
         "difficulty": "difficile",
         "topic": "épinglée"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NVIDIA : guide de programmation CUDA C++ (officiel)",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html"
+      },
+      {
+        "label": "NVIDIA : guide des bonnes pratiques CUDA C++ (officiel)",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
       }
     ],
     "links": [
@@ -2354,7 +2398,7 @@
     ],
     "quiz": [
       {
-        "q": "Pourquoi une horloge CPU placée juste avant et après un lancement de kernel donne-t-elle un temps trop court ?",
+        "q": "Pour mesurer la durée d'un kernel CUDA, pourquoi lire une horloge CPU juste avant et juste après la ligne de lancement, sans synchronisation, donne-t-il un temps trop court ?",
         "choices": [
           "Le lancement est asynchrone : on mesure le lancement",
           "L'horloge du CPU s'arrête pendant le calcul",
@@ -2367,7 +2411,7 @@
         "topic": "mesure"
       },
       {
-        "q": "Quel mécanisme CUDA sert à chronométrer un kernel sur le GPU ?",
+        "q": "Quel mécanisme CUDA sert à chronométrer un kernel avec l'horloge du GPU ?",
         "choices": [
           "Les événements CUDA",
           "Les streams CUDA",
@@ -2380,7 +2424,7 @@
         "topic": "mesure"
       },
       {
-        "q": "Pourquoi faire un lancement non mesuré avant une série de mesures ?",
+        "q": "Pour chronométrer un kernel CUDA, pourquoi faire un premier lancement non mesuré (« à blanc ») avant la série de mesures ?",
         "choices": [
           "Le premier lancement paie l'initialisation",
           "Pour remplir le cache du CPU",
@@ -2393,7 +2437,7 @@
         "topic": "mesure"
       },
       {
-        "q": "Pourquoi répéter une mesure de temps et prendre la moyenne ?",
+        "q": "Pourquoi répéter la mesure du temps d'un kernel CUDA et prendre la moyenne ?",
         "choices": [
           "Les temps fluctuent d'une exécution à l'autre",
           "Le GPU accélère un peu plus à chaque nouvelle exécution",
@@ -2406,7 +2450,7 @@
         "topic": "mesure"
       },
       {
-        "q": "Quel outil donne la chronologie des copies et des kernels de tout un programme ?",
+        "q": "Quel outil NVIDIA affiche la chronologie des copies mémoire et des kernels de tout un programme CUDA ?",
         "choices": [
           "Nsight Systems",
           "Nsight Compute",
@@ -2419,7 +2463,7 @@
         "topic": "outils"
       },
       {
-        "q": "Ton kernel écrit peut-être hors d'un tableau. Quel outil le détecte ?",
+        "q": "Ton kernel CUDA écrit peut-être en dehors d'un tableau. Quel outil NVIDIA le détecte ?",
         "choices": [
           "compute-sanitizer",
           "Nsight Systems",
@@ -2432,7 +2476,7 @@
         "topic": "outils"
       },
       {
-        "q": "Le profileur nvprof refuse de s'exécuter sur une carte récente. Que faire ?",
+        "q": "Le profileur NVIDIA nvprof refuse de s'exécuter sur une carte récente. Que faire ?",
         "choices": [
           "Passer à Nsight Systems et Nsight Compute",
           "Recompiler le programme pour la bonne génération de carte",
@@ -2445,7 +2489,7 @@
         "topic": "outils"
       },
       {
-        "q": "Une addition de deux grands vecteurs est-elle limitée par le calcul ou par la mémoire ?",
+        "q": "Sur GPU, un kernel CUDA qui additionne deux grands vecteurs (c[i] = a[i] + b[i]) est-il limité par le calcul ou par la mémoire ?",
         "choices": [
           "Par la mémoire : peu de calcul par valeur",
           "Par le calcul : les additions dominent le temps",
@@ -2458,7 +2502,7 @@
         "topic": "intensité"
       },
       {
-        "q": "Qu'appelle-t-on l'intensité arithmétique d'un kernel ?",
+        "q": "En optimisation GPU, qu'appelle-t-on l'intensité arithmétique d'un kernel ?",
         "choices": [
           "Les opérations par octet lu ou écrit en mémoire",
           "Le nombre d'opérations effectuées par thread lancé",
@@ -2471,7 +2515,7 @@
         "topic": "intensité"
       },
       {
-        "q": "Pourquoi une multiplication de grandes matrices peut-elle approcher la puissance maximale d'un GPU ?",
+        "q": "Pourquoi un kernel de multiplication de grandes matrices peut-il approcher la puissance de calcul maximale d'un GPU ?",
         "choices": [
           "Chaque valeur lue sert de nombreuses fois",
           "Elle ne lit pratiquement aucune donnée en mémoire",
@@ -2484,7 +2528,7 @@
         "topic": "intensité"
       },
       {
-        "q": "Le CPU met 12 ms ; le GPU, copies comprises, 4 ms. Quelle est l'accélération ?",
+        "q": "Un calcul prend 12 ms sur le CPU et 4 ms sur le GPU, copies comprises. Quelle est l'accélération obtenue ?",
         "choices": [
           "3",
           "8",
@@ -2497,7 +2541,7 @@
         "topic": "accélération"
       },
       {
-        "q": "Kernel seul : 40× plus rapide que le CPU. Copies comprises : 3×. Quel chiffre reflète le gain réel ?",
+        "q": "Un calcul porté sur GPU : le kernel seul est 40× plus rapide que la version CPU, mais en comptant les copies entre CPU et GPU le gain n'est plus que de 3×. Quel chiffre reflète le gain réel ?",
         "choices": [
           "3×, copies comprises",
           "40×, le kernel seul",
@@ -2510,7 +2554,7 @@
         "topic": "accélération"
       },
       {
-        "q": "Pourquoi comparer un kernel à une version CPU naïve gonfle-t-il l'accélération annoncée ?",
+        "q": "Pourquoi comparer un kernel CUDA à une version CPU naïve (une simple boucle sur un seul cœur) gonfle-t-il l'accélération annoncée ?",
         "choices": [
           "Un CPU bien exploité réduit souvent beaucoup l'écart",
           "Le CPU calcule alors systématiquement en double précision",
@@ -2536,7 +2580,7 @@
         "topic": "streams"
       },
       {
-        "q": "À quoi sert de découper les données en morceaux traités dans plusieurs streams ?",
+        "q": "En CUDA, à quoi sert de découper les données en morceaux traités dans plusieurs streams ?",
         "choices": [
           "À copier un morceau pendant qu'un autre est calculé",
           "À dépasser la limite de 1024 threads par bloc",
@@ -2549,7 +2593,7 @@
         "topic": "streams"
       },
       {
-        "q": "Que faut-il pour qu'une copie se recouvre réellement avec un kernel ?",
+        "q": "En CUDA, que faut-il pour qu'une copie entre CPU et GPU se déroule réellement en même temps qu'un kernel ?",
         "choices": [
           "Une copie asynchrone depuis de la mémoire épinglée",
           "Une copie classique depuis un tableau malloc",
@@ -2562,7 +2606,7 @@
         "topic": "streams"
       },
       {
-        "q": "Quel motif parallèle correspond à « chaque élément est transformé indépendamment des autres » ?",
+        "q": "En programmation parallèle, quel motif correspond à « chaque élément est transformé indépendamment des autres » ?",
         "choices": [
           "Map",
           "Réduction",
@@ -2575,7 +2619,7 @@
         "topic": "motifs"
       },
       {
-        "q": "Un flou d'image, où chaque pixel dépend de ses voisins, relève de quel motif ?",
+        "q": "En programmation parallèle, un flou d'image, où chaque pixel dépend de ses voisins, relève de quel motif ?",
         "choices": [
           "Stencil",
           "Map",
@@ -2588,7 +2632,7 @@
         "topic": "motifs"
       },
       {
-        "q": "Qu'est-ce qu'un scan (somme préfixe) ?",
+        "q": "En programmation parallèle, qu'est-ce qu'un scan (somme préfixe) ?",
         "choices": [
           "Chaque case reçoit la somme de toutes les précédentes",
           "La somme de toutes les cases en une seule valeur finale",
@@ -2601,7 +2645,7 @@
         "topic": "motifs"
       },
       {
-        "q": "Pourquoi un filtre d'image ne doit-il pas écrire son résultat dans l'image d'entrée ?",
+        "q": "Un kernel CUDA applique un flou à une image : chaque thread calcule un pixel à partir de ses voisins. Pourquoi ne doit-il pas écrire son résultat dans l'image d'entrée ?",
         "choices": [
           "Les voisins lus seraient peut-être déjà modifiés",
           "Une image d'entrée est toujours en lecture seule sur GPU",
@@ -2614,7 +2658,7 @@
         "topic": "image"
       },
       {
-        "q": "Que faire des pixels du bord d'une image pour un filtre 3 × 3 ?",
+        "q": "Un kernel CUDA applique un filtre 3 × 3 à une image (chaque pixel dépend de ses 8 voisins). Que faire des pixels du bord de l'image ?",
         "choices": [
           "Choisir une règle : les ignorer ou répéter le bord",
           "Rien : le GPU ajoute tout seul des pixels noirs autour",
@@ -2640,7 +2684,7 @@
         "topic": "bibliothèques"
       },
       {
-        "q": "Qu'est-ce que Thrust ?",
+        "q": "Qu'est-ce que Thrust, livré avec le CUDA Toolkit ?",
         "choices": [
           "Des algorithmes façon STL exécutés sur le GPU",
           "Le compilateur de code GPU de NVIDIA",
@@ -2679,7 +2723,7 @@
         "topic": "Python"
       },
       {
-        "q": "Avec Numba, que permet de décorer une fonction Python par cuda.jit ?",
+        "q": "Avec la bibliothèque Python Numba, que permet de décorer une fonction par @cuda.jit ?",
         "choices": [
           "Écrire un kernel CUDA en Python",
           "Déplacer un tableau NumPy sur le GPU",
@@ -2692,7 +2736,7 @@
         "topic": "Python"
       },
       {
-        "q": "Un résultat GPU change à chaque exécution. Quelle cause est la plus probable ?",
+        "q": "Un kernel CUDA donne un résultat différent à chaque exécution, avec les mêmes données d'entrée. Quelle cause est la plus probable ?",
         "choices": [
           "Une course de données entre threads",
           "Un indice qui sort du tableau",
@@ -2705,7 +2749,7 @@
         "topic": "débogage"
       },
       {
-        "q": "Seul le premier quart d'un tableau d'int est correct après le calcul. Quelle erreur rechercher en premier ?",
+        "q": "Un programme CUDA copie un tableau de N int (4 octets chacun) vers le GPU avec cudaMemcpy, lance un kernel, puis rapatrie le résultat. Seul le premier quart du tableau est correct. Quelle erreur rechercher en premier ?",
         "choices": [
           "Une taille de copie en éléments au lieu d'octets",
           "Une course de données dans le kernel",
@@ -2718,7 +2762,7 @@
         "topic": "débogage"
       },
       {
-        "q": "Pourquoi garder une version CPU du calcul quand on écrit un kernel ?",
+        "q": "Pourquoi garder une version CPU du calcul quand on écrit un kernel CUDA ?",
         "choices": [
           "Pour comparer les résultats et valider le kernel",
           "Parce que le GPU en a besoin pour démarrer le kernel",
@@ -2742,6 +2786,20 @@
         "explain": "Les copies par le bus dominent souvent. Le double ralentit sur carte grand public, et des blocs d'un thread gaspillent 31 places sur 32 dans chaque warp.",
         "difficulty": "moyen",
         "topic": "bonnes pratiques"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NVIDIA : guide des bonnes pratiques CUDA C++ (officiel)",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
+      },
+      {
+        "label": "NVIDIA Nsight Systems (outil de profilage)",
+        "url": "https://developer.nvidia.com/nsight-systems"
+      },
+      {
+        "label": "Numba : programmer des kernels CUDA en Python (documentation)",
+        "url": "https://numba.readthedocs.io/en/stable/cuda/index.html"
       }
     ],
     "links": [

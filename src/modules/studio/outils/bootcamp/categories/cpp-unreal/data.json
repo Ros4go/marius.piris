@@ -144,7 +144,7 @@
         "topic": "C++/BP"
       },
       {
-        "q": "Où doit se trouver #include \"MyActor.generated.h\" dans MyActor.h ?",
+        "q": "Dans le fichier d'en-tête `MyActor.h` généré par Unreal, où doit se trouver la ligne `#include \"MyActor.generated.h\"` ?",
         "choices": [
           "Dans MyActor.cpp, pas dans le .h",
           "En dernier, après tous les autres include",
@@ -157,7 +157,7 @@
         "topic": "classe"
       },
       {
-        "q": "Quel préfixe porte une classe C++ qui dérive d'AActor ?",
+        "q": "Quel préfixe porte le nom d'une classe C++ Unreal qui dérive d'`AActor` ?",
         "choices": [
           "A",
           "C",
@@ -170,7 +170,7 @@
         "topic": "préfixes"
       },
       {
-        "q": "UHealthComponent dérive d'UActorComponent. Pourquoi le préfixe U et non A ?",
+        "q": "La classe `UHealthComponent` dérive d'`UActorComponent`. Pourquoi son nom commence-t-il par le préfixe `U` et non par `A` ?",
         "choices": [
           "U signifie « utilisateur »",
           "C'est un UObject, mais pas un acteur",
@@ -183,7 +183,7 @@
         "topic": "préfixes"
       },
       {
-        "q": "À quoi sert la macro GENERATED_BODY() dans une classe ?",
+        "q": "À quoi sert la macro `GENERATED_BODY()` placée dans le corps d'une classe Unreal ?",
         "choices": [
           "À générer automatiquement le constructeur vide",
           "À inclure les en-têtes du moteur",
@@ -196,7 +196,7 @@
         "topic": "classe"
       },
       {
-        "q": "Quel outil lit les macros UPROPERTY dans les .h et génère du code avant la compilation ?",
+        "q": "Quel outil d'Unreal lit les macros comme `UPROPERTY` dans les fichiers `.h` et génère du code avant la compilation ?",
         "choices": [
           "Le linker",
           "UHT, l'Unreal Header Tool",
@@ -209,7 +209,7 @@
         "topic": "build"
       },
       {
-        "q": "Ton code inclut le bon header d'IA mais le build échoue avec « unresolved external symbol ». Que vérifier en premier ?",
+        "q": "Ton code Unreal utilise une classe d'IA du moteur. Le bon header est inclus, mais le build échoue avec l'erreur « unresolved external symbol ». Que faut-il vérifier en premier ?",
         "choices": [
           "Que le header est bien inclus avant le .generated.h du fichier",
           "Que le fichier .Target.cs cible l'éditeur",
@@ -222,7 +222,7 @@
         "topic": "build"
       },
       {
-        "q": "Quel est le rôle du fichier MonJeu.Build.cs ?",
+        "q": "Dans un projet Unreal, quel est le rôle du fichier `MonJeu.Build.cs` ?",
         "choices": [
           "Lister les niveaux à inclure dans le jeu",
           "Contenir le code C# de la logique de jeu",
@@ -235,7 +235,7 @@
         "topic": "build"
       },
       {
-        "q": "Une variable membre n'a pas de UPROPERTY. Que se passe-t-il ?",
+        "q": "Dans une classe Unreal, une variable membre est déclarée sans la macro `UPROPERTY`. Quelle en est la conséquence ?",
         "choices": [
           "Elle ne compile pas",
           "Elle est visible dans le panneau Details, en lecture seule",
@@ -248,7 +248,7 @@
         "topic": "UPROPERTY"
       },
       {
-        "q": "Quel spécificateur rend une variable modifiable dans le Blueprint, mais pas sur chaque instance posée dans le niveau ?",
+        "q": "Quel spécificateur de `UPROPERTY` rend une variable modifiable dans le Blueprint de la classe, mais pas sur chaque instance posée dans le niveau ?",
         "choices": [
           "EditAnywhere",
           "VisibleDefaultsOnly",
@@ -261,7 +261,7 @@
         "topic": "UPROPERTY"
       },
       {
-        "q": "Quelle est la différence entre VisibleAnywhere et BlueprintReadOnly ?",
+        "q": "Quelle est la différence entre les spécificateurs `VisibleAnywhere` et `BlueprintReadOnly` d'une `UPROPERTY` ?",
         "choices": [
           "Le premier interdit aussi la lecture de la variable en C++",
           "Le premier est pour les int, le second pour les float",
@@ -274,7 +274,7 @@
         "topic": "UPROPERTY"
       },
       {
-        "q": "Comment empêcher un designer de saisir une vie négative dans le panneau Details ?",
+        "q": "Une classe C++ a une variable `float Health` exposée dans l'éditeur. Comment empêcher un designer d'y saisir une valeur négative dans le panneau Details ?",
         "choices": [
           "Écrire Category = \"Positive\"",
           "Déclarer la variable en unsigned float au lieu de float",
@@ -287,7 +287,7 @@
         "topic": "UPROPERTY"
       },
       {
-        "q": "Une variable private porte UPROPERTY(BlueprintReadWrite). Que se passe-t-il ?",
+        "q": "Dans une classe Unreal, une variable de la section `private` porte `UPROPERTY(BlueprintReadWrite)`. Que se passe-t-il ?",
         "choices": [
           "Erreur de compilation sans AllowPrivateAccess",
           "Aucun effet, le spécificateur est simplement ignoré",
@@ -300,7 +300,7 @@
         "topic": "UPROPERTY"
       },
       {
-        "q": "Quelle macro rend une fonction C++ appelable depuis un graphe Blueprint ?",
+        "q": "Quelle macro, placée au-dessus d'une fonction C++, la rend appelable depuis un graphe Blueprint ?",
         "choices": [
           "UCLASS(Blueprintable)",
           "UFUNCTION(BlueprintCallable)",
@@ -313,7 +313,7 @@
         "topic": "UFUNCTION"
       },
       {
-        "q": "Une fonction OnDeath est déclarée BlueprintImplementableEvent. Où écrit-on son corps ?",
+        "q": "Dans une classe C++, la fonction `OnDeath` est déclarée avec `UFUNCTION(BlueprintImplementableEvent)`. Où écrit-on le code de cette fonction ?",
         "choices": [
           "Dans le constructeur de la classe",
           "Dans le Blueprint, aucune définition en C++",
@@ -326,7 +326,7 @@
         "topic": "UFUNCTION"
       },
       {
-        "q": "Avec BlueprintNativeEvent, comment s'appelle la fonction qui contient le comportement C++ par défaut ?",
+        "q": "Une fonction est déclarée avec `UFUNCTION(BlueprintNativeEvent)`. Comment s'appelle la fonction C++ qui contient son comportement par défaut ?",
         "choices": [
           "NomDeLaFonction_Implementation",
           "NomDeLaFonction_Native",
@@ -339,7 +339,7 @@
         "topic": "UFUNCTION"
       },
       {
-        "q": "Quel type choisir pour un texte affiché au joueur et qui devra être traduit ?",
+        "q": "Quel type Unreal choisir pour un texte affiché au joueur et qui devra être traduit ?",
         "choices": [
           "FText",
           "FName",
@@ -352,7 +352,7 @@
         "topic": "types"
       },
       {
-        "q": "Pourquoi Unreal utilise-t-il int32 plutôt que int ?",
+        "q": "Pourquoi le code Unreal utilise-t-il le type `int32` plutôt que `int` ?",
         "choices": [
           "int est interdit par le compilateur",
           "int ne peut pas être négatif",
@@ -365,7 +365,7 @@
         "topic": "types"
       },
       {
-        "q": "Comment afficher un FString nommé Name avec UE_LOG et %s ?",
+        "q": "Tu veux afficher dans le journal la variable `Name`, de type `FString`, avec `UE_LOG` et le format `%s`. Quelle ligne est correcte ?",
         "choices": [
           "UE_LOG(LogTemp, Log, TEXT(\"%s\"), *Name);",
           "UE_LOG(LogTemp, Log, TEXT(\"%d\"), Name);",
@@ -378,7 +378,7 @@
         "topic": "log"
       },
       {
-        "q": "Quelle verbosité d'UE_LOG arrête volontairement le programme ?",
+        "q": "Quel niveau de verbosité de `UE_LOG` arrête volontairement le programme ?",
         "choices": [
           "Fatal",
           "VeryVerbose",
@@ -391,7 +391,7 @@
         "topic": "log"
       },
       {
-        "q": "Que fait TObjectPtr<UHealthComponent> dans une UPROPERTY membre ?",
+        "q": "Une classe déclare le membre `UPROPERTY() TObjectPtr<UHealthComponent> Health;`. Qu'est-ce que `TObjectPtr` dans cette déclaration ?",
         "choices": [
           "Il interdit tout accès au composant en dehors du constructeur",
           "Il copie le composant à chaque accès",
@@ -404,7 +404,7 @@
         "topic": "mémoire"
       },
       {
-        "q": "Pourquoi ne faut-il jamais écrire new UMyObject() ?",
+        "q": "Pourquoi ne faut-il jamais créer un objet dérivé d'`UObject` avec `new UMyObject()` ?",
         "choices": [
           "L'objet échappe au moteur et à son garbage collector",
           "new ne marche que pour les types simples comme int et float",
@@ -417,7 +417,7 @@
         "topic": "mémoire"
       },
       {
-        "q": "Un acteur garde un pointeur membre AEnemy* Target sans UPROPERTY. Quel risque ?",
+        "q": "Un acteur garde un pointeur membre `AEnemy* Target;` déclaré sans `UPROPERTY`. Quel risque cela pose-t-il ?",
         "choices": [
           "L'ennemi ne pourra jamais être détruit",
           "Le pointeur peut devenir pendant sans qu'on le sache",
@@ -597,7 +597,7 @@
     ],
     "quiz": [
       {
-        "q": "Quel est l'ordre d'héritage correct ?",
+        "q": "Quel est l'ordre d'héritage correct, de la classe la plus générale à la plus spécialisée ?",
         "choices": [
           "UObject → ACharacter → APawn → AActor",
           "UObject → APawn → AActor → ACharacter",
@@ -610,7 +610,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Qu'ajoute APawn par rapport à AActor ?",
+        "q": "Dans Unreal, `APawn` dérive d'`AActor`. Qu'apporte `APawn` en plus d'`AActor` ?",
         "choices": [
           "Il peut être placé dans un niveau",
           "Il est géré par le garbage collector",
@@ -623,7 +623,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Pour une caisse destructible posée au sol, quelle classe parente choisir ?",
+        "q": "Tu crées en C++ une caisse destructible posée au sol. De quelle classe parente doit-elle dériver ?",
         "choices": [
           "AActor",
           "UActorComponent",
@@ -636,7 +636,7 @@
         "topic": "hiérarchie"
       },
       {
-        "q": "Quel type de composant choisir pour une gestion de santé, sans position ni rendu ?",
+        "q": "Tu écris en C++ un composant qui gère la santé d'un acteur, sans position ni rendu. De quelle classe doit-il dériver ?",
         "choices": [
           "UStaticMeshComponent",
           "UPrimitiveComponent",
@@ -649,7 +649,7 @@
         "topic": "composants"
       },
       {
-        "q": "Quel est le bon endroit pour chercher le joueur et démarrer la logique de jeu d'un acteur ?",
+        "q": "Dans quelle fonction d'un acteur doit-on chercher le joueur et démarrer la logique de jeu ?",
         "choices": [
           "Le constructeur",
           "Le destructeur",
@@ -662,7 +662,7 @@
         "topic": "cycle de vie"
       },
       {
-        "q": "Pourquoi éviter la logique de jeu dans le constructeur d'un acteur ?",
+        "q": "Pourquoi éviter de mettre de la logique de jeu dans le constructeur d'un acteur Unreal ?",
         "choices": [
           "Le constructeur est appelé à chaque image",
           "Le constructeur est appelé après BeginPlay",
@@ -675,7 +675,7 @@
         "topic": "constructeur"
       },
       {
-        "q": "Comment crée-t-on un composant dans le constructeur d'un acteur ?",
+        "q": "Dans le constructeur d'un acteur, comment crée-t-on un composant de mesh statique ?",
         "choices": [
           "NewObject<UStaticMeshComponent>(TEXT(\"Mesh\"))",
           "SpawnActor<UStaticMeshComponent>()",
@@ -688,7 +688,7 @@
         "topic": "composants"
       },
       {
-        "q": "Que représente le RootComponent d'un acteur ?",
+        "q": "Que représente le `RootComponent` d'un acteur ?",
         "choices": [
           "Le composant qui gère la vie de l'acteur",
           "Le composant dont la transform est celle de l'acteur",
@@ -701,7 +701,7 @@
         "topic": "composants"
       },
       {
-        "q": "Après Mesh->SetupAttachment(RootComponent), que se passe-t-il quand l'acteur se déplace ?",
+        "q": "Dans le constructeur d'un acteur, on écrit `Mesh->SetupAttachment(RootComponent);`. En jeu, que fait le mesh quand l'acteur se déplace ?",
         "choices": [
           "Le mesh est détaché automatiquement",
           "Le mesh suit, sa position est relative au parent",
@@ -714,7 +714,7 @@
         "topic": "composants"
       },
       {
-        "q": "Un composant est déclaré UPROPERTY(VisibleAnywhere). Peut-on régler son mesh dans le panneau Details ?",
+        "q": "Un acteur déclare son composant de mesh avec `UPROPERTY(VisibleAnywhere)`. Peut-on quand même choisir le mesh affiché dans le panneau Details ?",
         "choices": [
           "Oui, seul le pointeur vers le composant est figé",
           "Oui, mais seulement pendant la partie",
@@ -727,7 +727,7 @@
         "topic": "composants"
       },
       {
-        "q": "Ton Tick ne s'exécute jamais. Quel est l'oubli le plus probable ?",
+        "q": "Un acteur redéfinit la fonction `Tick`, mais elle n'est jamais appelée. Quel est l'oubli le plus probable ?",
         "choices": [
           "PrimaryActorTick.bCanEverTick = true dans le constructeur",
           "Super::Tick(DeltaTime) placé à la fin de Tick au lieu du début",
@@ -740,7 +740,7 @@
         "topic": "Tick"
       },
       {
-        "q": "Pourquoi appelle-t-on Super::BeginPlay() dans un BeginPlay redéfini ?",
+        "q": "Dans un acteur qui redéfinit `BeginPlay`, pourquoi appelle-t-on `Super::BeginPlay()` ?",
         "choices": [
           "Pour rappeler le constructeur de l'acteur",
           "Pour éviter que l'acteur soit détruit",
@@ -753,7 +753,7 @@
         "topic": "cycle de vie"
       },
       {
-        "q": "Quand OnConstruction est-il appelé ?",
+        "q": "Quand la fonction `OnConstruction` d'un acteur est-elle appelée ?",
         "choices": [
           "Une seule fois, au démarrage de la partie, avant BeginPlay",
           "Uniquement quand l'acteur est détruit",
@@ -766,7 +766,7 @@
         "topic": "cycle de vie"
       },
       {
-        "q": "À 60 images par seconde, que vaut environ DeltaTime ?",
+        "q": "Le jeu tourne à 60 images par seconde. Que vaut environ le paramètre `DeltaTime` reçu par `Tick` ?",
         "choices": [
           "16,7 secondes",
           "0,0167 seconde",
@@ -779,7 +779,7 @@
         "topic": "Tick"
       },
       {
-        "q": "Pourquoi écrire Position += Speed * DeltaTime plutôt que Position += 2.f dans Tick ?",
+        "q": "Dans le `Tick` d'un acteur, pourquoi écrire `Position += Speed * DeltaTime;` plutôt que `Position += 2.f;` ?",
         "choices": [
           "Pour que le mouvement paraisse plus fluide à l'écran du joueur",
           "Pour bouger à la même vitesse quel que soit le framerate",
@@ -792,7 +792,7 @@
         "topic": "Tick"
       },
       {
-        "q": "Que renvoie FMath::Lerp(A, B, 0.25f) entre deux positions A et B ?",
+        "q": "`A` et `B` sont deux positions (`FVector`). Que renvoie `FMath::Lerp(A, B, 0.25f)` ?",
         "choices": [
           "La distance entre A et B divisée par 4",
           "A, car Alpha est inférieur à 0,5",
@@ -805,7 +805,7 @@
         "topic": "interpolation"
       },
       {
-        "q": "Une caméra suit sa cible avec VInterpTo : comment se comporte-t-elle ?",
+        "q": "Une caméra suit sa cible en calculant sa position avec `FMath::VInterpTo` à chaque frame. Comment se déplace-t-elle ?",
         "choices": [
           "Elle dépasse la cible puis revient",
           "Elle ralentit en approchant de la cible",
@@ -818,7 +818,7 @@
         "topic": "interpolation"
       },
       {
-        "q": "Une plateforme est déplacée par SetActorLocation dans Tick mais reste immobile. Quelle cause probable ?",
+        "q": "Une plateforme mobile est déplacée avec `SetActorLocation` dans son `Tick`, mais elle reste immobile en jeu. Quelle est la cause probable ?",
         "choices": [
           "SetActorLocation ne fonctionne que dans BeginPlay, pas dans Tick",
           "Son mesh est en mobilité Static au lieu de Movable",
@@ -831,7 +831,7 @@
         "topic": "interpolation"
       },
       {
-        "q": "Quel appel déclenche Fire toutes les 2 secondes, en boucle ?",
+        "q": "Dans une classe `ATurret`, quel appel à `SetTimer` déclenche la fonction `Fire` toutes les 2 secondes, en boucle ?",
         "choices": [
           "SetTimer(Handle, this, &ATurret::Fire, 0.5f, true)",
           "SetTimer(Handle, this, ATurret::Fire(), 2.f, true)",
@@ -844,7 +844,7 @@
         "topic": "timers"
       },
       {
-        "q": "Pourquoi garder le FTimerHandle en variable membre plutôt qu'en variable locale ?",
+        "q": "Pourquoi garder le `FTimerHandle` d'un timer dans une variable membre plutôt que dans une variable locale ?",
         "choices": [
           "Pour que le timer soit plus précis",
           "Parce qu'une variable locale fait planter SetTimer",
@@ -857,7 +857,7 @@
         "topic": "timers"
       },
       {
-        "q": "Que contient une variable TSubclassOf<AEnemy> ?",
+        "q": "Que contient une variable de type `TSubclassOf<AEnemy>` ?",
         "choices": [
           "Une classe : AEnemy ou l'une de ses filles",
           "Un ennemi déjà présent dans le niveau",
@@ -870,7 +870,7 @@
         "topic": "spawn"
       },
       {
-        "q": "Pourquoi passer par un TSubclassOf réglé dans l'éditeur plutôt qu'AEnemy::StaticClass() ?",
+        "q": "Pour faire apparaître un ennemi, pourquoi utiliser une variable `TSubclassOf<AEnemy>` réglée dans l'éditeur plutôt que `AEnemy::StaticClass()` ?",
         "choices": [
           "Pour faire apparaître le Blueprint enfant, avec ses assets",
           "Parce que StaticClass n'existe que dans l'éditeur",
@@ -883,7 +883,7 @@
         "topic": "spawn"
       },
       {
-        "q": "Que renvoie GetWorld()->SpawnActor<AEnemy>(…) si l'apparition échoue ?",
+        "q": "Que renvoie `GetWorld()->SpawnActor<AEnemy>(...)` quand l'apparition de l'acteur échoue ?",
         "choices": [
           "nullptr",
           "Le dernier ennemi créé",
@@ -896,7 +896,7 @@
         "topic": "spawn"
       },
       {
-        "q": "Comment faire disparaître automatiquement un projectile 5 secondes après son apparition ?",
+        "q": "Comment faire disparaître automatiquement un acteur projectile 5 secondes après son apparition ?",
         "choices": [
           "delete this après 5 secondes",
           "SetTimer sans fonction et 5.f",
@@ -1090,7 +1090,7 @@
         "topic": "framework"
       },
       {
-        "q": "Quelle classe existe du lancement à la fermeture du jeu, même quand on change de niveau ?",
+        "q": "Quelle classe Unreal existe du lancement à la fermeture du jeu, même quand on change de niveau ?",
         "choices": [
           "UGameInstance",
           "AGameModeBase",
@@ -1103,7 +1103,7 @@
         "topic": "framework"
       },
       {
-        "q": "Dans le duo contrôleur / Pawn, que représente le Pawn ?",
+        "q": "Dans Unreal, un contrôleur pilote un Pawn. Dans ce duo, que représente le Pawn ?",
         "choices": [
           "Le cerveau qui lit les touches",
           "Les données qui survivent aux niveaux",
@@ -1116,7 +1116,7 @@
         "topic": "possession"
       },
       {
-        "q": "Quelle ligne, dans le constructeur d'un Pawn posé dans le niveau, le fait contrôler par le premier joueur ?",
+        "q": "Un Pawn est posé dans le niveau. Quelle ligne, dans son constructeur, le fait contrôler automatiquement par le premier joueur ?",
         "choices": [
           "PrimaryActorTick.bStartWithTickEnabled = true;",
           "AutoPossessAI = EAutoPossessAI::Spawned;",
@@ -1129,7 +1129,7 @@
         "topic": "possession"
       },
       {
-        "q": "Avec Enhanced Input, à quoi sert un Input Mapping Context ?",
+        "q": "Avec le système Enhanced Input, à quoi sert un Input Mapping Context ?",
         "choices": [
           "Décrire une action comme Sauter ou Tirer",
           "Déplacer le Pawn à chaque frame",
@@ -1142,7 +1142,7 @@
         "topic": "input"
       },
       {
-        "q": "Quel ETriggerEvent ne se déclenche qu'une fois, au début de l'appui ?",
+        "q": "Avec Enhanced Input, on lie une fonction à une Input Action pour un `ETriggerEvent` donné. Quelle valeur ne déclenche la fonction qu'une fois, au début de l'appui ?",
         "choices": [
           "Started",
           "Completed",
@@ -1155,7 +1155,7 @@
         "topic": "input"
       },
       {
-        "q": "Quel composant ACharacter fournit-il pour la marche, la gravité et le saut ?",
+        "q": "Quel composant la classe `ACharacter` fournit-elle pour gérer la marche, la gravité et le saut ?",
         "choices": [
           "USpringArmComponent",
           "UFloatingPawnMovement",
@@ -1168,7 +1168,7 @@
         "topic": "character"
       },
       {
-        "q": "À quoi sert le USpringArmComponent placé entre le personnage et sa caméra ?",
+        "q": "Dans un personnage à la troisième personne, à quoi sert le `USpringArmComponent` placé entre le personnage et sa caméra ?",
         "choices": [
           "Calculer un chemin sur le NavMesh vers la cible",
           "Lire les entrées du clavier et de la manette",
@@ -1181,7 +1181,7 @@
         "topic": "caméra"
       },
       {
-        "q": "Un Pawn se déplace par SetActorLocation(GetActorLocation() + Delta) à chaque frame. Pourquoi traverse-t-il les murs ?",
+        "q": "Un Pawn se déplace en appelant `SetActorLocation(GetActorLocation() + Delta);` à chaque frame. Pourquoi traverse-t-il les murs ?",
         "choices": [
           "Il manque la multiplication par DeltaTime",
           "Les collisions ne sont testées que dans BeginPlay",
@@ -1194,7 +1194,7 @@
         "topic": "déplacement"
       },
       {
-        "q": "Un APawn appelle AddMovementInput mais ne bouge pas. Que lui manque-t-il ?",
+        "q": "Un acteur dérivé d'`APawn` appelle `AddMovementInput`, mais il ne bouge pas. Que lui manque-t-il ?",
         "choices": [
           "Un MovementComponent qui consomme l'entrée",
           "Un AIController pour exécuter l'ordre de déplacement",
@@ -1207,7 +1207,7 @@
         "topic": "déplacement"
       },
       {
-        "q": "Que fait ConsumeInputVector() dans un composant de mouvement ?",
+        "q": "Que fait la fonction `ConsumeInputVector()` dans un composant de mouvement ?",
         "choices": [
           "Il bloque tous les appels futurs à AddMovementInput",
           "Il lit directement l'état du clavier",
@@ -1220,7 +1220,7 @@
         "topic": "déplacement"
       },
       {
-        "q": "Pourquoi caster PlayerInputComponent en UEnhancedInputComponent dans SetupPlayerInputComponent ?",
+        "q": "Dans `SetupPlayerInputComponent`, pourquoi caster le paramètre `PlayerInputComponent` en `UEnhancedInputComponent` ?",
         "choices": [
           "Pour le détruire proprement en fin de partie",
           "Pour qu'il soit répliqué aux autres joueurs",
@@ -1233,7 +1233,7 @@
         "topic": "input"
       },
       {
-        "q": "Les actions sont bien liées avec BindAction, mais aucune touche ne réagit en jeu. Oubli le plus probable ?",
+        "q": "Un Pawn lie ses Input Actions avec `BindAction`, mais aucune touche ne réagit en jeu. Quel est l'oubli le plus probable ?",
         "choices": [
           "La fonction Move n'est pas déclarée virtual",
           "Le Mapping Context n'a pas été ajouté au subsystem",
@@ -1246,7 +1246,7 @@
         "topic": "input"
       },
       {
-        "q": "Comment lire la valeur d'une Input Action de type Axis2D (ZQSD ou stick) ?",
+        "q": "Une fonction liée à une Input Action de type Axis2D (ZQSD ou stick) reçoit `const FInputActionValue& Value`. Comment lire sa valeur ?",
         "choices": [
           "Value.Get<FRotator>()",
           "Value.Get<bool>()",
@@ -1259,7 +1259,7 @@
         "topic": "input"
       },
       {
-        "q": "Le joueur meurt : son Pawn est détruit puis un nouveau apparaît. Où garder son score pour qu'il survive ?",
+        "q": "Quand le joueur meurt, son Pawn est détruit puis un nouveau Pawn apparaît. Où garder son score pour qu'il ne soit pas perdu ?",
         "choices": [
           "Dans son PlayerState",
           "Dans une variable locale de BeginPlay",
@@ -1272,7 +1272,7 @@
         "topic": "framework"
       },
       {
-        "q": "Où un contrôleur doit-il préparer ce qui dépend du Pawn qu'il pilote (inputs, comportement d'IA) ?",
+        "q": "Où un contrôleur (joueur ou IA) doit-il préparer ce qui dépend du Pawn qu'il pilote, comme les inputs ou le comportement d'IA ?",
         "choices": [
           "Dans son constructeur, au chargement de la classe",
           "Dans OnPossess, appelée à la prise de contrôle",
@@ -1285,7 +1285,7 @@
         "topic": "possession"
       },
       {
-        "q": "GetController() renvoie un AController*. Comment savoir de façon sûre s'il s'agit d'un joueur humain ?",
+        "q": "Dans un Pawn, `GetController()` renvoie un `AController*`. Comment savoir de façon sûre si ce contrôleur est celui d'un joueur humain ?",
         "choices": [
           "Cast<APlayerController>, puis tester nullptr",
           "Comparer son nom avec GetName()",
@@ -1298,7 +1298,7 @@
         "topic": "possession"
       },
       {
-        "q": "En vue à la troisième personne, pourquoi calculer la direction « avant » depuis le Yaw de la ControlRotation plutôt qu'avec GetActorForwardVector() ?",
+        "q": "Dans un jeu à la troisième personne, pourquoi calculer la direction « avant » du déplacement à partir du Yaw de la `ControlRotation` plutôt qu'avec `GetActorForwardVector()` ?",
         "choices": [
           "Pour rendre le mouvement indépendant des FPS",
           "Pour que le personnage puisse voler",
@@ -1311,7 +1311,7 @@
         "topic": "caméra"
       },
       {
-        "q": "bOrientRotationToMovement est à true, mais le personnage reste tourné comme la caméra au lieu de faire face à sa direction. Cause probable ?",
+        "q": "Sur un Character, `bOrientRotationToMovement` est à `true`, mais le personnage reste tourné dans le même sens que la caméra au lieu de faire face à sa direction de déplacement. Quelle est la cause probable ?",
         "choices": [
           "MaxWalkSpeed est réglé trop bas",
           "bUseControllerRotationYaw est resté à true",
@@ -1324,7 +1324,7 @@
         "topic": "character"
       },
       {
-        "q": "Dans le calcul de direction, on écrit FRotator(0.f, Controller->GetControlRotation().Yaw, 0.f). Pourquoi annuler le Pitch ?",
+        "q": "Pour calculer la direction de déplacement d'un Character, on écrit `FRotator(0.f, Controller->GetControlRotation().Yaw, 0.f)`. Pourquoi annule-t-on le Pitch ?",
         "choices": [
           "Le Pitch est toujours nul sur un Character",
           "Le Pitch inverserait la gauche et la droite",
@@ -1337,7 +1337,7 @@
         "topic": "caméra"
       },
       {
-        "q": "Que change le second paramètre de SetActorLocation(NewLocation, true) ?",
+        "q": "Que change le second paramètre, `true`, dans l'appel `SetActorLocation(NewLocation, true)` ?",
         "choices": [
           "Le Controller est déplacé avec le Pawn",
           "Il active le sweep : arrêt au premier obstacle",
@@ -1350,7 +1350,7 @@
         "topic": "déplacement"
       },
       {
-        "q": "Clic pour se déplacer : GetHitResultUnderCursor trouve bien le sol, mais SimpleMoveToLocation ne fait rien. Cause la plus probable ?",
+        "q": "Dans un jeu où l'on clique pour se déplacer, `GetHitResultUnderCursor` trouve bien le sol, mais `SimpleMoveToLocation` ne déplace pas le personnage. Quelle est la cause la plus probable ?",
         "choices": [
           "Le canal ECC_Visibility est réservé aux IA",
           "Aucun NavMesh ne couvre cette zone",
@@ -1363,7 +1363,7 @@
         "topic": "clic"
       },
       {
-        "q": "Pourquoi ne pas stocker dans le GameMode des données qui doivent passer d'un niveau au suivant ?",
+        "q": "Pourquoi ne pas stocker dans le GameMode des données qui doivent être conservées d'un niveau au suivant ?",
         "choices": [
           "Il ne peut pas contenir de UPROPERTY",
           "Il n'existe que sur les clients",
@@ -1569,7 +1569,7 @@
         "topic": "réponses"
       },
       {
-        "q": "Quelle réponse faut-il entre un mur et le joueur pour que le mur l'arrête ?",
+        "q": "Quelle réponse de collision faut-il régler entre un mur et le joueur pour que le mur arrête le joueur ?",
         "choices": [
           "Block d'un côté, Ignore de l'autre",
           "Overlap des deux côtés",
@@ -1595,7 +1595,7 @@
         "topic": "overlap"
       },
       {
-        "q": "Que renvoie Cast<AEnemy>(OtherActor) si OtherActor n'est pas un AEnemy ?",
+        "q": "Que renvoie `Cast<AEnemy>(OtherActor)` si `OtherActor` n'est pas un `AEnemy` ?",
         "choices": [
           "nullptr",
           "Rien : le jeu plante",
@@ -1608,7 +1608,7 @@
         "topic": "cast"
       },
       {
-        "q": "Que fait Broadcast() sur un délégué multicast ?",
+        "q": "Que fait l'appel à `Broadcast()` sur un délégué multicast ?",
         "choices": [
           "Il appelle toutes les fonctions abonnées",
           "Il retire tous les abonnés",
@@ -1621,7 +1621,7 @@
         "topic": "délégués"
       },
       {
-        "q": "Quel spécificateur permet à un Blueprint de s'abonner à un délégué déclaré en C++ ?",
+        "q": "Quel spécificateur de `UPROPERTY` permet à un Blueprint de s'abonner à un délégué déclaré en C++ ?",
         "choices": [
           "BlueprintCallable",
           "BlueprintImplementableEvent",
@@ -1647,7 +1647,7 @@
         "topic": "composants"
       },
       {
-        "q": "A répond Block au canal de B, et B répond Overlap au canal de A. Que se passe-t-il quand ils se rencontrent ?",
+        "q": "Deux composants A et B se rencontrent. A répond Block au canal de collision de B, et B répond Overlap au canal de A. Que se passe-t-il ?",
         "choices": [
           "Un blocage : Block l'emporte toujours",
           "Un overlap : la réponse la moins bloquante gagne",
@@ -1660,7 +1660,7 @@
         "topic": "réponses"
       },
       {
-        "q": "Quelle est la différence entre un object channel et un trace channel ?",
+        "q": "Dans les réglages de collision, quelle est la différence entre un object channel et un trace channel ?",
         "choices": [
           "L'un vaut pour les meshes, l'autre pour les formes",
           "Ce qu'est l'objet / ce que cherche une trace",
@@ -1673,7 +1673,7 @@
         "topic": "canaux"
       },
       {
-        "q": "Que permet un composant réglé sur ECollisionEnabled::QueryOnly ?",
+        "q": "Que permet un composant dont la collision est réglée sur `ECollisionEnabled::QueryOnly` ?",
         "choices": [
           "Overlaps et traces, sans simulation physique",
           "Aucune collision d'aucune sorte",
@@ -1686,7 +1686,7 @@
         "topic": "collision enabled"
       },
       {
-        "q": "Deux composants se répondent Overlap mais OnComponentBeginOverlap ne part jamais. Que vérifier en premier ?",
+        "q": "Deux composants se répondent Overlap, mais l'événement `OnComponentBeginOverlap` ne se déclenche jamais. Que faut-il vérifier en premier ?",
         "choices": [
           "Simulation Generates Hit Events sur les deux",
           "Generate Overlap Events sur les deux composants",
@@ -1699,7 +1699,7 @@
         "topic": "overlap"
       },
       {
-        "q": "Pourquoi la fonction abonnée avec AddDynamic doit-elle porter UFUNCTION() ?",
+        "q": "Pourquoi la fonction abonnée à un délégué avec `AddDynamic` doit-elle porter la macro `UFUNCTION()` ?",
         "choices": [
           "Pour qu'elle soit visible dans le .cpp",
           "Sinon elle ne pourrait pas être déclarée virtual",
@@ -1712,7 +1712,7 @@
         "topic": "délégués"
       },
       {
-        "q": "Quelle différence entre les signatures de OnComponentBeginOverlap et OnComponentEndOverlap ?",
+        "q": "Quelle différence y a-t-il entre la signature des fonctions liées à `OnComponentBeginOverlap` et celle des fonctions liées à `OnComponentEndOverlap` ?",
         "choices": [
           "EndOverlap reçoit un FHitResult en plus",
           "EndOverlap n'a ni bFromSweep ni SweepResult",
@@ -1725,7 +1725,7 @@
         "topic": "overlap"
       },
       {
-        "q": "Où s'abonne-t-on habituellement à OnComponentBeginOverlap ?",
+        "q": "Dans un acteur, où s'abonne-t-on habituellement au délégué `OnComponentBeginOverlap` d'un de ses composants ?",
         "choices": [
           "Dans BeginPlay",
           "Dans le .h, à la déclaration",
@@ -1738,7 +1738,7 @@
         "topic": "overlap"
       },
       {
-        "q": "Dans Actor->Implements<UInteractable>(), pourquoi utilise-t-on la classe U et non la classe I ?",
+        "q": "Une interface Unreal est déclarée par deux classes, `UInteractable` et `IInteractable`. Pourquoi écrit-on `Actor->Implements<UInteractable>()` avec la classe `U` et non la classe `I` ?",
         "choices": [
           "La classe I n'existe qu'en Blueprint",
           "C'est une faute : il faut Implements<IInteractable>",
@@ -1751,7 +1751,7 @@
         "topic": "interfaces"
       },
       {
-        "q": "Une interface déclare Interact en UFUNCTION(BlueprintNativeEvent). Quelle fonction écrit-on dans la classe C++ qui l'implémente ?",
+        "q": "Une interface déclare la fonction `Interact` avec `UFUNCTION(BlueprintNativeEvent)`. Quelle fonction écrit-on dans la classe C++ qui implémente cette interface ?",
         "choices": [
           "Interact, avec override",
           "Execute_Interact, dans la classe I",
@@ -1764,7 +1764,7 @@
         "topic": "interfaces"
       },
       {
-        "q": "Le HUD, le score et le son doivent tous réagir à la mort d'un personnage. Quel outil choisir ?",
+        "q": "Quand un personnage meurt, le HUD, le score et le son doivent tous réagir. Quel outil choisir pour les prévenir ?",
         "choices": [
           "Un timer qui teste la vie chaque seconde",
           "Un délégué multicast diffusé à la mort",
@@ -1777,7 +1777,7 @@
         "topic": "délégués"
       },
       {
-        "q": "Un projectile à physique simulée rebondit bien sur les murs, mais OnComponentHit ne part jamais. Cause probable ?",
+        "q": "Un projectile dont la physique est simulée rebondit bien sur les murs, mais son événement `OnComponentHit` ne se déclenche jamais. Quelle est la cause probable ?",
         "choices": [
           "Simulation Generates Hit Events est désactivé",
           "OnComponentHit ne fonctionne que sur une capsule",
@@ -1790,7 +1790,7 @@
         "topic": "hit"
       },
       {
-        "q": "Un acteur implémente IInteractable uniquement dans son Blueprint. Que renvoie Cast<IInteractable>(Actor) ?",
+        "q": "Un acteur implémente l'interface `IInteractable` uniquement dans son Blueprint, pas en C++. Que renvoie `Cast<IInteractable>(Actor)` ?",
         "choices": [
           "nullptr, même si Implements<> renvoie true",
           "Un pointeur valide, comme pour une classe C++",
@@ -1803,7 +1803,7 @@
         "topic": "interfaces"
       },
       {
-        "q": "On crée dans le projet un object channel « Projectile », puis un trace channel « Interact ». Quel nom porte « Interact » en C++ ?",
+        "q": "Dans les réglages de collision du projet, on crée d'abord un object channel « Projectile », puis un trace channel « Interact ». Sous quel nom désigne-t-on « Interact » en C++ ?",
         "choices": [
           "ECC_GameTraceChannel2",
           "ECC_GameTraceChannel1",
@@ -1816,7 +1816,7 @@
         "topic": "canaux"
       },
       {
-        "q": "Un délégué simple (DECLARE_DELEGATE) est appelé avec Execute() alors qu'aucune fonction n'y est liée. Que se passe-t-il ?",
+        "q": "Un délégué simple, déclaré avec `DECLARE_DELEGATE`, est appelé avec `Execute()` alors qu'aucune fonction n'y est liée. Que se passe-t-il ?",
         "choices": [
           "Le délégué se lie tout seul à this",
           "Une erreur de compilation",
@@ -1829,7 +1829,7 @@
         "topic": "délégués"
       },
       {
-        "q": "Pourquoi appeler IInteractable::Execute_Interact(Target, this) plutôt que Cast<IInteractable>(Target)->Interact(this) ?",
+        "q": "Pour appeler la fonction d'interface `Interact` sur un acteur `Target`, pourquoi écrire `IInteractable::Execute_Interact(Target, this)` plutôt que `Cast<IInteractable>(Target)->Interact(this)` ?",
         "choices": [
           "Execute_ appelle Interact sur tous les acteurs",
           "Execute_ est plus rapide qu'un appel direct",
@@ -2013,7 +2013,7 @@
         "topic": "mesh"
       },
       {
-        "q": "Dans une classe dérivée d'ACharacter, comment accède-t-on au Skeletal Mesh déjà fourni par la classe mère ?",
+        "q": "Dans une classe dérivée d'`ACharacter`, comment accède-t-on au Skeletal Mesh déjà fourni par la classe mère ?",
         "choices": [
           "Avec GetMesh()",
           "Avec FindComponentByClass<UStaticMeshComponent>()",
@@ -2039,7 +2039,7 @@
         "topic": "skeleton"
       },
       {
-        "q": "Pourquoi décale-t-on souvent le mesh d'un Character de -90 en Z ?",
+        "q": "Dans un Character, pourquoi décale-t-on souvent le mesh de -90 sur l'axe Z par rapport à la capsule ?",
         "choices": [
           "Parce que l'axe Z pointe vers le bas dans Unreal",
           "Pour compenser la gravité appliquée par le CharacterMovement",
@@ -2052,7 +2052,7 @@
         "topic": "placement"
       },
       {
-        "q": "Pourquoi tourne-t-on le mesh de -90 en Yaw dans la capsule ?",
+        "q": "Dans un Character, pourquoi tourne-t-on souvent le mesh de -90 en Yaw par rapport à la capsule ?",
         "choices": [
           "Parce que FRotator commence par le Roll, pas le Yaw",
           "Pour que le personnage regarde la caméra au démarrage du jeu",
@@ -2091,7 +2091,7 @@
         "topic": "anim-bp"
       },
       {
-        "q": "Quelle fonction de UAnimInstance redéfinir pour recalculer Speed à chaque frame ?",
+        "q": "Dans une classe C++ dérivée d'`UAnimInstance`, quelle fonction redéfinir pour recalculer la variable `Speed` à chaque frame ?",
         "choices": [
           "BeginPlay",
           "NativeUpdateAnimation",
@@ -2104,7 +2104,7 @@
         "topic": "uaniminstance"
       },
       {
-        "q": "Pourquoi faut-il tester le résultat de TryGetPawnOwner() ?",
+        "q": "Dans une instance d'animation (`UAnimInstance`), pourquoi faut-il tester le résultat de `TryGetPawnOwner()` ?",
         "choices": [
           "Il renvoie toujours le PlayerController du joueur 1 à la place",
           "Il n'est valide que dans le constructeur de l'Anim BP",
@@ -2117,7 +2117,7 @@
         "topic": "uaniminstance"
       },
       {
-        "q": "En calculant Speed pour un Blendspace de marche, pourquoi met-on Velocity.Z à 0 ?",
+        "q": "Une instance d'animation calcule `Speed` à partir de la `Velocity` du personnage, pour piloter un Blendspace de marche. Pourquoi met-on d'abord `Velocity.Z` à 0 ?",
         "choices": [
           "Pour convertir la vitesse des cm/s en mètres par seconde",
           "Pour que Speed soit toujours positive, même en reculant",
@@ -2130,7 +2130,7 @@
         "topic": "uaniminstance"
       },
       {
-        "q": "Les variables Speed et bIsInAir d'une UAnimInstance C++ sont lues par l'Anim BP. Quel spécificateur suffit ?",
+        "q": "Une classe C++ dérivée d'`UAnimInstance` a des variables `Speed` et `bIsInAir`, que l'Animation Blueprint doit seulement lire. Quel spécificateur de `UPROPERTY` suffit ?",
         "choices": [
           "BlueprintReadOnly",
           "BlueprintCallable",
@@ -2143,7 +2143,7 @@
         "topic": "uaniminstance"
       },
       {
-        "q": "Dans l'Anim Graph, qu'est-ce qui fait perdre l'éclair du Fast Path à un nœud ?",
+        "q": "Dans l'Anim Graph d'un Animation Blueprint, qu'est-ce qui fait perdre à un nœud l'optimisation Fast Path (l'icône d'éclair) ?",
         "choices": [
           "Utiliser un Blendspace 2D au lieu d'un Blendspace 1D",
           "Mettre la variable en BlueprintReadOnly au lieu de ReadWrite",
@@ -2169,7 +2169,7 @@
         "topic": "blendspace"
       },
       {
-        "q": "Le maximum de l'axe Speed d'un Blendspace est 900, mais le personnage ne dépasse jamais 600. Que voit-on ?",
+        "q": "Un Blendspace de locomotion a un axe `Speed` qui va jusqu'à 900, mais le personnage ne dépasse jamais 600. Que voit-on à l'écran ?",
         "choices": [
           "Les pieds glissent : l'animation est trop lente",
           "Le personnage court sur place sans jamais avancer",
@@ -2208,7 +2208,7 @@
         "topic": "montage"
       },
       {
-        "q": "Montage_Play s'exécute sans erreur mais rien ne s'affiche à l'écran. Cause la plus probable ?",
+        "q": "Dans le code d'un personnage, `Montage_Play` s'exécute sans erreur, mais l'animation du montage ne s'affiche pas. Quelle est la cause la plus probable ?",
         "choices": [
           "L'Anim Graph ne contient pas de nœud Slot",
           "Le montage doit être joué dans le constructeur",
@@ -2221,7 +2221,7 @@
         "topic": "montage"
       },
       {
-        "q": "Que renvoie UAnimInstance::Montage_Play ?",
+        "q": "Que renvoie la fonction `UAnimInstance::Montage_Play` ?",
         "choices": [
           "La durée du montage, ou 0 s'il n'a pas pu jouer",
           "Rien, c'est une fonction void qui lance le montage",
@@ -2234,7 +2234,7 @@
         "topic": "montage"
       },
       {
-        "q": "Un montage d'attaque contient les sections Combo1, Combo2 et Combo3. Comment passer au deuxième coup ?",
+        "q": "Un Anim Montage d'attaque, `AttackMontage`, contient les sections `Combo1`, `Combo2` et `Combo3`. Pendant le premier coup, quel appel fait passer au deuxième ?",
         "choices": [
           "Montage_Stop(0.2f, AttackMontage) puis Montage_Play(AttackMontage)",
           "Montage_JumpToSection(TEXT(\"Combo2\"), AttackMontage)",
@@ -2247,7 +2247,7 @@
         "topic": "montage"
       },
       {
-        "q": "Comment récupérer en C++ l'instance d'animation maison d'un Character ?",
+        "q": "Un Character utilise une classe d'animation C++ maison, `UMyAnimInstance`. Comment récupérer en C++ l'instance d'animation de son mesh ?",
         "choices": [
           "NewObject<UMyAnimInstance>(this, UMyAnimInstance::StaticClass())",
           "UMyAnimInstance::StaticClass()",
@@ -2260,7 +2260,7 @@
         "topic": "uaniminstance"
       },
       {
-        "q": "Un notify nommé Impact est posé dans un montage. Quelle fonction de l'instance d'animation le moteur appelle-t-il ?",
+        "q": "Un Anim Notify nommé `Impact` est posé dans un montage. Quelle fonction de l'instance d'animation le moteur appelle-t-il quand le montage atteint ce notify ?",
         "choices": [
           "Notify_Impact, appelée automatiquement depuis Tick",
           "AnimNotify_Impact, déclarée en UFUNCTION",
@@ -2472,7 +2472,7 @@
     ],
     "quiz": [
       {
-        "q": "Quelle règle d'attache utiliser pour que l'arme se place exactement sur le socket de la main ?",
+        "q": "Pour attacher une arme au socket de la main d'un personnage, quelle règle d'attache la place exactement sur le socket ?",
         "choices": [
           "FAttachmentTransformRules::KeepWorldTransform",
           "FActorSpawnParameters::Owner",
@@ -2485,7 +2485,7 @@
         "topic": "arme"
       },
       {
-        "q": "Une arme attachée avec KeepWorldTransform suit bien la main, mais flotte loin d'elle. Pourquoi ?",
+        "q": "Une arme est attachée au socket de la main avec la règle `KeepWorldTransform`. Elle suit bien la main, mais flotte loin d'elle. Pourquoi ?",
         "choices": [
           "AttachToComponent ne fonctionne que dans le constructeur de l'acteur",
           "Il fallait d'abord désactiver la gravité et la physique de l'arme",
@@ -2498,7 +2498,7 @@
         "topic": "arme"
       },
       {
-        "q": "Dans FActorSpawnParameters, que représente l'Instigator d'une arme ou d'un projectile ?",
+        "q": "Quand on fait apparaître une arme ou un projectile, que représente le champ `Instigator` de `FActorSpawnParameters` ?",
         "choices": [
           "Le niveau (ULevel) dans lequel l'acteur va apparaître",
           "La classe Blueprint exacte qu'il faut faire apparaître",
@@ -2524,7 +2524,7 @@
         "topic": "hitscan"
       },
       {
-        "q": "Que renvoie GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params) ?",
+        "q": "Que renvoie l'appel `GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)` ?",
         "choices": [
           "true si un obstacle bloquant ce canal a été touché",
           "true seulement si le rayon est arrivé jusqu'au point End",
@@ -2537,7 +2537,7 @@
         "topic": "hitscan"
       },
       {
-        "q": "Un tir par line trace part de la main du personnage et le touche lui-même. Comment l'éviter ?",
+        "q": "Une arme tire avec un line trace, dont les paramètres sont dans `Params` (un `FCollisionQueryParams`). Le rayon part de la main du personnage et touche le personnage lui-même. Comment l'éviter ?",
         "choices": [
           "Params.AddIgnoredActor(GetOwner()) avant le trace",
           "Remplacer ECC_Visibility par ECC_WorldStatic dans l'appel",
@@ -2550,7 +2550,7 @@
         "topic": "hitscan"
       },
       {
-        "q": "Quel composant fait avancer un projectile sans écrire de Tick ?",
+        "q": "Quel composant fait avancer un projectile sans qu'on écrive de code dans `Tick` ?",
         "choices": [
           "UProjectileMovementComponent",
           "UCharacterMovementComponent",
@@ -2563,7 +2563,7 @@
         "topic": "projectile"
       },
       {
-        "q": "À quoi sert InitialLifeSpan = 3.f dans le constructeur d'un projectile ?",
+        "q": "À quoi sert la ligne `InitialLifeSpan = 3.f;` dans le constructeur d'un projectile ?",
         "choices": [
           "Le projectile inflige 3 points de dégâts à l'impact",
           "L'acteur se détruit seul au bout de 3 secondes",
@@ -2576,7 +2576,7 @@
         "topic": "projectile"
       },
       {
-        "q": "Que fait UGameplayStatics::ApplyDamage(Cible, 20.f, Controller, this, UDamageType::StaticClass()) ?",
+        "q": "Que fait l'appel `UGameplayStatics::ApplyDamage(Cible, 20.f, Controller, this, UDamageType::StaticClass())` ?",
         "choices": [
           "Elle diffuse un délégué OnDeath sur la cible",
           "Elle retire 20 à une variable Health de la cible",
@@ -2589,7 +2589,7 @@
         "topic": "dégâts"
       },
       {
-        "q": "En redéfinissant AActor::TakeDamage dans AEnemy, que ne faut-il pas oublier ?",
+        "q": "La classe `AEnemy` redéfinit la fonction `AActor::TakeDamage`. Que ne faut-il pas oublier dans cette redéfinition ?",
         "choices": [
           "Appeler ApplyDamage sur soi-même à la fin de la fonction",
           "Appeler Super::TakeDamage pour garder le comportement de base",
@@ -2602,7 +2602,7 @@
         "topic": "dégâts"
       },
       {
-        "q": "Pourquoi utiliser ApplyDamage plutôt que Cast<AEnemy>(HitActor)->Health -= 10 ?",
+        "q": "Après un tir, pour blesser l'acteur touché `HitActor`, pourquoi utiliser `ApplyDamage` plutôt que `Cast<AEnemy>(HitActor)->Health -= 10;` ?",
         "choices": [
           "Le Cast est interdit sur un acteur obtenu par un line trace",
           "Tout acteur qui redéfinit TakeDamage peut être blessé, sans Cast",
@@ -2615,7 +2615,7 @@
         "topic": "dégâts"
       },
       {
-        "q": "Dans TakeDamage, comment savoir si le dégât reçu est de type « feu » (UFireDamageType) ?",
+        "q": "Un acteur redéfinit `TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)`. Comment y savoir si le dégât reçu est de type feu (`UFireDamageType`) ?",
         "choices": [
           "Cast<UFireDamageType>(DamageCauser) != nullptr",
           "EventInstigator->GetClass()->IsChildOf(UFireDamageType::StaticClass())",
@@ -2641,7 +2641,7 @@
         "topic": "fin-de-partie"
       },
       {
-        "q": "La base meurt, puis reçoit encore des coups : EndGame est appelée plusieurs fois. Quelle correction ?",
+        "q": "Dans un jeu de défense, le GameMode appelle `EndGame` quand la base meurt. Mais la base reçoit encore des coups après sa mort, et `EndGame` est appelée plusieurs fois. Quelle correction appliquer ?",
         "choices": [
           "Un booléen bGameOver testé au début d'EndGame",
           "Appeler EndGame depuis Tick plutôt que depuis le délégué",
@@ -2654,7 +2654,7 @@
         "topic": "fin-de-partie"
       },
       {
-        "q": "Le jeu est en pause avec SetGamePaused(this, true). La touche Échap, liée à une action Enhanced Input, ne referme plus le menu. Pourquoi ?",
+        "q": "Le jeu est mis en pause avec `UGameplayStatics::SetGamePaused(this, true)`. La touche Échap, liée à une Input Action d'Enhanced Input, ne referme plus le menu de pause. Pourquoi ?",
         "choices": [
           "L'action n'a pas l'option Trigger when Paused",
           "Les widgets ne reçoivent plus aucune entrée en pause",
@@ -2667,7 +2667,7 @@
         "topic": "pause"
       },
       {
-        "q": "À quoi sert meta=(BindWidget) sur un UPROPERTY UProgressBar* HealthBar d'un UUserWidget C++ ?",
+        "q": "Une classe C++ dérivée d'`UUserWidget` déclare `UPROPERTY(meta = (BindWidget)) UProgressBar* HealthBar;`. À quoi sert `meta = (BindWidget)` ?",
         "choices": [
           "Le relier au widget de même nom dans le Widget Blueprint",
           "Mettre la barre à jour automatiquement à chaque frame",
@@ -2680,7 +2680,7 @@
         "topic": "umg"
       },
       {
-        "q": "Quelle est la différence entre BindWidget et BindWidgetOptional ?",
+        "q": "Sur une `UPROPERTY` de widget dans une classe C++, quelle est la différence entre `meta = (BindWidget)` et `meta = (BindWidgetOptional)` ?",
         "choices": [
           "Avec Optional, le widget peut manquer (pointeur nullptr)",
           "Aucune, Optional est simplement l'ancien nom de BindWidget",
@@ -2693,7 +2693,7 @@
         "topic": "umg"
       },
       {
-        "q": "Quels modules ajouter au .Build.cs pour utiliser UUserWidget, UProgressBar et UTextBlock en C++ ?",
+        "q": "Quels modules faut-il ajouter au fichier `.Build.cs` pour utiliser `UUserWidget`, `UProgressBar` et `UTextBlock` en C++ ?",
         "choices": [
           "EnhancedInput et InputCore",
           "UI, Widgets et HUD",
@@ -2706,7 +2706,7 @@
         "topic": "umg"
       },
       {
-        "q": "Comment afficher un widget de HUD à l'écran depuis le PlayerController ?",
+        "q": "Depuis le code du PlayerController, comment afficher à l'écran un widget de HUD de classe `UMyHUD` ?",
         "choices": [
           "SpawnActor<UMyHUD>(HUDClass) puis Possess()",
           "CreateWidget<UMyHUD>(this, HUDClass) puis AddToViewport()",
@@ -2719,7 +2719,7 @@
         "topic": "umg"
       },
       {
-        "q": "Le personnage a 30 PV sur 120. Quelle valeur passer à HealthBar->SetPercent ?",
+        "q": "Le personnage a 30 PV sur un maximum de 120. Quelle valeur faut-il passer à `HealthBar->SetPercent` ?",
         "choices": [
           "0.25",
           "30",
@@ -2732,7 +2732,7 @@
         "topic": "umg"
       },
       {
-        "q": "Pourquoi préférer un délégué OnHealthChanged à un binding de propriété sur le Percent de la barre ?",
+        "q": "Pour mettre à jour une barre de vie, pourquoi préférer un délégué `OnHealthChanged` à un binding de propriété sur le `Percent` de la barre ?",
         "choices": [
           "Le binding est évalué à chaque frame, pas le délégué",
           "Le binding n'existe qu'en Blueprint, pas avec une classe C++",
@@ -2745,7 +2745,7 @@
         "topic": "umg"
       },
       {
-        "q": "Un ennemi a un UWidgetComponent en espace Screen. Comment se comporte sa barre de vie ?",
+        "q": "Un ennemi affiche sa barre de vie avec un `UWidgetComponent` réglé en espace Screen. Comment se comporte cette barre à l'écran ?",
         "choices": [
           "Elle s'affiche toujours au centre de l'écran du joueur",
           "Elle rapetisse avec la distance comme un objet 3D de la scène",
@@ -2758,7 +2758,7 @@
         "topic": "widget-component"
       },
       {
-        "q": "Dans le constructeur d'un ennemi, HealthBarComp->GetUserWidgetObject() renvoie nullptr. Pourquoi ?",
+        "q": "Un ennemi a un `UWidgetComponent` nommé `HealthBarComp`. Dans le constructeur de l'ennemi, `HealthBarComp->GetUserWidgetObject()` renvoie `nullptr`. Pourquoi ?",
         "choices": [
           "Le composant doit obligatoirement être la racine de l'acteur",
           "Le widget n'est créé qu'en jeu, après l'initialisation",
@@ -2771,7 +2771,7 @@
         "topic": "widget-component"
       },
       {
-        "q": "L'écran de fin a des boutons Rejouer et Quitter. Quel réglage permet au joueur de cliquer dessus ?",
+        "q": "L'écran de fin de partie a des boutons Rejouer et Quitter. Quels réglages du PlayerController permettent au joueur de cliquer dessus ?",
         "choices": [
           "SetInputMode(FInputModeUIOnly) et bShowMouseCursor = true",
           "SetGamePaused(false) et Possess(nullptr)",
@@ -2955,7 +2955,7 @@
         "topic": "controleur"
       },
       {
-        "q": "Le lien échoue avec des symboles d'AAIController non résolus. Que manque-t-il le plus probablement ?",
+        "q": "La compilation d'une classe dérivée d'`AAIController` échoue à l'édition de liens, avec des symboles d'`AAIController` non résolus. Que manque-t-il le plus probablement ?",
         "choices": [
           "Le module AIModule dans le .Build.cs",
           "Un #include de AIController.h dans le .cpp",
@@ -2968,7 +2968,7 @@
         "topic": "controleur"
       },
       {
-        "q": "Dans quelle fonction de l'AIController lance-t-on naturellement le Behavior Tree ?",
+        "q": "Dans quelle fonction d'un `AAIController` lance-t-on naturellement le Behavior Tree de l'ennemi ?",
         "choices": [
           "Dans Tick, à chaque frame",
           "Dans le constructeur du contrôleur IA",
@@ -2981,7 +2981,7 @@
         "topic": "controleur"
       },
       {
-        "q": "Quelle ligne, dans le constructeur de AEnemy, choisit la classe du contrôleur IA à créer ?",
+        "q": "Quelle ligne, dans le constructeur de la classe ennemie `AEnemy`, choisit la classe du contrôleur IA qui sera créé pour la piloter ?",
         "choices": [
           "AIControllerClass = AEnemyAIController::StaticClass();",
           "AutoPossessAI = AEnemyAIController::StaticClass();",
@@ -2994,7 +2994,7 @@
         "topic": "possession"
       },
       {
-        "q": "Les ennemis posés à la main bougent, ceux créés par SpawnActor restent figés. Quelle est la cause la plus probable ?",
+        "q": "Les ennemis posés à la main dans le niveau bougent, mais ceux créés en jeu par `SpawnActor` restent figés. Quelle est la cause la plus probable ?",
         "choices": [
           "Le Behavior Tree doit être copié pour chaque instance",
           "SpawnActor ne crée jamais de contrôleur pour un Pawn",
@@ -3007,7 +3007,7 @@
         "topic": "possession"
       },
       {
-        "q": "Quel acteur faut-il placer dans le niveau pour que MoveToActor puisse calculer un chemin ?",
+        "q": "Quel acteur faut-il placer dans le niveau pour que `MoveToActor` puisse calculer un chemin ?",
         "choices": [
           "Un Nav Mesh Bounds Volume couvrant l'arène",
           "Un Blocking Volume sur les murs",
@@ -3020,7 +3020,7 @@
         "topic": "navigation"
       },
       {
-        "q": "Quelle différence entre MoveToActor et MoveToLocation ?",
+        "q": "Quelle différence y a-t-il entre les fonctions `MoveToActor` et `MoveToLocation` d'un `AAIController` ?",
         "choices": [
           "MoveToActor est réservé aux Characters, l'autre aux Pawns",
           "MoveToActor téléporte le Pawn, MoveToLocation le fait marcher au sol",
@@ -3033,7 +3033,7 @@
         "topic": "navigation"
       },
       {
-        "q": "Que signifie EPathFollowingRequestResult::Failed renvoyé par MoveToActor ?",
+        "q": "Que signifie la valeur `EPathFollowingRequestResult::Failed` renvoyée par `MoveToActor` ?",
         "choices": [
           "Le Pawn est bien arrivé au but et s'est arrêté devant",
           "La cible a été détruite pendant le trajet",
@@ -3059,7 +3059,7 @@
         "topic": "behavior-tree"
       },
       {
-        "q": "On veut « s'approcher, puis frapper, puis attendre », et tout arrêter si une étape échoue. Quel composite ?",
+        "q": "Dans un Behavior Tree, on veut que l'ennemi s'approche, puis frappe, puis attende, et tout arrêter si une étape échoue. Quel composite utiliser ?",
         "choices": [
           "Un Decorator",
           "Un Selector",
@@ -3085,7 +3085,7 @@
         "topic": "behavior-tree"
       },
       {
-        "q": "Sous un Selector, la branche d'attaque (à gauche) porte un Decorator « bInAttackRange est vrai ». Pourquoi régler Observer aborts sur Both ?",
+        "q": "Dans un Behavior Tree, un Selector a deux branches : à gauche l'attaque, à droite la marche vers la cible. La branche d'attaque porte un Decorator « `bInAttackRange` est vrai ». Pourquoi régler son option Observer aborts sur Both ?",
         "choices": [
           "Pour que la branche d'attaque et celle de marche tournent en parallèle",
           "Pour que le Decorator écrive lui-même bInAttackRange",
@@ -3124,7 +3124,7 @@
         "topic": "blackboard"
       },
       {
-        "q": "Comment le contrôleur écrit-il le joueur comme cible dans le Blackboard ?",
+        "q": "Dans le code de l'`AIController`, comment écrire le joueur `Player` comme valeur de la clé « TargetActor » du Blackboard ?",
         "choices": [
           "GetBlackboardComponent()->SetValueAsObject(TEXT(\"TargetActor\"), Player);",
           "RunBehaviorTree(Player);",
@@ -3137,7 +3137,7 @@
         "topic": "blackboard"
       },
       {
-        "q": "Le contrôleur fait SetValueAsObject(TEXT(\"TargetActr\"), Player) avec une faute de frappe. Que se passe-t-il ?",
+        "q": "Dans l'`AIController`, on écrit `SetValueAsObject(TEXT(\"TargetActr\"), Player)` avec une faute de frappe dans le nom de la clé. Que se passe-t-il ?",
         "choices": [
           "La clé TargetActr est créée automatiquement dans le Blackboard",
           "Erreur de compilation : la clé TargetActr est inconnue",
@@ -3150,7 +3150,7 @@
         "topic": "blackboard"
       },
       {
-        "q": "Une clé Object « TargetActor » n'apparaît pas dans la liste déroulante d'une tâche qui attend un acteur. Pourquoi ?",
+        "q": "Dans un Blackboard, une clé de type Object nommée « TargetActor » n'apparaît pas dans la liste déroulante d'une tâche qui attend un acteur. Pourquoi ?",
         "choices": [
           "Sa Base Class est restée sur Object au lieu d'Actor",
           "Il faut d'abord lui donner une valeur en jeu",
@@ -3163,7 +3163,7 @@
         "topic": "blackboard"
       },
       {
-        "q": "Quelle fonction surcharge-t-on pour écrire une Task de Behavior Tree en C++ ?",
+        "q": "Pour écrire une Task de Behavior Tree en C++ (classe dérivée d'`UBTTaskNode`), quelle fonction redéfinit-on ?",
         "choices": [
           "ExecuteTask, qui renvoie un EBTNodeResult::Type",
           "TickNode, appelée automatiquement à chaque intervalle",
@@ -3176,7 +3176,7 @@
         "topic": "task"
       },
       {
-        "q": "Une Task lance un déplacement qui va durer. Que doit renvoyer ExecuteTask ?",
+        "q": "Une Task de Behavior Tree en C++ lance un déplacement qui va durer plusieurs secondes. Que doit renvoyer sa fonction `ExecuteTask` ?",
         "choices": [
           "Failed, puis l'arbre la relance à chaque frame",
           "Aborted, pour laisser la main au Selector",
@@ -3189,7 +3189,7 @@
         "topic": "task"
       },
       {
-        "q": "Pourquoi éviter de stocker la cible d'un ennemi dans une variable membre d'une Task C++ ?",
+        "q": "Pourquoi éviter de stocker la cible d'un ennemi dans une variable membre d'une classe de Task C++ ?",
         "choices": [
           "Par défaut, le nœud est partagé par toutes les IA qui utilisent l'arbre",
           "Le garbage collector détruit l'objet Task à la fin de chaque ExecuteTask",
@@ -3202,7 +3202,7 @@
         "topic": "task"
       },
       {
-        "q": "Pour la vue d'une IA, pourquoi LoseSightRadius est-il réglé plus grand que SightRadius ?",
+        "q": "Dans le réglage du sens de la vue d'une AI Perception, pourquoi `LoseSightRadius` est-il plus grand que `SightRadius` ?",
         "choices": [
           "Pour que l'IA voie plus loin derrière elle que devant",
           "Pour doubler automatiquement la portée pendant une poursuite",
@@ -3215,7 +3215,7 @@
         "topic": "perception"
       },
       {
-        "q": "L'AI Perception est configurée, mais le joueur n'est jamais vu. Aucun système d'équipes n'existe dans le projet. Piste la plus probable ?",
+        "q": "L'AI Perception d'un ennemi est configurée avec le sens de la vue, mais le joueur n'est jamais vu. Le projet n'a aucun système d'équipes. Quelle est la piste la plus probable ?",
         "choices": [
           "PeripheralVisionAngleDegrees doit valoir 360",
           "Le joueur doit implémenter une interface IA",
@@ -3228,7 +3228,7 @@
         "topic": "perception"
       },
       {
-        "q": "Quelle fonction la plus simple dit, dans OnTargetPerceptionUpdated, si l'acteur vient d'être vu ou perdu ?",
+        "q": "Dans la fonction liée à `OnTargetPerceptionUpdated`, qui reçoit l'acteur `Actor` et un `FAIStimulus Stimulus`, quel est le moyen le plus simple de savoir si l'acteur vient d'être vu ou perdu de vue ?",
         "choices": [
           "Stimulus.WasSuccessfullySensed()",
           "Actor->IsVisible()",
