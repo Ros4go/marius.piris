@@ -735,7 +735,10 @@ body {
   padding: clamp(18px, 3vw, 40px);
 }
 .page-enter {
-  animation: pageIn 0.35s ease both;
+  /* fill "backwards" (pas "both") : une fois finie, l'anim ne laisse AUCUN transform.
+     Avec "both", il reste un translateY(0) qui piège les position:fixed (fond du
+     Bootcamp, modales) dans la zone qui défile au lieu du viewport. */
+  animation: pageIn 0.35s ease backwards;
 }
 @keyframes pageIn {
   from {
@@ -744,8 +747,6 @@ body {
   }
   to {
     opacity: 1;
-    /* pas de transform ici : sinon le translateY(0) résiduel (fill:both) piège les
-       position:fixed des modales (elles ne couvrent plus tout le viewport) */
   }
 }
 
