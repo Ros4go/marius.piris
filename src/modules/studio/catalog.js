@@ -159,4 +159,14 @@ export const CATALOG = [
     href: '/pages/generateur-emails.html',
     tags: ['Emails', 'Candidature', 'Rédaction'],
   },
+  {
+    id: 'archipelago',
+    cat: 'outil',
+    title: 'Archipelago',
+    tagline: 'Wiki du JDR Archipelago : univers et règles.',
+    icon: '🗺️',
+    kind: 'external',
+    href: '/pages/archipelago.html',
+    tags: ['JDR', 'Wiki', 'Univers'],
+  },
 ]

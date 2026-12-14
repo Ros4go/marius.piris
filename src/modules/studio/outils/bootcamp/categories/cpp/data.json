@@ -1,0 +1,3182 @@
+[
+  {
+    "id": "premiers-pas",
+    "num": "01",
+    "special": false,
+    "title": "Premiers pas : programme, variables, types",
+    "summary": "Ce qu'est le C++ et pourquoi les jeux l'utilisent, du code source à l'exécutable (compilation), la fonction main, afficher du texte, les variables et leurs types (int, float, double, bool, char, std::string), l'initialisation, const, les opérateurs et leurs pièges (division entière, modulo, ++).",
+    "topics": [
+      "le C++ : langage compilé, rapide, utilisé par les moteurs de jeu",
+      "source (.cpp) → compilateur → exécutable",
+      "int main() : le point d'entrée",
+      "std::cout et std::endl pour afficher",
+      "variables : type + nom + valeur",
+      "types : int, float, double, bool, char, std::string",
+      "initialisation, const, auto",
+      "opérateurs : + - * / %, ==, !=, &&, ||, !",
+      "pièges : 7 / 2 == 3, = contre ==, ++i et i++"
+    ],
+    "fiches": [
+      {
+        "title": "Le C++, c'est quoi ?",
+        "front": "Qu'est-ce que le C++ et pourquoi les moteurs de jeu (Unreal, la plupart des moteurs AAA) l'utilisent-ils ?",
+        "body": "Le C++ est un **langage compilé** : on écrit du texte (le **code source**), un programme appelé **compilateur** le traduit une fois pour toutes en **code machine**, que le processeur exécute directement.\nC'est pour ça qu'il est **rapide** : pas d'interpréteur entre le code et le processeur, comme en Python. Il laisse aussi le programmeur **gérer la mémoire** lui-même, ce qui donne du contrôle (et des responsabilités).\nIl a été créé par Bjarne Stroustrup au début des années 1980 comme une extension du langage C (d'où le nom : `++` veut dire « un de plus »). Il évolue toujours : C++11, C++17, C++20…\nLes moteurs de jeu l'utilisent parce qu'un jeu doit calculer une image en quelques millisecondes : chaque microseconde compte.",
+        "keypoints": [
+          "Langage **compilé** : source → compilateur → code machine",
+          "**Rapide** : pas d'interpréteur, mémoire gérée à la main",
+          "Né du langage C, toujours mis à jour (C++11, 17, 20…)",
+          "Le choix des moteurs de jeu pour la performance"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Du code source à l'exécutable",
+        "front": "Que se passe-t-il entre le moment où j'écris mon fichier .cpp et le moment où le programme tourne ?",
+        "body": "1. On écrit le **code source** dans des fichiers `.cpp` (et `.h`, vus plus tard).\n2. Le **compilateur** (MSVC sous Windows, g++ ou clang ailleurs) lit chaque fichier et vérifie qu'il est correct. S'il trouve une faute, il refuse : c'est une **erreur de compilation**, le programme n'existe pas encore.\n3. Si tout va bien, il produit des **fichiers objets**, puis l'**éditeur de liens** (linker) les assemble en un **exécutable** (`.exe` sous Windows).\n4. On lance l'exécutable. Une erreur qui arrive à ce moment-là (division par zéro, crash) est une **erreur d'exécution**.\nRetenir : une erreur de compilation est une bonne nouvelle, le compilateur a trouvé le problème avant le joueur.",
+        "keypoints": [
+          "`.cpp` → **compilateur** → fichiers objets → **linker** → exécutable",
+          "Erreur de **compilation** : le programme n'est même pas créé",
+          "Erreur d'**exécution** : le programme plante en tournant",
+          "Le compilateur est un allié : il attrape les fautes tôt"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Le programme minimal : main",
+        "front": "Écris le plus petit programme C++ qui affiche « Bonjour ». Que fait chaque ligne ?",
+        "body": "```\n#include <iostream>\n\nint main()\n{\n    std::cout << \"Bonjour\" << std::endl;\n    return 0;\n}\n```\n`#include <iostream>` : on importe la bibliothèque qui sait écrire à l'écran.\n`int main()` : la **fonction principale**. Tout programme C++ en a une seule, c'est par elle que l'exécution **commence**. Elle renvoie un `int`.\nLes **accolades** `{ }` délimitent un bloc de code. Chaque instruction finit par un **point-virgule** `;`.\n`std::cout << ...` envoie du texte vers la console. `std::endl` passe à la ligne. `std::` veut dire que ces noms viennent de la **bibliothèque standard**.\n`return 0;` : le programme dit « tout s'est bien passé ».",
+        "keypoints": [
+          "`int main()` : point d'entrée, **un seul** par programme",
+          "Chaque instruction finit par `;`, les blocs sont entre `{ }`",
+          "`std::cout << \"texte\" << std::endl;` pour afficher",
+          "`return 0;` = fin normale ; `std::` = bibliothèque standard"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Les variables et les types",
+        "front": "Déclare un entier, un nombre à virgule, un booléen, un caractère et un texte. Quel type pour quoi ?",
+        "body": "Une **variable** est une case mémoire avec un **type**, un **nom** et une **valeur** : `int vies = 3;`\nEn C++ le type est **fixé une fois pour toutes** : une variable `int` ne contiendra jamais de texte. C'est un **typage statique**, vérifié à la compilation.\nLes types de base :\n- `int` : entier (`-3`, `0`, `42`).\n- `float` : nombre à virgule, précision simple (`3.5f`, le `f` dit « c'est un float »). Les moteurs de jeu l'utilisent partout (positions, vitesses).\n- `double` : nombre à virgule, deux fois plus précis. `3.5` sans `f` est un double.\n- `bool` : `true` ou `false`.\n- `char` : un seul caractère entre apostrophes : `'A'`.\n- `std::string` : du texte entre guillemets : `\"Bonjour\"` (il faut `#include <string>`).",
+        "keypoints": [
+          "Variable = **type** + **nom** + valeur : `int vies = 3;`",
+          "Le type ne change jamais (**typage statique**)",
+          "`int` entier, `float` (3.5f) et `double` (3.5) à virgule, `bool` vrai/faux",
+          "`char` 'A' (un caractère), `std::string` \"texte\""
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Initialiser, const, auto",
+        "front": "Que vaut une variable déclarée sans valeur ? À quoi servent const et auto ?",
+        "body": "`int score;` déclare une variable **sans l'initialiser** : sa valeur est **indéterminée** (ce qui traînait en mémoire). La lire est une erreur classique. Réflexe : **toujours donner une valeur** : `int score = 0;` ou `int score{0};`\n`const` rend une variable **non modifiable** : `const float Gravite = 9.81f;` Toute tentative de la changer est refusée par le compilateur. À utiliser dès qu'une valeur ne doit pas bouger.\n`auto` laisse le compilateur **déduire le type** à partir de la valeur : `auto x = 5;` donne un `int`, `auto y = 2.5f;` un `float`. Le type reste fixe, c'est juste moins à écrire.\nLes noms de variables : lettres, chiffres et `_`, pas d'espace, ne commencent pas par un chiffre, et la **casse compte** (`vie` et `Vie` sont deux variables).",
+        "keypoints": [
+          "Variable non initialisée = valeur **indéterminée** : toujours initialiser",
+          "`const` : valeur figée, le compilateur refuse toute modification",
+          "`auto` : type **déduit** de la valeur (mais toujours fixe)",
+          "Noms sensibles à la casse : `vie` ≠ `Vie`"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Les opérateurs et leurs pièges",
+        "front": "Que valent 7 / 2, 7 % 2 et 7.0 / 2 ? Quelle différence entre = et == ?",
+        "body": "Arithmétique : `+ - * /` et `%` (**modulo**, le reste de la division : `7 % 2` vaut 1, pratique pour tester si un nombre est pair).\n**Piège n°1 : la division entière.** Entre deux `int`, `/` coupe la partie décimale : `7 / 2` vaut **3**. Il suffit qu'un des deux soit à virgule pour avoir 3.5 : `7.0 / 2` ou `7 / 2.0f`.\n**Piège n°2 : `=` contre `==`.** `=` **affecte** une valeur, `==` **compare**. `if (vie = 0)` met la vie à 0 au lieu de la tester !\nComparaisons : `== != < > <= >=`, elles donnent un `bool`. Logique : `&&` (ET), `||` (OU), `!` (NON).\nRaccourcis : `x += 5` (x = x + 5), `x++` (ajoute 1). `++x` ajoute 1 **puis** donne la valeur, `x++` donne l'ancienne valeur **puis** ajoute 1.",
+        "keypoints": [
+          "`7 / 2` = **3** entre entiers ; `7.0 / 2` = 3.5",
+          "`%` = reste : `n % 2 == 0` → n est pair",
+          "`=` affecte, `==` compare (piège classique dans un `if`)",
+          "`&&` ET, `||` OU, `!` NON ; `x += 5`, `x++`"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Lire une entrée, commenter son code",
+        "front": "Comment lire un nombre tapé au clavier ? Comment écrire un commentaire ?",
+        "body": "`std::cin >> age;` lit ce que l'utilisateur tape et le range dans `age` (avec `#include <iostream>`). Les flèches vont **vers la variable** : `>>` pour lire, `<<` pour écrire avec `cout`.\nLes **commentaires** sont ignorés par le compilateur et servent aux humains :\n- `// sur une ligne`\n- `/* sur plusieurs lignes */`\nUn bon commentaire explique **pourquoi**, pas ce que le code fait déjà clairement.\nDans un moteur comme Unreal, on n'utilise pas `cout` : on écrit dans le journal du moteur (`UE_LOG`), mais l'idée est la même.",
+        "keypoints": [
+          "`std::cin >> x;` lit, `std::cout << x;` écrit",
+          "`//` commentaire d'une ligne, `/* … */` sur plusieurs",
+          "Commenter le **pourquoi**, pas l'évident"
+        ],
+        "tier": 3
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Qu'est-ce qui rend le C++ particulièrement rapide ?",
+        "choices": [
+          "Il est compilé en code machine avant l'exécution",
+          "Il est interprété ligne par ligne au lancement",
+          "Il tourne toujours sur la carte graphique",
+          "Il libère la mémoire tout seul en arrière-plan"
+        ],
+        "answer": 0,
+        "explain": "Le compilateur traduit le code en instructions du processeur une fois pour toutes. Il n'y a pas d'interpréteur entre le programme et la machine, contrairement à Python.",
+        "difficulty": "facile",
+        "topic": "compilation"
+      },
+      {
+        "q": "Par quelle fonction commence l'exécution d'un programme C++ ?",
+        "choices": [
+          "start",
+          "main",
+          "init",
+          "BeginPlay"
+        ],
+        "answer": 1,
+        "explain": "Tout programme C++ a une seule fonction main, son point d'entrée. BeginPlay est une fonction propre à Unreal.",
+        "difficulty": "facile",
+        "topic": "main"
+      },
+      {
+        "q": "Quel caractère termine une instruction en C++ ?",
+        "choices": [
+          "Le point-virgule ;",
+          "Le point .",
+          "Le deux-points :",
+          "Le retour à la ligne"
+        ],
+        "answer": 0,
+        "explain": "Contrairement à Python, le retour à la ligne ne compte pas : c'est le ; qui sépare les instructions. L'oublier est l'erreur de compilation la plus courante.",
+        "difficulty": "facile",
+        "topic": "syntaxe"
+      },
+      {
+        "q": "Quel type choisir pour stocker un nombre de vies (3, 2, 1…) ?",
+        "choices": [
+          "char",
+          "std::string",
+          "int",
+          "bool"
+        ],
+        "answer": 2,
+        "explain": "Un nombre entier se range dans un int. bool ne vaut que true ou false, char ne contient qu'un caractère.",
+        "difficulty": "facile",
+        "topic": "types"
+      },
+      {
+        "q": "Que vaut 7 / 2 si les deux nombres sont des int ?",
+        "choices": [
+          "3.5",
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": 2,
+        "explain": "Entre deux entiers, la division est entière : la partie décimale est coupée. 7.0 / 2 donnerait 3.5. 1 est le reste, 7 % 2.",
+        "difficulty": "moyen",
+        "topic": "opérateurs"
+      },
+      {
+        "q": "Que vaut 17 % 5 ?",
+        "choices": [
+          "12",
+          "3",
+          "3.4",
+          "2"
+        ],
+        "answer": 3,
+        "explain": "% donne le reste de la division entière : 17 = 3 × 5 + 2.",
+        "difficulty": "facile",
+        "topic": "opérateurs"
+      },
+      {
+        "q": "Comment tester qu'un entier n est pair ?",
+        "choices": [
+          "n / 2 == 0",
+          "n % 2 == 0",
+          "n % 2 = 0",
+          "n == 2"
+        ],
+        "answer": 1,
+        "explain": "Le reste de la division par 2 est 0 pour un nombre pair. n % 2 = 0 est une affectation, pas une comparaison, et ne compile pas.",
+        "difficulty": "moyen",
+        "topic": "opérateurs"
+      },
+      {
+        "q": "Dans if (vie = 0), quel est le problème ?",
+        "choices": [
+          "Il manque un point-virgule après 0",
+          "Aucun, c'est la bonne façon de tester",
+          "vie doit être écrit en majuscules",
+          "= affecte 0 à vie au lieu de la comparer"
+        ],
+        "answer": 3,
+        "explain": "= range une valeur, == compare. Ici on met la vie à 0 et le test est toujours faux. Les compilateurs récents donnent un avertissement.",
+        "difficulty": "moyen",
+        "topic": "opérateurs"
+      },
+      {
+        "q": "Quelle valeur a la variable score après int score; (sans rien d'autre) ?",
+        "choices": [
+          "0, le C++ initialise tout à zéro",
+          "Une erreur dès la compilation du fichier",
+          "-1, la valeur par défaut des int",
+          "Une valeur indéterminée, ce qui traînait en mémoire"
+        ],
+        "answer": 3,
+        "explain": "Une variable locale non initialisée contient n'importe quoi. La lire est un bug. Le réflexe est d'écrire int score = 0;.",
+        "difficulty": "moyen",
+        "topic": "initialisation"
+      },
+      {
+        "q": "Que fait le mot-clé const devant une variable ?",
+        "choices": [
+          "Il la convertit en nombre entier constant",
+          "Il interdit de modifier sa valeur après l'initialisation",
+          "Il la rend plus rapide à lire et à écrire",
+          "Il la rend visible dans tous les fichiers du projet"
+        ],
+        "answer": 1,
+        "explain": "Une variable const doit être initialisée et ne peut plus changer : le compilateur refuse toute modification.",
+        "difficulty": "facile",
+        "topic": "const"
+      },
+      {
+        "q": "Quel est le type de x après auto x = 2.5f; ?",
+        "choices": [
+          "float",
+          "int",
+          "double",
+          "auto"
+        ],
+        "answer": 0,
+        "explain": "auto déduit le type de la valeur. Le suffixe f fait de 2.5f un float ; 2.5 sans f serait un double.",
+        "difficulty": "moyen",
+        "topic": "auto"
+      },
+      {
+        "q": "Quelle différence entre float et double ?",
+        "choices": [
+          "Aucune, ce sont deux noms du même type",
+          "double est plus précis et prend plus de mémoire",
+          "double ne stocke que des entiers",
+          "float ne peut pas être négatif"
+        ],
+        "answer": 1,
+        "explain": "float tient sur 4 octets (environ 7 chiffres significatifs), double sur 8 (environ 15). Les moteurs de jeu utilisent beaucoup float pour aller vite.",
+        "difficulty": "moyen",
+        "topic": "types"
+      },
+      {
+        "q": "Comment écrire un caractère unique (la lettre A) dans un char ?",
+        "choices": [
+          "(A) entre parenthèses",
+          "'A' entre apostrophes",
+          "\"A\" entre guillemets",
+          "A sans rien autour"
+        ],
+        "answer": 1,
+        "explain": "Les apostrophes entourent un seul caractère (char), les guillemets un texte (une chaîne).",
+        "difficulty": "facile",
+        "topic": "types"
+      },
+      {
+        "q": "Les variables vie et Vie sont-elles la même variable ?",
+        "choices": [
+          "Non, et le second nom est interdit",
+          "Oui, mais seulement pour les int",
+          "Oui, le C++ ignore les majuscules",
+          "Non, le C++ distingue la casse"
+        ],
+        "answer": 3,
+        "explain": "Le C++ est sensible à la casse : ce sont deux noms différents. Deux noms si proches sont à éviter.",
+        "difficulty": "facile",
+        "topic": "syntaxe"
+      },
+      {
+        "q": "Quand une faute de syntaxe est-elle détectée ?",
+        "choices": [
+          "À l'exécution, quand la ligne est atteinte",
+          "À la compilation, avant que le programme existe",
+          "Jamais, le programme l'ignore",
+          "Seulement si on lance le débogueur"
+        ],
+        "answer": 1,
+        "explain": "Le compilateur refuse un code mal écrit : aucun exécutable n'est produit. C'est une protection, pas un problème.",
+        "difficulty": "moyen",
+        "topic": "compilation"
+      },
+      {
+        "q": "Quel outil assemble les fichiers compilés en un seul exécutable ?",
+        "choices": [
+          "Le débogueur (debugger)",
+          "L'éditeur de liens (linker)",
+          "Le préprocesseur (#include)",
+          "L'interpréteur C++"
+        ],
+        "answer": 1,
+        "explain": "Le compilateur produit un fichier objet par fichier .cpp, puis le linker les relie en un .exe (ou une bibliothèque).",
+        "difficulty": "difficile",
+        "topic": "compilation"
+      },
+      {
+        "q": "int x = 5; int y = x++; Que valent x et y ?",
+        "choices": [
+          "x vaut 6, y vaut 6",
+          "x vaut 5, y vaut 5",
+          "x vaut 6, y vaut 5",
+          "x vaut 5, y vaut 6"
+        ],
+        "answer": 2,
+        "explain": "x++ donne l'ancienne valeur (5) puis ajoute 1. Avec ++x, y aurait valu 6.",
+        "difficulty": "difficile",
+        "topic": "opérateurs"
+      },
+      {
+        "q": "Que vaut l'expression (3 > 2) && (1 > 4) ?",
+        "choices": [
+          "1",
+          "Une erreur de compilation",
+          "true",
+          "false"
+        ],
+        "answer": 3,
+        "explain": "&& (ET) exige que les deux côtés soient vrais. 1 > 4 est faux, donc le tout est faux.",
+        "difficulty": "moyen",
+        "topic": "opérateurs"
+      },
+      {
+        "q": "Quelle ligne lit un nombre tapé au clavier dans age ?",
+        "choices": [
+          "age = std::read();",
+          "std::cin >> age;",
+          "std::cout << age;",
+          "std::cin << age;"
+        ],
+        "answer": 1,
+        "explain": "cin lit, et les chevrons >> vont vers la variable. cout << sert à écrire.",
+        "difficulty": "moyen",
+        "topic": "entrées"
+      },
+      {
+        "q": "Que donne int r = 10 / 4.0f; ?",
+        "choices": [
+          "2.5, le int s'adapte à la valeur",
+          "Une erreur de compilation, types différents",
+          "3, la valeur est arrondie au plus près",
+          "2, car le 2.5 est tronqué en rangeant dans un int"
+        ],
+        "answer": 3,
+        "explain": "Le calcul vaut bien 2.5 (un des opérandes est un float), mais ranger 2.5 dans un int coupe la partie décimale : on obtient 2, sans arrondi.",
+        "difficulty": "difficile",
+        "topic": "types"
+      },
+      {
+        "q": "À quoi sert std:: devant cout ?",
+        "choices": [
+          "À déclarer cout comme une nouvelle variable",
+          "À rendre cout plus rapide à exécuter",
+          "À dire que cout vient de la bibliothèque standard",
+          "À afficher le texte en couleur"
+        ],
+        "answer": 2,
+        "explain": "std est l'espace de noms de la bibliothèque standard du C++. Il évite les conflits avec des noms identiques ailleurs.",
+        "difficulty": "difficile",
+        "topic": "main"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      }
+    ],
+    "links": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – les types fondamentaux",
+        "url": "https://en.cppreference.com/w/cpp/language/types",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – les opérateurs arithmétiques",
+        "url": "https://en.cppreference.com/w/cpp/language/operator_arithmetic",
+        "kind": "doc"
+      },
+      {
+        "label": "C++",
+        "url": "https://fr.wikipedia.org/wiki/C%2B%2B",
+        "kind": "wiki"
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "decider-repeter",
+    "num": "02",
+    "special": false,
+    "title": "Décider et répéter : conditions, boucles, tableaux",
+    "summary": "Faire des choix avec if / else if / else et switch, la portée d'une variable entre accolades, répéter avec while, do…while et for, sortir ou sauter un tour avec break et continue, les boucles infinies, puis ranger plusieurs valeurs dans un tableau, le parcourir et éviter de sortir de ses bornes.",
+    "topics": [
+      "if, else if, else",
+      "l'opérateur ternaire cond ? a : b",
+      "switch, case, break, default",
+      "portée : une variable vit entre ses { }",
+      "while, do…while",
+      "for (init; condition; pas)",
+      "break, continue, boucle infinie",
+      "tableaux : int scores[5], indices de 0 à 4",
+      "for sur un tableau, for (int s : scores)",
+      "sortir des bornes : comportement indéfini"
+    ],
+    "fiches": [
+      {
+        "title": "if, else if, else",
+        "front": "Affiche « mort » si vie vaut 0, « critique » si elle est sous 20, sinon « ok ».",
+        "body": "```\nif (vie <= 0)\n{\n    std::cout << \"mort\";\n}\nelse if (vie < 20)\n{\n    std::cout << \"critique\";\n}\nelse\n{\n    std::cout << \"ok\";\n}\n```\nLa condition est entre **parenthèses** et donne un `bool`. Les tests sont faits **dans l'ordre** : dès qu'un est vrai, son bloc s'exécute et les suivants sont **ignorés**. D'où l'ordre : on teste le cas le plus strict d'abord.\nSans accolades, seule la **ligne suivante** dépend du `if` : mettre toujours les accolades évite des bugs.\nRaccourci pour choisir une valeur : l'opérateur **ternaire** `cond ? siVrai : siFaux`, par exemple `int degats = critique ? 20 : 10;`",
+        "keypoints": [
+          "Condition entre `( )`, bloc entre `{ }`",
+          "Tests **dans l'ordre**, le premier vrai gagne, la suite est ignorée",
+          "Toujours mettre les accolades",
+          "Ternaire : `x = cond ? a : b;`"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "switch : choisir parmi des valeurs",
+        "front": "Selon un numéro d'arme (1, 2, 3), affiche son nom avec un switch. À quoi sert break ?",
+        "body": "```\nswitch (arme)\n{\n    case 1: std::cout << \"Épée\"; break;\n    case 2: std::cout << \"Arc\"; break;\n    case 3: std::cout << \"Bâton\"; break;\n    default: std::cout << \"Inconnue\"; break;\n}\n```\n`switch` compare une valeur **entière** (int, char, enum) à des `case` constants.\n**Le piège : oublier `break`.** Sans lui, l'exécution « **tombe** » dans le `case` suivant et exécute aussi son code (fall-through).\n`default` traite tous les autres cas, comme le `else` final.\nOn ne peut pas faire de `switch` sur un `std::string` ni sur des intervalles (`case vie < 20` n'existe pas) : dans ces cas, `if / else if`.",
+        "keypoints": [
+          "`switch` sur une valeur entière, `case` constants",
+          "Sans `break`, on **tombe** dans le case suivant",
+          "`default` = tous les autres cas",
+          "Pas de switch sur un texte ni sur un intervalle"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "La portée d'une variable",
+        "front": "Une variable déclarée dans un if existe-t-elle encore après l'accolade fermante ?",
+        "body": "Une variable **vit dans le bloc `{ }` où elle est déclarée**, c'est sa **portée** (scope). À l'accolade fermante, elle est **détruite**.\n```\nif (touche)\n{\n    int bonus = 5;\n}\n// ici bonus n'existe plus : erreur de compilation\n```\nPour utiliser une valeur après le bloc, on déclare la variable **avant** :\n`int bonus = 0; if (touche) { bonus = 5; }`\nUne variable déclarée dans les parenthèses d'un `for` n'existe que dans la boucle. Cette règle sert aussi à libérer la mémoire au bon moment : c'est le principe de la **pile**, vu au niveau 4.",
+        "keypoints": [
+          "Une variable vit **entre ses accolades**",
+          "À la `}` fermante, elle est détruite",
+          "Besoin après le bloc ? La déclarer **avant**",
+          "Le compteur d'un `for` n'existe que dans la boucle"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "while et do…while",
+        "front": "Répète tant que le joueur a de la vie. Quelle différence entre while et do…while ?",
+        "body": "`while (condition) { ... }` : **teste d'abord**, puis exécute le bloc, et recommence tant que c'est vrai. Si la condition est fausse au départ, le bloc ne s'exécute **jamais**.\n`do { ... } while (condition);` : exécute **d'abord**, teste ensuite. Le bloc s'exécute donc **au moins une fois**. Utile pour un menu : on l'affiche, puis on redemande tant que le choix est invalide. Attention au `;` final.\n**Boucle infinie** : si rien dans le bloc ne rend un jour la condition fausse, la boucle ne s'arrête jamais et le programme se fige. Toujours vérifier que la condition **évolue**.",
+        "keypoints": [
+          "`while` : teste puis exécute (peut faire 0 tour)",
+          "`do … while (…);` : exécute puis teste (au moins 1 tour)",
+          "La condition doit **changer** dans la boucle, sinon boucle infinie"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "La boucle for",
+        "front": "Affiche les nombres de 0 à 9 avec un for. Que contiennent les trois parties de ses parenthèses ?",
+        "body": "```\nfor (int i = 0; i < 10; i++)\n{\n    std::cout << i << std::endl;\n}\n```\nTrois parties séparées par des `;` :\n1. **Initialisation**, une fois au début : `int i = 0`.\n2. **Condition**, testée avant chaque tour : `i < 10`. Fausse → la boucle s'arrête.\n3. **Pas**, après chaque tour : `i++`.\nAvec `i < 10`, on fait **10 tours** (0 à 9). Avec `i <= 10`, 11 tours : l'erreur « à un près » (off-by-one) est la plus fréquente.\n`for` sert quand on connaît le nombre de tours, `while` quand on attend un événement.",
+        "keypoints": [
+          "`for (init; condition; pas)`",
+          "`for (int i = 0; i < 10; i++)` : 10 tours, de 0 à 9",
+          "`<=` au lieu de `<` : un tour de trop (off-by-one)",
+          "`for` : nombre connu ; `while` : on attend une condition"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "break et continue",
+        "front": "Dans une boucle qui parcourt des ennemis, comment s'arrêter au premier boss ? Comment sauter les ennemis morts ?",
+        "body": "`break` **sort immédiatement** de la boucle (la plus proche) : on a trouvé ce qu'on cherchait, inutile de continuer.\n`continue` **saute la fin du tour** en cours et passe au tour suivant : cet élément ne nous intéresse pas.\n```\nfor (int i = 0; i < nb; i++)\n{\n    if (mort[i]) continue;   // on ignore\n    if (boss[i]) break;      // on arrête tout\n    attaquer(i);\n}\n```\nDans un `for`, `continue` exécute quand même le pas (`i++`). Dans un `while`, attention à ne pas sauter la ligne qui fait avancer la boucle.",
+        "keypoints": [
+          "`break` : sort de la boucle",
+          "`continue` : passe au tour suivant",
+          "Dans un `while`, `continue` peut sauter l'incrément : boucle infinie"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Les tableaux",
+        "front": "Crée un tableau de 5 scores, mets 100 dans la première case, et affiche-les tous. Quel est l'indice de la dernière case ?",
+        "body": "`int scores[5] = {10, 20, 30, 40, 50};` : 5 cases de type `int`, rangées côte à côte en mémoire. La taille est **fixe** et doit être connue à la compilation.\nOn accède à une case par son **indice**, qui **commence à 0** : `scores[0]` est la première, `scores[4]` la dernière. `scores[0] = 100;` modifie la première.\nParcourir :\n`for (int i = 0; i < 5; i++) { std::cout << scores[i]; }`\nou, plus simple, la **boucle sur intervalle** : `for (int s : scores) { std::cout << s; }`\n**Danger** : `scores[5]` **sort du tableau**. Le C++ ne vérifie **pas** : on lit ou écrit la mémoire d'à côté. C'est un **comportement indéfini** : parfois rien, parfois un crash, parfois un bug ailleurs.\nPour une taille qui change, on utilisera `std::vector` (niveau 7) ou `TArray` dans Unreal.",
+        "keypoints": [
+          "`int t[5];` : taille **fixe**, indices de **0 à 4**",
+          "`t[0]` = première case, `t[taille - 1]` = dernière",
+          "`for (int x : t)` parcourt toutes les cases",
+          "Sortir des bornes n'est **pas vérifié** : comportement indéfini"
+        ],
+        "tier": 1
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Dans une chaîne if / else if / else, combien de blocs s'exécutent au plus ?",
+        "choices": [
+          "Un seul, le premier dont la condition est vraie",
+          "Toujours le dernier",
+          "Tous ceux dont la condition est vraie",
+          "Deux : le if et le else"
+        ],
+        "answer": 0,
+        "explain": "Les conditions sont testées dans l'ordre et la première vraie gagne. Les suivantes ne sont même pas évaluées.",
+        "difficulty": "facile",
+        "topic": "if"
+      },
+      {
+        "q": "vie vaut 10. if (vie < 50) affiche A ; else if (vie < 20) affiche B. Qu'est-ce qui s'affiche ?",
+        "choices": [
+          "B seulement",
+          "A puis B",
+          "A seulement",
+          "Rien"
+        ],
+        "answer": 2,
+        "explain": "10 < 50 est vrai, donc A s'affiche et le else if est ignoré. Pour afficher B, il fallait tester le cas le plus strict (< 20) en premier.",
+        "difficulty": "moyen",
+        "topic": "if"
+      },
+      {
+        "q": "Que vaut x après int x = (5 > 3) ? 10 : 20; ?",
+        "choices": [
+          "true",
+          "10",
+          "20",
+          "5"
+        ],
+        "answer": 1,
+        "explain": "L'opérateur ternaire renvoie la première valeur si la condition est vraie, la seconde sinon.",
+        "difficulty": "moyen",
+        "topic": "if"
+      },
+      {
+        "q": "Dans un switch, que se passe-t-il si on oublie break à la fin d'un case ?",
+        "choices": [
+          "Le programme s'arrête",
+          "L'exécution continue dans le case suivant",
+          "Le compilateur refuse le code",
+          "Le switch recommence depuis le début"
+        ],
+        "answer": 1,
+        "explain": "C'est le fall-through : le code des case suivants s'exécute aussi, jusqu'au prochain break ou à la fin du switch.",
+        "difficulty": "moyen",
+        "topic": "switch"
+      },
+      {
+        "q": "Sur quoi ne peut-on pas faire un switch ?",
+        "choices": [
+          "Un int",
+          "Un char",
+          "Un std::string",
+          "Une enum class"
+        ],
+        "answer": 2,
+        "explain": "switch ne marche qu'avec des valeurs entières (int, char, enum). Pour comparer des textes, on utilise if / else if.",
+        "difficulty": "difficile",
+        "topic": "switch"
+      },
+      {
+        "q": "À quoi sert default dans un switch ?",
+        "choices": [
+          "À répéter le switch",
+          "À traiter toutes les valeurs qu'aucun case ne prévoit",
+          "À sortir du switch",
+          "À donner une valeur de départ à la variable"
+        ],
+        "answer": 1,
+        "explain": "default joue le rôle du else final : il attrape tout ce qui reste.",
+        "difficulty": "facile",
+        "topic": "switch"
+      },
+      {
+        "q": "Une variable déclarée à l'intérieur d'un bloc if est-elle utilisable après ce bloc ?",
+        "choices": [
+          "Oui, mais seulement en lecture",
+          "Oui, partout dans le fichier",
+          "Seulement si elle est de type int",
+          "Non, elle est détruite à l'accolade fermante"
+        ],
+        "answer": 3,
+        "explain": "Une variable vit dans le bloc où elle est déclarée : c'est sa portée. Il faut la déclarer avant le bloc pour s'en servir après.",
+        "difficulty": "moyen",
+        "topic": "portée"
+      },
+      {
+        "q": "Combien de fois s'exécute le bloc de while (false) { … } ?",
+        "choices": [
+          "1 fois",
+          "À l'infini",
+          "0 fois",
+          "Une erreur de compilation"
+        ],
+        "answer": 2,
+        "explain": "while teste la condition avant chaque tour : fausse dès le départ, le bloc ne s'exécute jamais. Un do…while l'aurait exécuté une fois.",
+        "difficulty": "moyen",
+        "topic": "boucles"
+      },
+      {
+        "q": "Quelle boucle exécute son bloc au moins une fois ?",
+        "choices": [
+          "while",
+          "do … while",
+          "for",
+          "Aucune des trois"
+        ],
+        "answer": 1,
+        "explain": "do…while exécute le bloc puis teste la condition. Parfait pour un menu qu'on affiche au moins une fois.",
+        "difficulty": "facile",
+        "topic": "boucles"
+      },
+      {
+        "q": "Combien de tours fait for (int i = 0; i < 10; i++) ?",
+        "choices": [
+          "10",
+          "11",
+          "Infini",
+          "9"
+        ],
+        "answer": 0,
+        "explain": "i prend les valeurs 0 à 9 : 10 tours. Avec i <= 10, on en ferait 11.",
+        "difficulty": "facile",
+        "topic": "for"
+      },
+      {
+        "q": "Combien de tours fait for (int i = 1; i <= 10; i += 2) ?",
+        "choices": [
+          "6",
+          "4",
+          "10",
+          "5"
+        ],
+        "answer": 3,
+        "explain": "i vaut 1, 3, 5, 7, 9, puis 11 dépasse 10 : 5 tours.",
+        "difficulty": "moyen",
+        "topic": "for"
+      },
+      {
+        "q": "Pourquoi while (vie > 0) { std::cout << vie; } est-il dangereux ?",
+        "choices": [
+          "La condition d'un while doit être un int",
+          "while n'accepte pas de comparaison",
+          "vie ne change jamais : la boucle ne s'arrête pas",
+          "cout est interdit à l'intérieur d'une boucle"
+        ],
+        "answer": 2,
+        "explain": "Une boucle doit faire évoluer sa condition. Ici vie ne bouge pas : boucle infinie, le programme se fige.",
+        "difficulty": "moyen",
+        "topic": "boucles"
+      },
+      {
+        "q": "Que fait break dans une boucle ?",
+        "choices": [
+          "Il passe au tour suivant",
+          "Il recommence la boucle à zéro",
+          "Il sort immédiatement de la boucle",
+          "Il met le programme en pause"
+        ],
+        "answer": 2,
+        "explain": "break quitte la boucle la plus proche. continue, lui, passe au tour suivant.",
+        "difficulty": "facile",
+        "topic": "break"
+      },
+      {
+        "q": "Que fait continue dans une boucle for ?",
+        "choices": [
+          "Il répète le même tour une fois",
+          "Il saute la fin du tour et passe au suivant",
+          "Il arrête tout le programme",
+          "Il sort de la boucle tout de suite"
+        ],
+        "answer": 1,
+        "explain": "continue abandonne le tour en cours. Dans un for, le pas (i++) est quand même exécuté.",
+        "difficulty": "moyen",
+        "topic": "break"
+      },
+      {
+        "q": "int t[5]; Quel est l'indice de la dernière case ?",
+        "choices": [
+          "5",
+          "6",
+          "0",
+          "4"
+        ],
+        "answer": 3,
+        "explain": "Les indices commencent à 0 : un tableau de 5 cases va de t[0] à t[4].",
+        "difficulty": "facile",
+        "topic": "tableaux"
+      },
+      {
+        "q": "Que se passe-t-il si on écrit dans t[10] alors que t a 5 cases ?",
+        "choices": [
+          "Une exception claire est levée",
+          "Comportement indéfini : on écrase la mémoire voisine",
+          "Le tableau s'agrandit tout seul à 11 cases",
+          "La valeur est ignorée, sans aucun risque"
+        ],
+        "answer": 1,
+        "explain": "Le C++ ne vérifie pas les bornes d'un tableau natif. On écrase ce qui est à côté : crash, bug ailleurs, ou rien de visible. C'est l'un des bugs les plus sournois.",
+        "difficulty": "difficile",
+        "topic": "tableaux"
+      },
+      {
+        "q": "Que fait for (int s : scores) { … } ?",
+        "choices": [
+          "Il parcourt chaque valeur du tableau scores",
+          "Il crée un tableau vide",
+          "Il compte de 0 jusqu'à la valeur de s",
+          "Il trie le tableau"
+        ],
+        "answer": 0,
+        "explain": "C'est la boucle sur intervalle (range-based for) : s prend tour à tour la valeur de chaque case.",
+        "difficulty": "moyen",
+        "topic": "tableaux"
+      },
+      {
+        "q": "Peut-on changer la taille d'un tableau int t[5] pendant l'exécution ?",
+        "choices": [
+          "Oui, avec t.resize()",
+          "Oui, en écrivant dans t[5]",
+          "Oui, mais seulement pour l'agrandir",
+          "Non, elle est fixée à la compilation"
+        ],
+        "answer": 3,
+        "explain": "Un tableau natif a une taille fixe. Pour une taille variable, on utilise std::vector (ou TArray dans Unreal).",
+        "difficulty": "moyen",
+        "topic": "tableaux"
+      },
+      {
+        "q": "Quelle est l'erreur dans for (int i = 0; i <= 5; i++) t[i] = 0; avec int t[5] ?",
+        "choices": [
+          "Aucune erreur, le code est correct",
+          "Le dernier tour écrit hors du tableau",
+          "i++ devrait être i-- pour finir",
+          "i devrait commencer à 1, pas à 0"
+        ],
+        "answer": 1,
+        "explain": "Avec <=, i vaut 5 au dernier tour, or les indices vont de 0 à 4. C'est l'erreur « à un près » classique.",
+        "difficulty": "difficile",
+        "topic": "tableaux"
+      },
+      {
+        "q": "Dans un while, pourquoi un continue placé avant i++ peut-il bloquer le programme ?",
+        "choices": [
+          "continue sort de la boucle sans finir",
+          "continue est interdit dans un while",
+          "continue remet la variable i à zéro",
+          "Il saute le i++ : i ne bouge plus, boucle infinie"
+        ],
+        "answer": 3,
+        "explain": "Contrairement au for, le while n'a pas de pas automatique. Si continue saute la ligne qui fait avancer la boucle, on tourne en rond.",
+        "difficulty": "difficile",
+        "topic": "break"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      }
+    ],
+    "links": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – if",
+        "url": "https://en.cppreference.com/w/cpp/language/if",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – switch",
+        "url": "https://en.cppreference.com/w/cpp/language/switch",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – la boucle for",
+        "url": "https://en.cppreference.com/w/cpp/language/for",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – la boucle sur intervalle (range-for)",
+        "url": "https://en.cppreference.com/w/cpp/language/range-for",
+        "kind": "doc"
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "les-fonctions",
+    "num": "03",
+    "special": false,
+    "title": "Les fonctions : découper, paramétrer, renvoyer",
+    "summary": "Découper son programme en fonctions : déclarer et appeler une fonction, ses paramètres et sa valeur de retour, void, le prototype à placer avant l'appel, la surcharge (même nom, paramètres différents), les valeurs par défaut, les trois façons de passer un paramètre (par valeur, par référence, par référence constante) et quand choisir laquelle, la portée des variables locales, et la récursion simple avec son cas d'arrêt.",
+    "topics": [
+      "définir et appeler une fonction",
+      "paramètres et arguments",
+      "return et type de retour, void",
+      "prototype : déclarer avant d'appeler",
+      "variables locales : détruites à la fin de l'appel",
+      "surcharge : même nom, paramètres différents",
+      "valeurs par défaut des paramètres (à droite)",
+      "passage par valeur : une copie",
+      "passage par référence & : modifier l'original",
+      "passage par const& : sans copie, sans modification",
+      "récursion : une fonction qui s'appelle elle-même, cas d'arrêt"
+    ],
+    "fiches": [
+      {
+        "title": "Pourquoi des fonctions ?",
+        "front": "Écris une fonction qui calcule les dégâts d'une attaque à partir de la force et d'un bonus, puis appelle-la. Quelles sont les parties d'une fonction ?",
+        "body": "Une **fonction** est un bloc de code qui porte un **nom**, qu'on peut **appeler** autant de fois qu'on veut. Elle évite le copier-coller et rend le code lisible.\n```\nint CalculerDegats(int force, int bonus)\n{\n    int total = force * 2 + bonus;\n    return total;\n}\n\nint main()\n{\n    int d = CalculerDegats(10, 5);   // d vaut 25\n    return 0;\n}\n```\nLes parties :\n- le **type de retour** (`int`) : ce que la fonction renvoie ;\n- le **nom** (`CalculerDegats`) ;\n- les **paramètres** entre parenthèses, chacun avec son type (`int force, int bonus`) ;\n- le **corps** entre `{ }`.\nÀ l'appel, on passe des **arguments** (`10, 5`) : ils sont copiés dans les paramètres **dans l'ordre**. `main` elle-même est une fonction.",
+        "keypoints": [
+          "Fonction = type de retour + nom + `(paramètres)` + `{ corps }`",
+          "On l'**appelle** par son nom : `CalculerDegats(10, 5)`",
+          "Les arguments remplissent les paramètres **dans l'ordre**",
+          "Une fonction = une tâche, un nom clair"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "return et void",
+        "front": "Que fait return ? Écris une fonction qui affiche un message sans rien renvoyer.",
+        "body": "`return valeur;` **renvoie** une valeur à l'appelant et **termine immédiatement** la fonction : les lignes suivantes ne sont pas exécutées.\nLa valeur renvoyée doit correspondre au **type de retour** déclaré. Une fonction `int` doit renvoyer un `int` **sur tous les chemins** : oublier un `return` dans un des cas est un bug (le compilateur avertit, le résultat est indéfini).\nSi la fonction ne renvoie rien, son type de retour est **`void`** :\n```\nvoid AfficherVie(int vie)\n{\n    if (vie <= 0) { return; }   // sortie anticipée, sans valeur\n    std::cout << \"Vie : \" << vie << std::endl;\n}\n```\nDans une fonction `void`, `return;` sans valeur sert juste à sortir plus tôt.\nUne fonction ne renvoie **qu'une seule valeur** avec `return`. Pour en « renvoyer » plusieurs, on passera des références (voir plus bas).",
+        "keypoints": [
+          "`return x;` renvoie x **et** quitte la fonction",
+          "Type de retour `void` = ne renvoie rien",
+          "Une fonction non-void doit renvoyer une valeur sur **tous** les chemins",
+          "`return;` seul : sortie anticipée d'une fonction void"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Le prototype : déclarer avant d'appeler",
+        "front": "Pourquoi le compilateur refuse-t-il d'appeler une fonction écrite plus bas dans le fichier ? Comment corriger ?",
+        "body": "Le compilateur lit le fichier **de haut en bas**. S'il voit un appel à `Soigner(...)` avant d'avoir rencontré `Soigner`, il ne la connaît pas : **erreur de compilation** (« identificateur non déclaré »).\nDeux solutions :\n1. écrire la fonction **avant** son appel ;\n2. écrire en haut un **prototype** (une **déclaration**) : la première ligne de la fonction suivie d'un `;`.\n```\nint Soigner(int vie, int soin);   // prototype : nom, paramètres, retour\n\nint main()\n{\n    int v = Soigner(50, 20);\n}\n\nint Soigner(int vie, int soin)    // définition : le corps\n{\n    return vie + soin;\n}\n```\nLa **déclaration** dit « cette fonction existe, voici sa signature », la **définition** donne le code. C'est exactement ce qu'on mettra dans les fichiers `.h` (déclarations) et `.cpp` (définitions) au niveau 7.",
+        "keypoints": [
+          "Le compilateur lit **de haut en bas**",
+          "Prototype = en-tête de la fonction + `;`",
+          "**Déclaration** (signature) ≠ **définition** (le corps)",
+          "Base des fichiers `.h` / `.cpp`"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Variables locales et portée",
+        "front": "Une variable créée dans une fonction existe-t-elle encore quand la fonction est finie ? Une fonction peut-elle lire les variables de main ?",
+        "body": "Les paramètres et les variables déclarées dans une fonction sont **locales** : elles naissent à l'appel et sont **détruites** à la fin de la fonction. À l'appel suivant, elles repartent de zéro.\nUne fonction **ne voit pas** les variables locales des autres fonctions, même de `main`. Elle ne connaît que ses paramètres, ses variables locales et ce qui est global.\n```\nvoid Ajouter()\n{\n    score += 10;   // erreur : score est locale à main\n}\n```\nLa bonne pratique : faire **entrer** les données par les **paramètres** et **sortir** le résultat par `return` (ou par référence). Deux fonctions peuvent avoir chacune une variable `i` sans conflit.\nLes **variables globales** (déclarées hors de toute fonction) sont visibles partout, mais on les évite : n'importe quel code peut les modifier, les bugs deviennent durs à trouver.",
+        "keypoints": [
+          "Variable **locale** : créée à l'appel, détruite à la fin",
+          "Une fonction ne voit pas les locales des autres",
+          "Données en entrée : **paramètres** ; en sortie : **return**",
+          "Éviter les variables globales"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Surcharge et valeurs par défaut",
+        "front": "Peut-on avoir deux fonctions Afficher, l'une pour un int et l'autre pour un texte ? Comment rendre un paramètre facultatif ?",
+        "body": "**Surcharge** : plusieurs fonctions peuvent porter le **même nom** si leurs **paramètres diffèrent** (en nombre ou en types). Le compilateur choisit selon les arguments :\n```\nvoid Afficher(int n);\nvoid Afficher(const std::string& texte);\nvoid Afficher(int n, int m);\n```\n**Attention** : changer seulement le **type de retour** ne suffit pas, `int F(int)` et `float F(int)` sont refusées ensemble. Et si l'appel est ambigu (aucune version ne colle mieux qu'une autre), c'est une erreur.\n**Valeur par défaut** : un paramètre peut avoir une valeur utilisée si l'argument est omis :\n```\nvoid Attaquer(int degats, bool critique = false);\nAttaquer(10);         // critique vaut false\nAttaquer(10, true);\n```\nRègles : les paramètres par défaut sont **à droite** (tous ceux qui suivent en ont aussi), et la valeur s'écrit **une seule fois**, dans la déclaration (le prototype), pas répétée dans la définition.",
+        "keypoints": [
+          "**Surcharge** : même nom, paramètres différents",
+          "Le type de retour seul ne suffit pas à distinguer",
+          "Valeur par défaut : `bool critique = false`",
+          "Paramètres par défaut **en dernier**, écrits une seule fois"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Passage par valeur",
+        "front": "void Soigner(int vie) { vie += 20; } — pourquoi la vie du joueur ne change-t-elle pas après Soigner(vieJoueur) ?",
+        "body": "Par défaut, un paramètre est passé **par valeur** : la fonction reçoit une **copie** de l'argument. Elle travaille sur sa copie, qui est détruite à la fin.\n```\nvoid Soigner(int vie) { vie += 20; }   // modifie la copie\n\nint vieJoueur = 50;\nSoigner(vieJoueur);\n// vieJoueur vaut toujours 50\n```\nAvantage : la fonction ne peut **pas abîmer** la variable de l'appelant.\nDeux façons de faire changer la vie :\n- **renvoyer** le résultat : `int Soigner(int vie) { return vie + 20; }` puis `vieJoueur = Soigner(vieJoueur);`\n- passer **par référence** (fiche suivante).\nPour les petits types (`int`, `float`, `bool`, `char`), la copie ne coûte presque rien. Pour un gros objet (un long `std::string`, un tableau dynamique de milliers d'éléments), copier à chaque appel devient **coûteux**.",
+        "keypoints": [
+          "Par valeur = la fonction reçoit une **copie**",
+          "Modifier le paramètre ne touche **pas** l'original",
+          "Idéal pour les petits types : `int`, `float`, `bool`",
+          "Copier un gros objet à chaque appel coûte cher"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Passage par référence et par const&",
+        "front": "Écris Soigner pour qu'elle modifie vraiment la vie du joueur. Et comment passer un gros texte à une fonction sans le copier ni risquer de le modifier ?",
+        "body": "Avec un **`&`** après le type, le paramètre devient une **référence** : un **autre nom** pour la variable de l'appelant. Pas de copie, et les modifications touchent l'**original**.\n```\nvoid Soigner(int& vie) { vie += 20; }\n\nint vieJoueur = 50;\nSoigner(vieJoueur);   // vieJoueur vaut 70\n```\nL'argument doit être une **vraie variable** : `Soigner(50)` ne compile pas (on ne peut pas modifier un littéral).\nRéférence **constante** `const&` : pas de copie, **et** la fonction n'a **pas le droit** de modifier :\n```\nvoid Saluer(const std::string& nom)\n{\n    std::cout << \"Salut \" << nom;   // lecture OK\n    // nom = \"x\";  → erreur de compilation\n}\n```\nUn `const&` accepte aussi un littéral : `Saluer(\"Bob\")` fonctionne.\n**Quand utiliser quoi ?**\n- petit type, juste à lire → **par valeur** ;\n- gros objet (`std::string`, conteneurs, structures) à lire → **`const&`** ;\n- la fonction doit **modifier** l'argument → **`&`**.",
+        "keypoints": [
+          "`T&` : pas de copie, modifie l'**original**",
+          "`const T&` : pas de copie, lecture seule",
+          "Gros objet en lecture → `const&` ; petit type → par valeur",
+          "`&` exige une variable ; `const&` accepte aussi un littéral"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "La récursion",
+        "front": "Écris une fonction qui calcule la factorielle de n (n × (n-1) × … × 1) en s'appelant elle-même. Qu'est-ce qui l'empêche de tourner à l'infini ?",
+        "body": "Une fonction **récursive** s'appelle **elle-même** sur un problème plus petit.\n```\nint Factorielle(int n)\n{\n    if (n <= 1) { return 1; }          // cas d'arrêt\n    return n * Factorielle(n - 1);     // appel récursif\n}\n// Factorielle(4) = 4 * 3 * 2 * 1 = 24\n```\nDeux ingrédients obligatoires :\n1. un **cas d'arrêt** (cas de base) qui renvoie une valeur **sans** se rappeler ;\n2. chaque appel doit **se rapprocher** du cas d'arrêt (`n - 1`).\nSans cas d'arrêt, la fonction s'appelle sans fin. Chaque appel en cours occupe un peu de mémoire sur la **pile d'appels** : elle finit par déborder et le programme plante (**stack overflow**, détaillé au niveau 4).\nUsages en jeu : parcourir une arborescence (un dossier et ses sous-dossiers, une hiérarchie d'objets). Pour un simple comptage, une boucle est souvent plus simple.",
+        "keypoints": [
+          "Récursive = s'appelle elle-même",
+          "**Cas d'arrêt** obligatoire, et chaque appel s'en rapproche",
+          "Sans fin → la pile d'appels déborde (**stack overflow**)",
+          "Utile pour les arbres ; sinon une boucle suffit souvent"
+        ],
+        "tier": 3
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Dans int CalculerDegats(int force, int bonus), que désigne le premier int ?",
+        "choices": [
+          "Le type de la valeur renvoyée",
+          "Le type du tout premier paramètre",
+          "Le type de la variable force",
+          "Le nombre de paramètres"
+        ],
+        "answer": 0,
+        "explain": "Le type écrit avant le nom est le type de retour. Les types des paramètres sont écrits dans les parenthèses, devant chacun d'eux.",
+        "difficulty": "facile",
+        "topic": "syntaxe"
+      },
+      {
+        "q": "Quel type de retour donner à une fonction qui affiche un message sans rien renvoyer ?",
+        "choices": [
+          "void",
+          "empty",
+          "null",
+          "int"
+        ],
+        "answer": 0,
+        "explain": "void signifie « ne renvoie rien ». null et empty ne sont pas des types C++.",
+        "difficulty": "facile",
+        "topic": "void"
+      },
+      {
+        "q": "Que se passe-t-il quand une fonction exécute return ?",
+        "choices": [
+          "Elle recommence depuis le début",
+          "Elle renvoie la valeur et s'arrête aussitôt",
+          "Elle met le programme entier en pause",
+          "Elle renvoie la valeur puis termine son bloc"
+        ],
+        "answer": 1,
+        "explain": "return termine immédiatement la fonction : les lignes placées après ne sont pas exécutées.",
+        "difficulty": "facile",
+        "topic": "return"
+      },
+      {
+        "q": "Comment appeler la fonction int Carre(int x) et ranger le résultat pour x = 4 ?",
+        "choices": [
+          "int r = int Carre(4);",
+          "int r = Carre(4);",
+          "Carre(4) = r;",
+          "int r = Carre[4];"
+        ],
+        "answer": 1,
+        "explain": "On appelle une fonction avec son nom et des parenthèses contenant les arguments. Les crochets servent aux tableaux.",
+        "difficulty": "facile",
+        "topic": "appel"
+      },
+      {
+        "q": "void Soigner(int vie) { vie += 20; } On appelle Soigner(v) avec v = 50. Que vaut v ensuite ?",
+        "choices": [
+          "Une valeur indéterminée",
+          "50",
+          "20",
+          "70"
+        ],
+        "answer": 1,
+        "explain": "Passage par valeur : la fonction modifie une copie, détruite à la fin. Avec int& vie, v vaudrait 70.",
+        "difficulty": "facile",
+        "topic": "valeur"
+      },
+      {
+        "q": "void Soigner(int& vie) { vie += 20; } On appelle Soigner(v) avec v = 50. Que vaut v ensuite ?",
+        "choices": [
+          "Le code ne compile pas",
+          "70",
+          "20",
+          "50"
+        ],
+        "answer": 1,
+        "explain": "Le & fait de vie une référence : un autre nom pour v. Ajouter 20 à vie, c'est ajouter 20 à v.",
+        "difficulty": "facile",
+        "topic": "référence"
+      },
+      {
+        "q": "Pourquoi le compilateur signale-t-il « identificateur non déclaré » sur un appel à une fonction définie plus bas ?",
+        "choices": [
+          "Les fonctions doivent être triées par ordre alphabétique",
+          "Il lit de haut en bas et ne la connaît pas encore",
+          "Une fonction doit toujours être dans main",
+          "Le nom de la fonction est mal orthographié par l'éditeur"
+        ],
+        "answer": 1,
+        "explain": "Le compilateur doit avoir vu au moins la déclaration avant l'appel. Un prototype en haut du fichier règle le problème.",
+        "difficulty": "facile",
+        "topic": "prototype"
+      },
+      {
+        "q": "Laquelle de ces lignes est un prototype valide ?",
+        "choices": [
+          "float Distance(float a, float b) {}",
+          "Distance(float a, float b);",
+          "float Distance(float a, float b);",
+          "float Distance;(float a, float b)"
+        ],
+        "answer": 2,
+        "explain": "Un prototype est l'en-tête complet (type de retour, nom, paramètres) suivi d'un point-virgule, sans corps. Avec des accolades, c'est une définition.",
+        "difficulty": "moyen",
+        "topic": "prototype"
+      },
+      {
+        "q": "Une fonction déclare int compteur = 0; puis fait compteur++. On l'appelle trois fois. Que vaut compteur au début du troisième appel ?",
+        "choices": [
+          "3, un par appel",
+          "2, elle garde la valeur précédente",
+          "Une valeur indéterminée",
+          "0, elle est recréée à chaque appel"
+        ],
+        "answer": 3,
+        "explain": "Une variable locale est détruite à la fin de la fonction et recréée, avec son initialisation, au prochain appel.",
+        "difficulty": "moyen",
+        "topic": "portée"
+      },
+      {
+        "q": "Dans main, on a int score = 0;. Une autre fonction écrit score += 10; sans paramètre. Que se passe-t-il ?",
+        "choices": [
+          "Erreur de compilation : score y est inconnue",
+          "Le programme plante à l'exécution",
+          "Une nouvelle variable globale score est créée à 10",
+          "score de main passe à 10"
+        ],
+        "answer": 0,
+        "explain": "Une fonction ne voit pas les variables locales des autres fonctions. Il faut passer score en paramètre (par référence pour la modifier).",
+        "difficulty": "moyen",
+        "topic": "portée"
+      },
+      {
+        "q": "Peut-on définir void Afficher(int n) et void Afficher(float f) dans le même programme ?",
+        "choices": [
+          "Oui, c'est une surcharge : les paramètres diffèrent",
+          "Non, sauf si leurs types de retour diffèrent",
+          "Non, deux fonctions ne peuvent pas avoir le même nom",
+          "Oui, mais seulement dans deux fichiers différents"
+        ],
+        "answer": 0,
+        "explain": "La surcharge autorise le même nom si la liste de paramètres change. Le compilateur choisit la version selon le type de l'argument.",
+        "difficulty": "moyen",
+        "topic": "surcharge"
+      },
+      {
+        "q": "Pourquoi int Valeur(int x); et float Valeur(int x); ne peuvent-elles pas coexister ?",
+        "choices": [
+          "Le nom Valeur est réservé",
+          "Elles ne diffèrent que par le type de retour",
+          "Deux prototypes sont interdits en C++",
+          "Une fonction float doit forcément prendre un float"
+        ],
+        "answer": 1,
+        "explain": "Pour surcharger, les paramètres doivent différer. À l'appel Valeur(3), rien ne permettrait de choisir entre les deux.",
+        "difficulty": "difficile",
+        "topic": "surcharge"
+      },
+      {
+        "q": "Avec void Attaquer(int degats, bool critique = false);, que vaut critique lors de l'appel Attaquer(15); ?",
+        "choices": [
+          "true",
+          "15",
+          "Une valeur indéterminée",
+          "false"
+        ],
+        "answer": 3,
+        "explain": "L'argument omis prend la valeur par défaut indiquée dans la déclaration.",
+        "difficulty": "facile",
+        "topic": "défaut"
+      },
+      {
+        "q": "Quelle déclaration est refusée par le compilateur ?",
+        "choices": [
+          "void Tirer(int force, int angle = 45);",
+          "void Tirer(int force = 10, int angle);",
+          "void Tirer(int force = 10, int angle = 45);",
+          "void Tirer(int force, int angle);"
+        ],
+        "answer": 1,
+        "explain": "Les paramètres par défaut doivent être à droite : dès qu'un paramètre en a un, tous ceux qui suivent doivent en avoir aussi.",
+        "difficulty": "moyen",
+        "topic": "défaut"
+      },
+      {
+        "q": "Quelle est la meilleure façon de passer un long std::string qu'une fonction doit seulement lire ?",
+        "choices": [
+          "std::string texte",
+          "const std::string texte",
+          "const std::string& texte",
+          "std::string& texte"
+        ],
+        "answer": 2,
+        "explain": "const& évite la copie et interdit la modification. Par valeur (avec ou sans const), la chaîne est copiée à chaque appel ; & seul laisserait la fonction la modifier.",
+        "difficulty": "moyen",
+        "topic": "const&"
+      },
+      {
+        "q": "Pour un simple int que la fonction ne fait que lire, quel passage est le plus adapté ?",
+        "choices": [
+          "Par référence constante : const int& n",
+          "Par référence : int& n",
+          "Par adresse obligatoire",
+          "Par valeur : int n"
+        ],
+        "answer": 3,
+        "explain": "Copier un int ne coûte rien. Le const& sert aux gros objets ; pour un petit type il n'apporte rien.",
+        "difficulty": "moyen",
+        "topic": "valeur"
+      },
+      {
+        "q": "Avec void Doubler(int& x);, pourquoi l'appel Doubler(5); ne compile-t-il pas ?",
+        "choices": [
+          "Il manque un return dans la fonction Doubler",
+          "Un int& doit désigner une variable",
+          "5 est trop petit pour être doublé",
+          "Il faudrait écrire Doubler(&5); à la place"
+        ],
+        "answer": 1,
+        "explain": "La fonction promet de modifier x, or on ne peut pas modifier le littéral 5. Avec const int& ou un passage par valeur, l'appel serait accepté.",
+        "difficulty": "difficile",
+        "topic": "référence"
+      },
+      {
+        "q": "void Saluer(const std::string& nom) { nom = \"Bob\"; } Que se passe-t-il ?",
+        "choices": [
+          "Le texte de l'appelant devient Bob",
+          "Seule une copie locale de nom devient Bob",
+          "Le programme plante à l'exécution",
+          "Erreur de compilation : nom est const"
+        ],
+        "answer": 3,
+        "explain": "const& interdit toute modification du paramètre : le compilateur refuse l'affectation.",
+        "difficulty": "moyen",
+        "topic": "const&"
+      },
+      {
+        "q": "Comment une fonction peut-elle fournir deux résultats, par exemple des dégâts et un booléen « critique » ?",
+        "choices": [
+          "C'est impossible, une fonction renvoie une seule chose",
+          "Via des paramètres par référence",
+          "En écrivant return degats, critique;",
+          "En écrivant deux return l'un après l'autre"
+        ],
+        "answer": 1,
+        "explain": "return ne renvoie qu'une valeur, et le second return ne serait jamais atteint. Les paramètres par référence (int& degats, bool& critique) servent de sorties.",
+        "difficulty": "difficile",
+        "topic": "référence"
+      },
+      {
+        "q": "Quel est l'élément indispensable d'une fonction récursive ?",
+        "choices": [
+          "Un type de retour void",
+          "Au moins deux paramètres",
+          "Une boucle for dans son corps",
+          "Un cas d'arrêt qui ne se rappelle pas"
+        ],
+        "answer": 3,
+        "explain": "Sans cas d'arrêt atteignable, la fonction s'appelle sans fin, jusqu'au débordement de la pile d'appels.",
+        "difficulty": "moyen",
+        "topic": "récursion"
+      },
+      {
+        "q": "int F(int n) { if (n <= 1) return 1; return n * F(n - 1); } Que renvoie F(4) ?",
+        "choices": [
+          "4",
+          "24",
+          "10",
+          "16"
+        ],
+        "answer": 1,
+        "explain": "F(4) = 4 × F(3) = 4 × 3 × F(2) = 4 × 3 × 2 × F(1) = 4 × 3 × 2 × 1 = 24. 10 serait la somme 4 + 3 + 2 + 1.",
+        "difficulty": "moyen",
+        "topic": "récursion"
+      },
+      {
+        "q": "Que risque une fonction récursive dont l'appel ne se rapproche jamais du cas d'arrêt ?",
+        "choices": [
+          "Une simple boucle infinie sans plantage",
+          "Une erreur de compilation immédiate",
+          "Le compilateur la transforme en boucle for",
+          "Un débordement de la pile d'appels (stack overflow)"
+        ],
+        "answer": 3,
+        "explain": "Chaque appel en cours occupe de la place sur la pile d'appels. Elle n'est pas infinie : le programme finit par planter. Le compilateur ne détecte pas ce problème.",
+        "difficulty": "difficile",
+        "topic": "récursion"
+      },
+      {
+        "q": "int Signe(int x) { if (x > 0) return 1; if (x < 0) return -1; } Quel est le problème ?",
+        "choices": [
+          "Rien n'est renvoyé quand x vaut 0",
+          "Une fonction ne peut avoir qu'un seul return",
+          "Il manque void devant le nom",
+          "-1 n'est pas un int valide"
+        ],
+        "answer": 0,
+        "explain": "Une fonction non-void doit renvoyer une valeur sur tous les chemins. Pour x == 0, le résultat est indéfini ; les compilateurs avertissent.",
+        "difficulty": "difficile",
+        "topic": "return"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      }
+    ],
+    "links": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – déclarer une fonction",
+        "url": "https://en.cppreference.com/w/cpp/language/function",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – les arguments par défaut",
+        "url": "https://en.cppreference.com/w/cpp/language/default_arguments",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – les références",
+        "url": "https://en.cppreference.com/w/cpp/language/reference",
+        "kind": "doc"
+      },
+      {
+        "label": "Récursivité",
+        "url": "https://fr.wikipedia.org/wiki/R%C3%A9cursivit%C3%A9",
+        "kind": "wiki"
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "la-memoire",
+    "num": "04",
+    "special": false,
+    "title": "La mémoire : pile, tas, pointeurs et références",
+    "summary": "Où vivent les variables : la pile (automatique, rapide, limitée) et le tas (new / delete, à libérer soi-même), la durée de vie et le stack overflow. Les adresses et les pointeurs (*, &, ->, nullptr), les références (des alias qu'on ne réassigne pas) et quand préférer l'un ou l'autre. Les grands bugs mémoire (fuite, pointeur pendant, double delete), const et les pointeurs, et les pointeurs intelligents std::unique_ptr et std::shared_ptr qui libèrent tout seuls.",
+    "topics": [
+      "la pile (stack) : variables locales, libération automatique",
+      "le tas (heap) : new / delete, durée de vie choisie",
+      "stack overflow",
+      "adresse d'une variable : &x",
+      "pointeur : int* p = &x; *p pour lire ou écrire",
+      "-> pour accéder aux membres via un pointeur",
+      "nullptr et le test avant usage",
+      "référence : alias, non réassignable, jamais nulle",
+      "fuite mémoire, pointeur pendant, double delete",
+      "const int* p contre int* const p",
+      "std::unique_ptr, std::shared_ptr, make_unique"
+    ],
+    "fiches": [
+      {
+        "title": "La pile (stack)",
+        "front": "Où sont rangées les variables locales d'une fonction ? Quand sont-elles détruites ? Qu'est-ce qu'un stack overflow ?",
+        "body": "Chaque appel de fonction réserve un espace sur la **pile** (stack, ou **pile d'appels**) pour ses paramètres et ses variables locales. Quand la fonction se termine, cet espace est **libéré automatiquement** : c'est pour ça qu'une variable meurt à l'accolade fermante.\nAvantages : **très rapide**, et **rien à libérer** soi-même.\nLimites :\n- la **durée de vie** est imposée : impossible de garder une variable locale après la fin de sa fonction ;\n- la pile est **petite** (de l'ordre de 1 Mo par défaut sous Windows). Une récursion sans fin ou un énorme tableau local (`int t[10000000];`) la font **déborder** : c'est le **stack overflow**, le programme plante.\nPiège : garder un pointeur ou une référence vers une variable locale **après** la fin de sa fonction. La variable n'existe plus : y accéder est un **comportement indéfini** (crash, valeur bizarre, ou rien de visible… pour l'instant).",
+        "keypoints": [
+          "Pile = variables locales et paramètres",
+          "Libérée **automatiquement** à la fin du bloc / de la fonction",
+          "Rapide mais **petite** : récursion infinie → **stack overflow**",
+          "Ne jamais garder l'adresse d'une variable locale morte"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Adresses et pointeurs",
+        "front": "Qu'est-ce qu'une adresse mémoire ? Déclare un pointeur vers une variable vie, puis modifie vie à travers lui.",
+        "body": "Chaque variable occupe un emplacement en mémoire, repéré par une **adresse** (un numéro, affiché en hexadécimal comme `0x7ffd5c3a`). L'opérateur **`&`** devant une variable donne son adresse : `&vie`.\nUn **pointeur** est une variable qui **contient une adresse**. Son type indique ce qu'il y a à cette adresse :\n```\nint vie = 100;\nint* p = &vie;     // p pointe sur vie\n\nstd::cout << p;    // affiche l'adresse\nstd::cout << *p;   // affiche 100\n*p = 50;           // vie vaut maintenant 50\n```\n`*` a deux rôles à ne pas confondre :\n- dans une **déclaration** (`int* p`), il dit « p est un pointeur vers int » ;\n- dans une **expression** (`*p`), il **déréférence** : il va chercher la valeur à l'adresse.\nDe même, `&` dans une **expression** (`&vie`) prend l'adresse, alors que dans une **déclaration** (`int& r`) il crée une référence.",
+        "keypoints": [
+          "`&x` = adresse de x",
+          "`int* p = &x;` : p **contient l'adresse** de x",
+          "`*p` = la valeur pointée (lecture **et** écriture)",
+          "`*` et `&` changent de sens entre déclaration et expression"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "nullptr et l'opérateur ->",
+        "front": "Comment dire qu'un pointeur ne pointe sur rien ? Comment accéder au champ vie d'un ennemi à travers un pointeur ?",
+        "body": "**`nullptr`** est la valeur d'un pointeur qui ne pointe sur **rien** : `AEnemy* cible = nullptr;` (pas encore de cible).\nDéréférencer un pointeur nul (`*p` ou `p->...`) est un **comportement indéfini**, qui se traduit en pratique par un **crash**. Réflexe : **tester avant d'utiliser** :\n```\nif (cible != nullptr)   // ou simplement : if (cible)\n{\n    cible->vie -= 10;\n}\n```\nUn pointeur **non initialisé** (`int* p;`) contient une adresse au hasard, c'est pire qu'un `nullptr` car on ne peut pas le tester : toujours l'initialiser, au moins à `nullptr`. (Les anciens codes utilisent `NULL` ou `0` ; en C++ moderne, on écrit `nullptr`.)\n**La flèche `->`** : pour une **structure** (un type qui regroupe plusieurs variables, détaillé au niveau 5), on accède à un champ avec un point : `ennemi.vie`. À travers un pointeur, on utilise **`->`** : `p->vie` est un raccourci pour `(*p).vie`.\n```\nstruct Ennemi { std::string nom; int vie; };\nEnnemi gobelin{\"Gobelin\", 30};\nEnnemi* p = &gobelin;\np->vie -= 10;   // gobelin.vie vaut 20\n```",
+        "keypoints": [
+          "`nullptr` = ne pointe sur rien",
+          "Déréférencer `nullptr` → crash : **tester avant** (`if (p)`)",
+          "Toujours initialiser un pointeur (au moins à `nullptr`)",
+          "`objet.champ` mais `pointeur->champ` (= `(*pointeur).champ`)"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Les références",
+        "front": "Qu'est-ce qu'une référence ? En quoi est-elle différente d'un pointeur ?",
+        "body": "Une **référence** est un **alias** : un deuxième nom pour une variable qui existe déjà.\n```\nint vie = 100;\nint& r = vie;   // r EST vie\nr = 80;         // vie vaut 80\n```\nTrois règles :\n- elle doit être **initialisée** dès sa déclaration (`int& r;` seul ne compile pas) ;\n- elle ne peut **pas être réassignée** : `r = autre;` ne fait pas pointer `r` ailleurs, il **copie** la valeur de `autre` dans `vie` ;\n- elle n'est **jamais nulle** : elle désigne toujours un objet (sauf bug grave).\nOn s'en sert sans `*` ni `->` : elle s'utilise comme la variable elle-même.\n**Pointeur ou référence ?**\n- **référence** : quand l'objet existe forcément et qu'on ne changera pas de cible (paramètres de fonction, surtout `const&`) ;\n- **pointeur** : quand il peut n'y avoir **rien** (`nullptr`), quand on doit **changer de cible** (la cible actuelle d'une tourelle), ou pour un objet créé sur le tas.\nDans Unreal, les objets du moteur (acteurs, composants) se manipulent presque toujours par **pointeur**.",
+        "keypoints": [
+          "Référence = **alias**, s'utilise comme la variable",
+          "Initialisée à la déclaration, **non réassignable**, jamais nulle",
+          "Pointeur : peut être `nullptr` et **changer de cible**",
+          "« Peut-être rien » ou « change de cible » → pointeur ; sinon référence"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Le tas (heap) : new et delete",
+        "front": "Comment créer un objet qui survit à la fonction qui l'a créé ? Qui doit le détruire ?",
+        "body": "Le **tas** (heap) est une grande zone mémoire où l'on **alloue à la demande**, pour une durée choisie par le programmeur, ou pour des tailles inconnues à la compilation.\n`new` crée un objet sur le tas et renvoie **son adresse**, qu'on garde dans un pointeur. `delete` le **détruit** et rend la mémoire :\n```\nEnnemi* CreerEnnemi()\n{\n    Ennemi* e = new Ennemi{\"Orc\", 50};\n    return e;            // l'Orc survit à la fonction\n}\n\nEnnemi* orc = CreerEnnemi();\n// ... utilisation de orc->vie ...\ndelete orc;              // obligatoire, une seule fois\norc = nullptr;\n```\nPour un tableau : `int* t = new int[n];` se libère avec **`delete[] t;`** (avec les crochets).\nLe C++ standard **n'a pas de ramasse-miettes** (garbage collector) comme C# ou Java : **chaque `new` doit avoir son `delete`**. Le tas est aussi plus lent que la pile.\nDans le C++ moderne on évite les `new`/`delete` à la main au profit des pointeurs intelligents (dernière fiche). Et dans Unreal, on ne fait **jamais** `new` sur un objet du moteur : on passe par ses fonctions de création, et son garbage collector s'en occupe.",
+        "keypoints": [
+          "`new` alloue sur le tas et renvoie un **pointeur**",
+          "**Chaque `new` → un `delete`** ; `new[]` → `delete[]`",
+          "Pas de ramasse-miettes en C++ standard",
+          "Durée de vie choisie, mais plus lent que la pile"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Fuites, pointeurs pendants, double delete",
+        "front": "Quels sont les trois grands bugs liés à new/delete ? Donne un exemple de chacun.",
+        "body": "**1. Fuite mémoire (memory leak)** : on perd la dernière adresse d'un objet du tas sans l'avoir détruit. Il occupe la mémoire jusqu'à la fin du programme.\n```\nEnnemi* e = new Ennemi{\"A\", 10};\ne = new Ennemi{\"B\", 10};   // \"A\" est perdu : fuite\n```\nUne fuite à chaque frame et le jeu finit par manquer de mémoire.\n**2. Pointeur pendant (dangling pointer)** : un pointeur qui garde l'adresse d'un objet **déjà détruit** :\n- après un `delete` (l'adresse reste dans le pointeur) ;\n- en renvoyant l'adresse d'une **variable locale** : `int* F() { int x = 5; return &x; }`.\nL'utiliser est un comportement indéfini, souvent intermittent, donc très dur à trouver.\n**3. Double delete** : faire `delete` deux fois sur la même adresse → comportement indéfini, souvent un crash.\nDéfenses : mettre le pointeur à `nullptr` après `delete` (`delete nullptr` ne fait rien, sans danger), ne jamais renvoyer l'adresse d'une locale, et surtout utiliser des **pointeurs intelligents**.",
+        "keypoints": [
+          "**Fuite** : objet du tas jamais détruit, adresse perdue",
+          "**Pointeur pendant** : pointe sur un objet déjà détruit",
+          "**Double delete** : comportement indéfini",
+          "`p = nullptr;` après `delete` ; préférer les smart pointers"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "const et les pointeurs",
+        "front": "Quelle différence entre const int* p et int* const p ?",
+        "body": "Avec un pointeur, deux choses peuvent être constantes : **la valeur pointée** et **le pointeur lui-même**. Astuce : lire la déclaration **de droite à gauche**.\n- `const int* p` (« p est un pointeur vers un int constant ») : **pointeur vers const**. On ne peut pas modifier la valeur à travers p (`*p = 5;` refusé), mais p peut pointer ailleurs (`p = &autre;` OK). `int const* p` veut dire la même chose.\n- `int* const p = &x;` (« p est un pointeur constant vers int ») : **pointeur constant**. On peut modifier `*p`, mais p pointe **toujours** sur x (`p = &autre;` refusé). Il doit donc être initialisé tout de suite.\n- `const int* const p = &x;` : ni l'un ni l'autre ne bouge.\nRègle simple : le `const` s'applique à ce qui est **juste à sa gauche** (ou à droite s'il n'y a rien à gauche). Un pointeur vers const, comme un `const&`, sert à passer un objet en **lecture seule**.",
+        "keypoints": [
+          "`const int* p` : valeur pointée **non modifiable**, p peut bouger",
+          "`int* const p` : p **ne peut pas changer de cible**",
+          "`const int* const p` : rien ne bouge",
+          "Lire **de droite à gauche**"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Les pointeurs intelligents",
+        "front": "Comment avoir un objet sur le tas sans jamais écrire delete ? Quelle différence entre std::unique_ptr et std::shared_ptr ?",
+        "body": "Un **pointeur intelligent** (smart pointer) est un objet qui **possède** un objet du tas et fait le `delete` **automatiquement** quand il n'est plus nécessaire. Il faut `#include <memory>`.\n**`std::unique_ptr`** : **un seul propriétaire**.\n```\nstd::unique_ptr<Ennemi> e = std::make_unique<Ennemi>();\ne->vie = 50;\n// à la fin du bloc, e est détruit → l'Orc aussi\n```\nIl ne se **copie pas** (deux propriétaires seraient possibles) : on peut seulement **transférer** la propriété avec `std::move(e)`. C'est le choix par défaut.\n**`std::shared_ptr`** : **propriété partagée**. Il tient un **compteur de références** : chaque copie l'incrémente, chaque destruction le décrémente, et l'objet est détruit quand le compteur tombe à **0**. On le crée avec `std::make_shared<T>(...)`. Plus coûteux, à réserver aux vrais partages.\nOn s'en sert comme d'un pointeur (`->`, `*`, test `if (e)`). Unreal a ses équivalents (`TUniquePtr`, `TSharedPtr`) pour les objets qui ne sont pas gérés par son garbage collector.",
+        "keypoints": [
+          "Smart pointer = `delete` **automatique**",
+          "`unique_ptr` : un seul propriétaire, pas de copie, `std::move`",
+          "`shared_ptr` : compteur de références, détruit à 0",
+          "Créer avec `std::make_unique` / `std::make_shared`"
+        ],
+        "tier": 2
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Où sont rangées les variables locales d'une fonction ?",
+        "choices": [
+          "Sur le tas (heap)",
+          "Dans le fichier exécutable",
+          "Dans la carte graphique",
+          "Sur la pile (stack)"
+        ],
+        "answer": 3,
+        "explain": "Les variables locales et les paramètres vivent sur la pile d'appels et sont libérés automatiquement à la fin de la fonction. Le tas sert aux allocations faites avec new.",
+        "difficulty": "facile",
+        "topic": "pile"
+      },
+      {
+        "q": "Quand une variable locale est-elle détruite ?",
+        "choices": [
+          "À la fin du programme seulement",
+          "Seulement quand on appelle delete dessus",
+          "À l'accolade fermante de son bloc",
+          "Quand le ramasse-miettes passe"
+        ],
+        "answer": 2,
+        "explain": "Les variables de la pile sont détruites automatiquement en sortie de bloc. delete ne concerne que ce qui a été créé avec new.",
+        "difficulty": "facile",
+        "topic": "pile"
+      },
+      {
+        "q": "Qu'est-ce qui provoque typiquement un stack overflow ?",
+        "choices": [
+          "Un new dans une boucle sans aucun delete",
+          "Un pointeur initialisé à nullptr",
+          "Une fonction récursive sans cas d'arrêt",
+          "Une division par zéro"
+        ],
+        "answer": 2,
+        "explain": "Chaque appel en cours occupe de la place sur la pile, qui est petite. Un new sans delete provoque une fuite, pas un débordement de pile.",
+        "difficulty": "moyen",
+        "topic": "pile"
+      },
+      {
+        "q": "int vie = 100; Que donne l'expression &vie ?",
+        "choices": [
+          "La taille de vie en octets",
+          "Une référence vers 100",
+          "La valeur 100",
+          "L'adresse mémoire de vie"
+        ],
+        "answer": 3,
+        "explain": "Dans une expression, & placé devant une variable donne son adresse. La taille s'obtient avec sizeof.",
+        "difficulty": "facile",
+        "topic": "adresse"
+      },
+      {
+        "q": "int vie = 100; int* p = &vie; *p = 40; Que vaut vie ?",
+        "choices": [
+          "100",
+          "Le code ne compile pas",
+          "L'adresse de p",
+          "40"
+        ],
+        "answer": 3,
+        "explain": "p contient l'adresse de vie ; *p désigne la variable pointée. Écrire dans *p, c'est écrire dans vie.",
+        "difficulty": "facile",
+        "topic": "pointeur"
+      },
+      {
+        "q": "Que contient un pointeur ?",
+        "choices": [
+          "Toujours la valeur nullptr",
+          "L'adresse d'une autre variable",
+          "Une copie de la valeur pointée",
+          "Le nom de la variable pointée"
+        ],
+        "answer": 1,
+        "explain": "Un pointeur est une variable dont la valeur est une adresse. Pour obtenir la valeur pointée, on le déréférence avec *.",
+        "difficulty": "facile",
+        "topic": "pointeur"
+      },
+      {
+        "q": "Avec Ennemi* p = &gobelin;, comment lire le champ vie de gobelin à travers p ?",
+        "choices": [
+          "&p.vie",
+          "p.vie",
+          "p->vie",
+          "*p.vie"
+        ],
+        "answer": 2,
+        "explain": "-> accède à un champ à travers un pointeur ; c'est un raccourci de (*p).vie. *p.vie est lu *(p.vie) à cause de la priorité des opérateurs, donc ne compile pas.",
+        "difficulty": "moyen",
+        "topic": "->"
+      },
+      {
+        "q": "Que se passe-t-il si on fait p->vie alors que p vaut nullptr ?",
+        "choices": [
+          "L'instruction est simplement ignorée, sans risque",
+          "Le compilateur refuse la ligne",
+          "vie vaut 0 par défaut",
+          "Comportement indéfini, en pratique un crash"
+        ],
+        "answer": 3,
+        "explain": "nullptr ne pointe sur aucun objet. Le compilateur ne peut pas le savoir à l'avance : il faut tester le pointeur avant de s'en servir.",
+        "difficulty": "moyen",
+        "topic": "nullptr"
+      },
+      {
+        "q": "Pourquoi int* p; (sans initialisation) est-il plus dangereux que int* p = nullptr; ?",
+        "choices": [
+          "Il occupe deux fois plus de mémoire",
+          "Son adresse est aléatoire et indétectable",
+          "Il pointe automatiquement sur la variable précédente",
+          "Il ne peut plus jamais recevoir d'adresse"
+        ],
+        "answer": 1,
+        "explain": "Un nullptr se détecte avec if (p). Une adresse aléatoire passe le test et mène à un comportement indéfini.",
+        "difficulty": "moyen",
+        "topic": "nullptr"
+      },
+      {
+        "q": "int a = 1, b = 2; int& r = a; r = b; Que se passe-t-il ?",
+        "choices": [
+          "r désigne maintenant b",
+          "b prend la valeur 1",
+          "Erreur de compilation : r est déjà liée à a",
+          "a prend la valeur 2, r désigne toujours a"
+        ],
+        "answer": 3,
+        "explain": "Une référence ne peut pas être réassignée. r = b copie la valeur de b dans la variable désignée par r, c'est-à-dire a.",
+        "difficulty": "difficile",
+        "topic": "référence"
+      },
+      {
+        "q": "Quelle déclaration ne compile pas ?",
+        "choices": [
+          "const int& r = 5;",
+          "int* p = nullptr;",
+          "int* p;",
+          "int& r;"
+        ],
+        "answer": 3,
+        "explain": "Une référence doit être liée à un objet dès sa déclaration. Un pointeur, lui, peut être déclaré sans valeur (même si c'est déconseillé).",
+        "difficulty": "moyen",
+        "topic": "référence"
+      },
+      {
+        "q": "Une tourelle doit mémoriser sa cible actuelle, qui peut changer ou ne pas exister. Que choisir ?",
+        "choices": [
+          "Un pointeur, qui peut valoir nullptr",
+          "Une variable globale",
+          "Une référence, plus sûre et plus rapide",
+          "Une copie complète de l'ennemi visé"
+        ],
+        "answer": 0,
+        "explain": "Une référence ne peut ni être nulle ni changer de cible. Une copie ne suivrait pas l'ennemi réel : ses dégâts n'affecteraient pas l'original.",
+        "difficulty": "moyen",
+        "topic": "référence"
+      },
+      {
+        "q": "Que renvoie new Ennemi{\"Orc\", 50} ?",
+        "choices": [
+          "Une référence vers l'objet créé sur le tas",
+          "Un pointeur vers l'objet créé sur le tas",
+          "L'objet lui-même, créé sur la pile",
+          "Un booléen indiquant le succès"
+        ],
+        "answer": 1,
+        "explain": "new alloue sur le tas et renvoie l'adresse de l'objet, qu'on range dans un Ennemi*.",
+        "difficulty": "facile",
+        "topic": "new"
+      },
+      {
+        "q": "Comment libérer correctement int* t = new int[100]; ?",
+        "choices": [
+          "free t;",
+          "t = nullptr;",
+          "delete t;",
+          "delete[] t;"
+        ],
+        "answer": 3,
+        "explain": "Ce qui est alloué avec new[] se libère avec delete[]. Mettre t à nullptr sans delete perd l'adresse : c'est une fuite.",
+        "difficulty": "moyen",
+        "topic": "delete"
+      },
+      {
+        "q": "Le C++ standard libère-t-il tout seul les objets créés avec new ?",
+        "choices": [
+          "Oui, grâce à son ramasse-miettes",
+          "Oui, à la fin de la fonction",
+          "Non, il faut un delete pour chacun",
+          "Seulement s'ils sont de petite taille"
+        ],
+        "answer": 2,
+        "explain": "Le C++ standard n'a pas de garbage collector. Sans delete (ou pointeur intelligent), l'objet reste en mémoire : fuite.",
+        "difficulty": "facile",
+        "topic": "delete"
+      },
+      {
+        "q": "Ennemi* e = new Ennemi{\"A\", 10}; e = new Ennemi{\"B\", 10}; Quel est le problème ?",
+        "choices": [
+          "A est détruit automatiquement, aucun souci",
+          "Le second new provoque un stack overflow",
+          "L'ennemi B écrase A au même endroit",
+          "A est perdu sans delete : fuite mémoire"
+        ],
+        "answer": 3,
+        "explain": "On a perdu la seule adresse de A sans faire delete : il occupe la mémoire jusqu'à la fin du programme.",
+        "difficulty": "moyen",
+        "topic": "fuite"
+      },
+      {
+        "q": "int* Creer() { int x = 5; return &x; } Pourquoi est-ce un bug ?",
+        "choices": [
+          "5 doit être alloué avec new[]",
+          "On ne peut pas renvoyer un pointeur",
+          "x meurt à la fin de Creer",
+          "Il faudrait écrire return *x; à la place"
+        ],
+        "answer": 2,
+        "explain": "x vit sur la pile de Creer et disparaît au return. L'appelant reçoit un pointeur pendant : comportement indéfini.",
+        "difficulty": "difficile",
+        "topic": "dangling"
+      },
+      {
+        "q": "Après delete p;, que contient encore p ?",
+        "choices": [
+          "nullptr, car delete le remet à zéro tout seul",
+          "Une copie de l'objet détruit",
+          "L'ancienne adresse, devenue invalide",
+          "La valeur 0 dans l'objet pointé"
+        ],
+        "answer": 2,
+        "explain": "delete détruit l'objet mais ne touche pas au pointeur. D'où le réflexe p = nullptr; juste après.",
+        "difficulty": "difficile",
+        "topic": "dangling"
+      },
+      {
+        "q": "Avec const int* p = &x;, quelle instruction est refusée ?",
+        "choices": [
+          "*p = 5;",
+          "int v = *p;",
+          "p = nullptr;",
+          "p = &y;"
+        ],
+        "answer": 0,
+        "explain": "Pointeur vers const : la valeur pointée est en lecture seule, mais le pointeur peut changer de cible.",
+        "difficulty": "difficile",
+        "topic": "const"
+      },
+      {
+        "q": "Avec int* const p = &x;, quelle instruction est refusée ?",
+        "choices": [
+          "int v = *p;",
+          "*p = 5;",
+          "p = &y;",
+          "x = 3;"
+        ],
+        "answer": 2,
+        "explain": "Pointeur constant : il pointe toujours sur x. On peut en revanche modifier x à travers lui.",
+        "difficulty": "difficile",
+        "topic": "const"
+      },
+      {
+        "q": "Pourquoi ne peut-on pas copier un std::unique_ptr ?",
+        "choices": [
+          "Il doit rester l'unique propriétaire de l'objet",
+          "Parce qu'il est stocké sur la pile",
+          "Parce qu'un objet du tas ne peut jamais être copié",
+          "Parce qu'il ne sait pas faire delete"
+        ],
+        "answer": 0,
+        "explain": "Deux copies voudraient chacune détruire l'objet. On transfère la propriété avec std::move ; pour partager, on utilise std::shared_ptr.",
+        "difficulty": "moyen",
+        "topic": "smart"
+      },
+      {
+        "q": "Quand l'objet géré par des std::shared_ptr est-il détruit ?",
+        "choices": [
+          "Quand le dernier shared_ptr qui le possède disparaît",
+          "À la fin de la fonction qui l'a créé",
+          "Jamais, il faut appeler delete",
+          "Dès que le premier shared_ptr créé pour lui disparaît"
+        ],
+        "answer": 0,
+        "explain": "shared_ptr compte ses propriétaires. Le delete est fait automatiquement quand ce compteur retombe à zéro.",
+        "difficulty": "moyen",
+        "topic": "smart"
+      },
+      {
+        "q": "Quelle est la façon recommandée de créer un std::unique_ptr<Ennemi> ?",
+        "choices": [
+          "std::unique_ptr<Ennemi>::create()",
+          "std::make_shared<Ennemi>(...)",
+          "std::make_unique<Ennemi>(...)",
+          "new std::unique_ptr<Ennemi>"
+        ],
+        "answer": 2,
+        "explain": "make_unique crée l'objet et son propriétaire en une étape, sans new visible. make_shared crée un shared_ptr, pas un unique_ptr.",
+        "difficulty": "facile",
+        "topic": "smart"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      }
+    ],
+    "links": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – les pointeurs",
+        "url": "https://en.cppreference.com/w/cpp/language/pointer",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – les références",
+        "url": "https://en.cppreference.com/w/cpp/language/reference",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – l'expression new",
+        "url": "https://en.cppreference.com/w/cpp/language/new",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – std::unique_ptr",
+        "url": "https://en.cppreference.com/w/cpp/memory/unique_ptr",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – std::shared_ptr",
+        "url": "https://en.cppreference.com/w/cpp/memory/shared_ptr",
+        "kind": "doc"
+      },
+      {
+        "label": "Pointeur (programmation)",
+        "url": "https://fr.wikipedia.org/wiki/Pointeur_(programmation)",
+        "kind": "wiki"
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "classes-objets",
+    "num": "05",
+    "special": false,
+    "title": "Classes et objets : struct, class, constructeurs, enum",
+    "summary": "Regrouper des données et des fonctions dans un type à soi : struct et class (la seule différence : public ou private par défaut), membres et méthodes, encapsulation avec getters et setters, constructeurs (par défaut, avec paramètres, liste d'initialisation), destructeur, le pointeur this, les méthodes const, les membres static partagés par tous les objets, puis les énumérations (enum et enum class) et le switch sur une enum.",
+    "topics": [
+      "classe = plan, objet = exemplaire construit à partir du plan",
+      "struct (public par défaut) contre class (private par défaut)",
+      "membres (variables) et méthodes (fonctions)",
+      "encapsulation : private + getters / setters",
+      "constructeur par défaut, avec paramètres",
+      "liste d'initialisation : Enemy() : Health(100) {}",
+      "destructeur ~Enemy() : appelé à la destruction",
+      "this : pointeur vers l'objet courant",
+      "méthode const : promet de ne rien modifier",
+      "static : partagé par tous les objets de la classe",
+      "enum et enum class, switch sur une enum"
+    ],
+    "fiches": [
+      {
+        "title": "Classe et objet",
+        "front": "Quelle différence entre une classe et un objet ? Déclare une classe Enemy avec une vie et une méthode TakeDamage, puis crée deux ennemis.",
+        "body": "Une **classe** est un **plan** : elle décrit ce qu'un type de chose **contient** (ses **membres**, des variables) et ce qu'il **sait faire** (ses **méthodes**, des fonctions). Un **objet** (ou **instance**) est un exemplaire construit à partir de ce plan.\n```\nclass Enemy\n{\npublic:\n    int Health = 100;\n    void TakeDamage(int Amount)\n    {\n        Health -= Amount;\n    }\n};   // ne pas oublier le ; final !\n\nEnemy Gobelin;\nEnemy Orc;\nGobelin.TakeDamage(30);   // Gobelin a 70, Orc a toujours 100\n```\nChaque objet a **ses propres** membres : abîmer le gobelin ne touche pas l'orc. On accède aux membres avec le **point** `.` (et avec `->` à travers un pointeur, vu au niveau 4).\nPiège classique : oublier le **`;` après l'accolade** fermante de la classe.",
+        "keypoints": [
+          "Classe = **plan**, objet = **exemplaire** construit d'après le plan",
+          "Membres = variables, méthodes = fonctions de la classe",
+          "Chaque objet a **ses propres** valeurs de membres",
+          "`objet.Membre`, `pointeur->Membre` ; un `;` après la `}` de la classe"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "struct ou class ?",
+        "front": "Quelle est la vraie différence entre struct et class en C++ ? Quand utiliser l'un ou l'autre ?",
+        "body": "Techniquement, **une seule différence** : la visibilité **par défaut**.\n- Dans une `struct`, tout est **public** par défaut.\n- Dans une `class`, tout est **private** par défaut.\nPour le reste, c'est pareil : les deux peuvent avoir des méthodes, des constructeurs, de l'héritage…\n```\nstruct Vec2 { float X; float Y; };   // X et Y publics\nclass Player { int Gold; };            // Gold privé\n```\n**Convention** : `struct` pour un simple **paquet de données** sans règle à protéger (un point, une couleur, des réglages). `class` pour un objet qui a un **comportement** et des données à **protéger** (un joueur, une arme).\nLes mots `public:`, `private:` et `protected:` (niveau 6) changent la visibilité de tout ce qui les suit.",
+        "keypoints": [
+          "`struct` : **public** par défaut",
+          "`class` : **private** par défaut",
+          "Sinon identiques (méthodes, constructeurs, héritage)",
+          "Convention : struct = paquet de données, class = objet avec des règles"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Encapsulation, getters et setters",
+        "front": "Pourquoi rendre la vie d'un joueur private ? Comment la lire et la modifier quand même ?",
+        "body": "**Encapsuler**, c'est cacher les données (`private`) et n'offrir que des méthodes `public` pour les manipuler. L'objet **garde le contrôle** de ses règles.\n```\nclass Player\n{\npublic:\n    int GetHealth() const { return Health; }       // getter\n    void SetHealth(int NewHealth)                  // setter\n    {\n        if (NewHealth < 0) NewHealth = 0;          // règle garantie\n        if (NewHealth > MaxHealth) NewHealth = MaxHealth;\n        Health = NewHealth;\n    }\nprivate:\n    int Health = 100;\n    int MaxHealth = 100;\n};\n```\nDe l'extérieur, `MonJoueur.Health = -50;` ne compile **pas** : il faut passer par `SetHealth`, qui empêche une vie négative.\nAvantage bonus : on peut changer l'intérieur (ajouter un bouclier, un son de dégâts) **sans toucher** au code qui utilise la classe.\nUn getter ou setter qui ne vérifie rien n'apporte pas grand-chose : l'intérêt, ce sont les **règles**.",
+        "keypoints": [
+          "Données **private**, méthodes **public**",
+          "Getter `GetX()` pour lire, setter `SetX()` pour modifier",
+          "Le setter **garantit les règles** (pas de vie négative)",
+          "On peut changer l'intérieur sans casser le code qui l'utilise"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Le constructeur",
+        "front": "Comment donner des valeurs de départ à un objet dès sa création ? Écris un constructeur par défaut et un constructeur avec paramètres.",
+        "body": "Le **constructeur** est une méthode spéciale appelée **automatiquement** à la création de l'objet. Il porte **le nom de la classe** et n'a **aucun type de retour** (même pas `void`).\n```\nclass Enemy\n{\npublic:\n    Enemy() : Health(100), Speed(3.0f) {}            // par défaut\n    Enemy(int H, float S) : Health(H), Speed(S) {}   // avec paramètres\nprivate:\n    int Health;\n    float Speed;\n};\n\nEnemy A;            // appelle Enemy()\nEnemy B(250, 1.5f); // appelle Enemy(int, float)\n```\nLa partie après les `:` est la **liste d'initialisation** : les membres sont créés **directement** avec la bonne valeur, au lieu d'être créés puis réaffectés dans le corps `{ }`. C'est la façon recommandée (et obligatoire pour un membre `const` ou une référence).\nAttention : les membres sont initialisés dans l'**ordre de leur déclaration** dans la classe, pas dans l'ordre de la liste.\nSi on écrit **un** constructeur avec paramètres, le compilateur **ne génère plus** le constructeur par défaut : `Enemy A;` ne compile plus tant qu'on ne l'écrit pas.",
+        "keypoints": [
+          "Même nom que la classe, **pas de type de retour**",
+          "Liste d'initialisation `: Health(100)` : la façon recommandée",
+          "Ordre d'initialisation = ordre de **déclaration** des membres",
+          "Un constructeur avec paramètres supprime le constructeur par défaut automatique"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Le destructeur",
+        "front": "Quand le destructeur d'un objet est-il appelé ? À quoi sert-il ?",
+        "body": "Le **destructeur** porte le nom de la classe précédé d'un **tilde** `~`, sans paramètre ni type de retour, et il n'y en a **qu'un** par classe.\n```\nclass Level\n{\npublic:\n    Level()  { std::cout << \"Chargement\\n\"; }\n    ~Level() { std::cout << \"Déchargement\\n\"; }\n};\n```\nIl est appelé **automatiquement** quand l'objet meurt :\n- objet sur la **pile** : à l'accolade fermante de son bloc (fin de portée) ;\n- objet sur le **tas** : au moment du `delete` (pas de `delete` = pas de destructeur = fuite).\nIl sert à **libérer ce que l'objet possède** : mémoire allouée avec `new`, fichier ouvert, son en cours… Les objets sont détruits dans l'**ordre inverse** de leur création.\nSi la classe ne gère rien de spécial (que des `int`, des `std::string`, des smart pointers), pas besoin d'en écrire : celui généré par le compilateur suffit.",
+        "keypoints": [
+          "`~NomClasse()` : pas de paramètre, pas de retour, un seul",
+          "Pile : appelé à la fin de la portée ; tas : appelé au `delete`",
+          "Sert à **libérer** ce que l'objet possède",
+          "Destruction dans l'ordre **inverse** de la création"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "this et les méthodes const",
+        "front": "Que désigne this dans une méthode ? Que promet le mot const placé après une méthode ?",
+        "body": "Dans une méthode, `this` est un **pointeur vers l'objet** sur lequel la méthode a été appelée. Dans `Gobelin.TakeDamage(10)`, `this` pointe sur `Gobelin`.\nOn l'écrit rarement, sauf pour lever une ambiguïté ou passer l'objet à quelqu'un :\n```\nvoid SetHealth(int Health) { this->Health = Health; }  // membre = paramètre\nTarget.SetAttacker(this);                              // « c'est moi qui t'attaque »\n```\nUne **méthode const** a `const` **après** ses parenthèses : elle promet de **ne modifier aucun membre**.\n```\nint GetHealth() const { return Health; }       // OK\nvoid Bug() const { Health = 0; }               // erreur de compilation\n```\nRègle : sur un objet `const` (ou reçu par `const&`, niveau 3), on ne peut appeler **que** des méthodes `const`. Réflexe : tous les getters sont `const`.",
+        "keypoints": [
+          "`this` = pointeur vers l'objet courant (`this->Membre`)",
+          "Utile si un paramètre a le même nom qu'un membre",
+          "`int Get() const` : la méthode ne modifie aucun membre",
+          "Un objet `const` n'accepte que des méthodes `const`"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Les membres static",
+        "front": "Comment compter combien d'ennemis existent en ce moment, avec un compteur partagé par toute la classe ?",
+        "body": "Un membre `static` appartient à la **classe**, pas à chaque objet : il en existe **un seul exemplaire**, partagé par tous.\n```\nclass Enemy\n{\npublic:\n    Enemy()  { Count++; }\n    ~Enemy() { Count--; }\n    static int GetCount() { return Count; }\nprivate:\n    inline static int Count = 0;   // C++17 : initialisé ici\n};\n\nstd::cout << Enemy::GetCount();   // sans aucun objet\n```\nAvant C++17, on déclare `static int Count;` dans la classe et on le **définit** une fois dans le `.cpp` : `int Enemy::Count = 0;`\nUne **méthode static** s'appelle avec `NomClasse::Methode()`, sans objet. Elle n'a donc **pas de `this`** et ne peut pas toucher aux membres non static.",
+        "keypoints": [
+          "`static` : **un seul exemplaire** partagé par tous les objets",
+          "Accès : `NomClasse::Membre`, sans objet",
+          "Méthode static : **pas de `this`**, pas d'accès aux membres normaux",
+          "`inline static int X = 0;` (C++17) ou définition dans le .cpp"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "enum et enum class",
+        "front": "Comment représenter l'état d'un ennemi (Patrouille, Poursuite, Attaque, Mort) proprement, plutôt qu'avec des 0, 1, 2, 3 ?",
+        "body": "Une **énumération** définit un type dont les valeurs possibles sont une liste de **noms constants**. Le code devient lisible : `Etat == EEnemyState::Attack` au lieu de `etat == 2`.\n```\nenum class EEnemyState : std::uint8_t   // 1 octet (#include <cstdint>)\n{\n    Patrol,\n    Chase,\n    Attack,\n    Dead\n};\n\nEEnemyState State = EEnemyState::Patrol;\n\nswitch (State)\n{\n    case EEnemyState::Patrol: Patrouiller(); break;\n    case EEnemyState::Chase:  Poursuivre();  break;\n    case EEnemyState::Attack: Frapper();     break;\n    case EEnemyState::Dead:   break;\n}\n```\n**enum class** (C++11, à préférer) : les noms sont **rangés dans le type** (`EEnemyState::Chase`) et il n'y a **pas de conversion automatique** en `int` : il faut écrire `static_cast<int>(State)`.\nL'ancien **enum** tout court met ses noms dans la portée englobante (deux enums ne peuvent pas avoir chacune un `Dead`) et se convertit tout seul en `int`, ce qui cache des erreurs.\nPar défaut, les valeurs valent 0, 1, 2… dans l'ordre. Le `: std::uint8_t` choisit le type entier qui les stocke.",
+        "keypoints": [
+          "Enum = liste de **valeurs nommées** : lisible et sûr",
+          "`enum class` : noms préfixés `EEtat::Valeur`, pas de conversion en int implicite",
+          "Conversion explicite : `static_cast<int>(Etat)`",
+          "Parfait avec `switch` : un `case` par valeur"
+        ],
+        "tier": 1
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Quelle est la différence entre une classe et un objet ?",
+        "choices": [
+          "La classe est le plan, l'objet un exemplaire construit d'après ce plan",
+          "Aucune, ce sont deux mots pour la même chose",
+          "Une classe ne contient que des fonctions, un objet ne contient que des données",
+          "L'objet est le plan, la classe un exemplaire construit d'après lui"
+        ],
+        "answer": 0,
+        "explain": "On écrit une classe une fois, puis on crée autant d'objets (instances) que nécessaire, chacun avec ses propres valeurs.",
+        "difficulty": "facile",
+        "topic": "classe"
+      },
+      {
+        "q": "Quelle est la seule différence entre struct et class en C++ ?",
+        "choices": [
+          "Une class ne peut pas contenir de variables",
+          "Une struct est toujours créée sur la pile",
+          "La visibilité par défaut (public ou private)",
+          "Une struct ne peut pas avoir de méthodes ni de constructeur"
+        ],
+        "answer": 2,
+        "explain": "Une struct peut avoir des méthodes, des constructeurs et de l'héritage, exactement comme une class. Seule la visibilité par défaut change.",
+        "difficulty": "facile",
+        "topic": "struct"
+      },
+      {
+        "q": "class Player { int Gold; }; Que se passe-t-il avec Player P; P.Gold = 10; écrit en dehors de la classe ?",
+        "choices": [
+          "Ça compile, mais Gold reste à 0",
+          "Erreur de compilation : Gold est privé",
+          "Ça marche, les membres sont publics par défaut",
+          "Erreur d'exécution au moment de l'affectation"
+        ],
+        "answer": 1,
+        "explain": "Dans une class, tout est private par défaut. Avec struct à la place de class, la ligne aurait compilé.",
+        "difficulty": "moyen",
+        "topic": "struct"
+      },
+      {
+        "q": "Quel est le principal intérêt de mettre une variable en private et de passer par un setter ?",
+        "choices": [
+          "La variable prend moins de place en mémoire",
+          "La variable devient totalement impossible à modifier de l'extérieur",
+          "Le programme tourne plus vite",
+          "Le setter peut imposer des règles (vie jamais négative)"
+        ],
+        "answer": 3,
+        "explain": "L'encapsulation protège les règles de l'objet : tout changement passe par une méthode qui peut vérifier la valeur. La variable reste modifiable, mais de façon contrôlée.",
+        "difficulty": "facile",
+        "topic": "encapsulation"
+      },
+      {
+        "q": "Quel est le type de retour d'un constructeur ?",
+        "choices": [
+          "int",
+          "Le type de la classe",
+          "void",
+          "Aucun, même pas void"
+        ],
+        "answer": 3,
+        "explain": "Un constructeur porte le nom de la classe et n'a aucun type de retour. Écrire void devant le transforme en méthode ordinaire, qui n'est jamais appelée à la création.",
+        "difficulty": "facile",
+        "topic": "constructeur"
+      },
+      {
+        "q": "Quand le constructeur d'un objet est-il appelé ?",
+        "choices": [
+          "Au moment où le programme se termine",
+          "Quand on appelle Init() sur l'objet",
+          "Automatiquement, à la création de l'objet",
+          "À la première lecture d'un de ses membres"
+        ],
+        "answer": 2,
+        "explain": "Le constructeur s'exécute tout seul à la création, que l'objet soit sur la pile ou créé avec new. C'est le destructeur qui s'exécute à la fin.",
+        "difficulty": "facile",
+        "topic": "constructeur"
+      },
+      {
+        "q": "Comment s'appelle le destructeur de la classe Weapon ?",
+        "choices": [
+          "~Weapon()",
+          "Weapon::Destroy()",
+          "!Weapon()",
+          "delete Weapon()"
+        ],
+        "answer": 0,
+        "explain": "Le destructeur porte le nom de la classe précédé d'un tilde, sans paramètre ni type de retour.",
+        "difficulty": "facile",
+        "topic": "destructeur"
+      },
+      {
+        "q": "Un objet Level est déclaré dans le bloc d'un if (sur la pile). Quand son destructeur est-il appelé ?",
+        "choices": [
+          "À l'accolade fermante du bloc",
+          "À la fin du programme seulement",
+          "Dès la ligne suivant sa création",
+          "Jamais, il faut appeler delete"
+        ],
+        "answer": 0,
+        "explain": "Un objet sur la pile est détruit à la fin de sa portée. delete ne concerne que les objets créés avec new sur le tas.",
+        "difficulty": "moyen",
+        "topic": "destructeur"
+      },
+      {
+        "q": "Dans Enemy() : Health(100), Speed(3.0f) {}, comment s'appelle la partie après les deux-points ?",
+        "choices": [
+          "L'héritage de l'ennemi",
+          "La liste des paramètres du constructeur",
+          "La liste d'initialisation",
+          "Le corps du constructeur"
+        ],
+        "answer": 2,
+        "explain": "La liste d'initialisation crée chaque membre directement avec sa valeur. Le deux-points de l'héritage, lui, s'écrit après le nom de la classe dans sa déclaration.",
+        "difficulty": "facile",
+        "topic": "constructeur"
+      },
+      {
+        "q": "Une classe Enemy n'a qu'un constructeur : Enemy(int Health). Que donne Enemy E; ?",
+        "choices": [
+          "E est créé avec Health à 0",
+          "Erreur : plus de constructeur par défaut",
+          "E est créé avec Health à 100",
+          "E est créé avec une vie indéterminée (non initialisée)"
+        ],
+        "answer": 1,
+        "explain": "Dès qu'on écrit un constructeur, le compilateur ne génère plus le constructeur sans paramètre. Il faut l'écrire soi-même, ou ajouter Enemy() = default;.",
+        "difficulty": "moyen",
+        "topic": "constructeur"
+      },
+      {
+        "q": "Pourquoi préférer la liste d'initialisation à des affectations dans le corps du constructeur ?",
+        "choices": [
+          "Les membres sont créés directement avec leur valeur",
+          "Le corps du constructeur ne peut pas modifier les membres",
+          "Elle rend les membres automatiquement const",
+          "Sinon les membres restent à zéro"
+        ],
+        "answer": 0,
+        "explain": "Dans le corps, les membres sont d'abord créés puis réaffectés. La liste d'initialisation évite ce double travail et c'est la seule façon d'initialiser un membre const ou une référence.",
+        "difficulty": "moyen",
+        "topic": "constructeur"
+      },
+      {
+        "q": "Que désigne this dans une méthode ?",
+        "choices": [
+          "Une copie de l'objet courant, créée à chaque appel",
+          "Un pointeur vers l'objet qui reçoit l'appel",
+          "Le premier paramètre de la méthode",
+          "La classe elle-même, sans objet"
+        ],
+        "answer": 1,
+        "explain": "this est un pointeur : on écrit this->Health. C'est l'objet qui reçoit l'appel, par exemple Gobelin dans Gobelin.TakeDamage(10).",
+        "difficulty": "moyen",
+        "topic": "this"
+      },
+      {
+        "q": "void SetHealth(int Health) { Health = Health; } : pourquoi le membre ne change-t-il pas ?",
+        "choices": [
+          "Health désigne le paramètre, pas le membre",
+          "Il faut un return à la fin du setter",
+          "Un setter ne peut pas modifier un membre",
+          "Il manque const après les parenthèses de la méthode"
+        ],
+        "answer": 0,
+        "explain": "Le paramètre cache le membre du même nom : la ligne recopie le paramètre dans lui-même. this->Health désigne explicitement le membre.",
+        "difficulty": "difficile",
+        "topic": "this"
+      },
+      {
+        "q": "Que promet le const dans int GetHealth() const ?",
+        "choices": [
+          "La méthode ne peut être appelée qu'une seule fois",
+          "La méthode s'exécute à la compilation",
+          "La méthode ne modifie aucun membre de l'objet",
+          "La valeur renvoyée ne changera jamais"
+        ],
+        "answer": 2,
+        "explain": "Un const placé après les parenthèses s'applique à l'objet : le compilateur refuse toute modification de membre dans la méthode.",
+        "difficulty": "moyen",
+        "topic": "const"
+      },
+      {
+        "q": "On reçoit const Player& P. Quel appel est refusé par le compilateur ?",
+        "choices": [
+          "Passer P à une fonction qui prend const Player&",
+          "Lire P dans un if pour le comparer",
+          "P.SetHealth(50), si SetHealth n'est pas une méthode const",
+          "P.GetHealth(), si GetHealth est déclarée comme méthode const"
+        ],
+        "answer": 2,
+        "explain": "Sur un objet const, on ne peut appeler que des méthodes const. Un setter modifie l'objet, il ne peut donc pas être const.",
+        "difficulty": "difficile",
+        "topic": "const"
+      },
+      {
+        "q": "Un membre déclaré static int Count dans la classe Enemy, c'est :",
+        "choices": [
+          "Un compteur dont la valeur ne change jamais",
+          "Un compteur visible seulement dans le constructeur",
+          "Un compteur différent dans chaque ennemi",
+          "Un seul compteur partagé par tous les ennemis"
+        ],
+        "answer": 3,
+        "explain": "Un membre static appartient à la classe et existe en un seul exemplaire. Pour une valeur qui ne change pas, on utiliserait const.",
+        "difficulty": "moyen",
+        "topic": "static"
+      },
+      {
+        "q": "Pourquoi une méthode static ne peut-elle pas lire le membre Health (non static) ?",
+        "choices": [
+          "Les méthodes static sont toujours const",
+          "Elle ne peut lire que des variables locales",
+          "Elle n'est liée à aucun objet : pas de this",
+          "Health devrait être public"
+        ],
+        "answer": 2,
+        "explain": "Une méthode static s'appelle avec Enemy::Methode(), sans objet. Il n'y a donc pas de Health à lire : lequel des ennemis ?",
+        "difficulty": "difficile",
+        "topic": "static"
+      },
+      {
+        "q": "Quel est l'intérêt d'une enum pour l'état d'un ennemi ?",
+        "choices": [
+          "Des noms lisibles au lieu de nombres magiques",
+          "Elle permet de stocker du texte libre",
+          "Elle change d'état toute seule avec le temps",
+          "Elle rend le programme plus rapide qu'un simple int"
+        ],
+        "answer": 0,
+        "explain": "Une enum donne un nom à chaque valeur possible : le code se lit, et le compilateur refuse une valeur qui n'existe pas.",
+        "difficulty": "facile",
+        "topic": "enum"
+      },
+      {
+        "q": "enum class EState { Idle, Run }; Quelle ligne compile ?",
+        "choices": [
+          "EState S = 1;",
+          "EState S = EState::Run;",
+          "int S = EState::Run;",
+          "EState S = Run;"
+        ],
+        "answer": 1,
+        "explain": "Avec enum class, les noms sont rangés dans le type (EState::Run) et il n'y a pas de conversion automatique depuis ou vers int.",
+        "difficulty": "moyen",
+        "topic": "enum"
+      },
+      {
+        "q": "Comment obtenir le nombre entier d'une valeur d'enum class ?",
+        "choices": [
+          "State.ToInt()",
+          "static_cast<int>(State)",
+          "EState::ToInt(State)",
+          "State + 0"
+        ],
+        "answer": 1,
+        "explain": "enum class ne se convertit pas toute seule en int, il faut le demander explicitement avec static_cast.",
+        "difficulty": "moyen",
+        "topic": "enum"
+      },
+      {
+        "q": "Pourquoi préfère-t-on enum class à l'ancien enum ?",
+        "choices": [
+          "Il est le seul utilisable dans un switch",
+          "Il prend toujours moins de mémoire",
+          "Ses noms restent dans le type et ne deviennent pas des int",
+          "Il peut contenir des valeurs décimales, pas seulement entières"
+        ],
+        "answer": 2,
+        "explain": "L'ancien enum place ses noms dans la portée voisine (conflits de noms) et se convertit implicitement en int. Les deux marchent dans un switch.",
+        "difficulty": "difficile",
+        "topic": "enum"
+      },
+      {
+        "q": "class A { int Y; int X; public: A() : X(5), Y(X) {} }; Que vaut Y ?",
+        "choices": [
+          "5, car X est initialisé en premier dans la liste",
+          "Indéterminée : Y est initialisé avant X",
+          "Une erreur de compilation",
+          "0, la valeur par défaut d'un int"
+        ],
+        "answer": 1,
+        "explain": "Les membres sont initialisés dans l'ordre de leur déclaration dans la classe (Y puis X), pas dans l'ordre de la liste. Y copie donc un X pas encore initialisé ; les compilateurs avertissent.",
+        "difficulty": "difficile",
+        "topic": "constructeur"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      }
+    ],
+    "links": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – classes",
+        "url": "https://en.cppreference.com/w/cpp/language/classes",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – constructeurs et liste d'initialisation",
+        "url": "https://en.cppreference.com/w/cpp/language/constructor",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – destructeurs",
+        "url": "https://en.cppreference.com/w/cpp/language/destructor",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – énumérations (enum, enum class)",
+        "url": "https://en.cppreference.com/w/cpp/language/enum",
+        "kind": "doc"
+      },
+      {
+        "label": "Programmation orientée objet",
+        "url": "https://fr.wikipedia.org/wiki/Programmation_orient%C3%A9e_objet",
+        "kind": "wiki"
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "heritage-polymorphisme",
+    "num": "06",
+    "special": false,
+    "title": "Héritage et polymorphisme : virtual, override, classes abstraites",
+    "summary": "Construire une famille de classes : une classe mère commune (un personnage) et des filles spécialisées (guerrier, archer), l'héritage public, protected, l'appel du constructeur parent, redéfinir une méthode avec virtual et override, appeler la version parent, manipuler des objets dérivés via un pointeur de base, le destructeur virtuel, les classes abstraites et les interfaces, dynamic_cast, l'idée de l'héritage multiple, et quand préférer la composition à l'héritage.",
+    "topics": [
+      "classe mère (de base) et classe fille (dérivée)",
+      "class Warrior : public Character",
+      "public, protected, private",
+      "appel du constructeur parent dans la liste d'initialisation",
+      "redéfinir une méthode : virtual et override",
+      "appeler la version parent : Character::Attack()",
+      "pointeur de base vers un objet dérivé (polymorphisme)",
+      "destructeur virtuel",
+      "classe abstraite : fonction virtuelle pure = 0",
+      "interface : que des fonctions virtuelles pures",
+      "dynamic_cast et nullptr",
+      "héritage multiple, composition contre héritage"
+    ],
+    "fiches": [
+      {
+        "title": "Hériter d'une classe",
+        "front": "Un guerrier et un archer ont tous deux une vie et un nom. Comment éviter d'écrire deux fois ce code ?",
+        "body": "On met ce qui est commun dans une **classe mère** (ou classe de base), et chaque **classe fille** (classe dérivée) en **hérite** : elle reçoit tous ses membres et méthodes, et ajoute les siens.\n```\nclass Character\n{\npublic:\n    void TakeDamage(int Amount) { Health -= Amount; }\nprotected:\n    int Health = 100;\n};\n\nclass Warrior : public Character   // Warrior EST UN Character\n{\npublic:\n    void ShieldBash() { /* ... */ }\n};\n\nWarrior W;\nW.TakeDamage(10);   // hérité de Character\nW.ShieldBash();     // propre au guerrier\n```\nL'héritage exprime une relation **« est un »** : un guerrier **est un** personnage. Si la phrase sonne faux (« une arme est un joueur »), ce n'est pas de l'héritage.\nOn écrit presque toujours `: public` : l'héritage public garde public ce qui était public. Sans le mot, une `class` hérite en **private** par défaut (une `struct` en public), ce qui cache tout : piège classique.",
+        "keypoints": [
+          "Mère = ce qui est commun, fille = mère + spécialisation",
+          "`class Fille : public Mere` (toujours préciser `public`)",
+          "Relation **« est un »** : un guerrier est un personnage",
+          "Sans `public`, une class hérite en **private** par défaut"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "public, protected, private",
+        "front": "La classe fille Warrior peut-elle lire un membre private de Character ? Et un membre protected ?",
+        "body": "Trois niveaux de visibilité :\n- `public` : accessible **par tout le monde**.\n- `protected` : accessible **dans la classe et ses filles**, pas de l'extérieur.\n- `private` : accessible **seulement dans la classe elle-même**, même pas dans les filles.\n```\nclass Character\n{\nprotected:\n    int Health = 100;   // les filles peuvent l'utiliser\nprivate:\n    int SecretId = 0;   // réservé à Character\n};\n\nclass Warrior : public Character\n{\n    void Heal() { Health += 10; }   // OK\n    void Bug()  { SecretId = 1; }   // erreur de compilation\n};\n```\nUn membre `private` de la mère **existe bien** dans l'objet fille (il occupe de la place), mais la fille ne peut pas y toucher directement : elle passe par les méthodes publiques ou protégées de la mère.\n`protected` est pratique pour une hiérarchie, mais à doser : chaque membre protected est un détail que toutes les filles peuvent casser.",
+        "keypoints": [
+          "`public` : tout le monde",
+          "`protected` : la classe **et ses filles**",
+          "`private` : la classe seule, **pas** les filles",
+          "Un membre private de la mère existe dans la fille, mais lui est inaccessible"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Construire une classe fille",
+        "front": "La mère Character a un constructeur Character(int Health). Comment le constructeur de Warrior lui passe-t-il la vie ? Dans quel ordre tout est-il construit ?",
+        "body": "Le constructeur de la fille appelle celui de la mère **dans sa liste d'initialisation**, en premier :\n```\nclass Character\n{\npublic:\n    Character(int InHealth) : Health(InHealth) {}\nprotected:\n    int Health;\n};\n\nclass Warrior : public Character\n{\npublic:\n    Warrior() : Character(150), Rage(0) {}\nprivate:\n    int Rage;\n};\n```\nSi la mère n'a **pas** de constructeur par défaut, cet appel est **obligatoire**, sinon erreur de compilation.\n**Ordre** : la **mère est construite d'abord**, puis les membres de la fille, puis le corps du constructeur de la fille. La destruction se fait dans l'**ordre inverse** : destructeur de la fille, puis celui de la mère.\nOn ne peut pas initialiser `Health` directement dans la liste de `Warrior` : c'est le travail du constructeur de `Character`.",
+        "keypoints": [
+          "`Fille() : Mere(args), Membre(x) {}`",
+          "Obligatoire si la mère n'a pas de constructeur par défaut",
+          "Construction : **mère d'abord**, puis fille",
+          "Destruction : fille d'abord, puis mère"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "virtual et override",
+        "front": "Chaque type d'ennemi attaque différemment. Comment une fille redéfinit-elle Attack() pour que la bonne version soit appelée ?",
+        "body": "Dans la mère, on marque la méthode `virtual` : elle **peut être redéfinie** par les filles. Dans la fille, on la réécrit avec **la même signature** et le mot `override`.\n```\nclass Enemy\n{\npublic:\n    virtual void Attack() { std::cout << \"Coup basique\\n\"; }\n    virtual ~Enemy() = default;\n};\n\nclass Archer : public Enemy\n{\npublic:\n    void Attack() override { std::cout << \"Flèche !\\n\"; }\n};\n```\n`override` n'est pas obligatoire, mais **toujours l'écrire** : le compilateur vérifie qu'une méthode virtuelle identique existe bien dans la mère. Une faute de frappe (`Atack`), un paramètre différent ou un `const` oublié deviennent une **erreur de compilation** au lieu d'une nouvelle méthode qui ne sera jamais appelée.\nPour **réutiliser** la version de la mère en plus de la sienne, on l'appelle avec son nom de classe : `Enemy::Attack();` (dans Unreal, on écrira `Super::Attack();`, un raccourci pour la même chose).",
+        "keypoints": [
+          "`virtual` dans la mère : la méthode **peut** être redéfinie",
+          "`override` dans la fille : le compilateur **vérifie** la signature",
+          "Une méthode virtuelle le reste dans toutes les filles",
+          "Appeler la version mère : `Mere::Methode();`"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Le polymorphisme",
+        "front": "Comment ranger des gobelins, des archers et des dragons dans une même liste et leur dire « attaquez » sans savoir qui est qui ?",
+        "body": "Un **pointeur (ou une référence) vers la mère** peut désigner **n'importe quel objet fille** : un archer **est un** ennemi.\n```\nEnemy* Liste[3] = { new Goblin(), new Archer(), new Dragon() };\nfor (Enemy* E : Liste)\n{\n    E->Attack();   // chacun attaque à sa façon\n}\n```\nGrâce à `virtual`, le programme regarde **pendant l'exécution** le vrai type de l'objet pointé et appelle **sa** version : c'est le **polymorphisme** (« plusieurs formes »).\n**Sans `virtual`**, c'est le type du **pointeur** qui décide, à la compilation : tous appelleraient `Enemy::Attack()`.\nCela ne marche **qu'à travers un pointeur ou une référence**. Copier un `Archer` dans une variable `Enemy` par valeur (`Enemy E = MonArcher;`) **découpe** l'objet (slicing) : il ne reste que la partie `Enemy`.\nIntérêt : ajouter un nouveau type d'ennemi ne demande **aucune modification** de la boucle.",
+        "keypoints": [
+          "Un `Mere*` peut pointer sur un objet `Fille`",
+          "Avec `virtual` : la version du **vrai type** est appelée (à l'exécution)",
+          "Sans `virtual` : c'est le type du **pointeur** qui décide",
+          "Par valeur, l'objet est **découpé** (slicing) : passer par pointeur ou référence"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Le destructeur virtuel",
+        "front": "Pourquoi une classe mère avec des méthodes virtuelles doit-elle avoir un destructeur virtuel ?",
+        "body": "```\nEnemy* E = new Dragon();\ndelete E;\n```\nSi `~Enemy()` **n'est pas** `virtual`, ce `delete` à travers un pointeur de mère est un **comportement indéfini** : en pratique, seul le destructeur d'`Enemy` est appelé, celui de `Dragon` est **sauté**. Tout ce que le dragon devait libérer (sa mémoire, ses effets) **fuit**.\nAvec `virtual ~Enemy() = default;` dans la mère, `delete` appelle bien `~Dragon()` **puis** `~Enemy()`.\nRègle simple : **dès qu'une classe a une méthode virtuelle** (elle est faite pour être utilisée via un pointeur de base), **son destructeur doit être virtuel**.\n`= default` demande au compilateur d'écrire le corps habituel : on ne veut rien de spécial, juste qu'il soit virtuel.",
+        "keypoints": [
+          "`delete` via un `Mere*` sans destructeur virtuel : **comportement indéfini**",
+          "En pratique le destructeur de la fille est sauté : fuite",
+          "`virtual ~Mere() = default;` règle le problème",
+          "Classe avec une méthode virtuelle → destructeur virtuel"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Classes abstraites et interfaces",
+        "front": "Un « Enemy » générique n'a pas de sens en jeu : seuls les gobelins, archers… existent. Comment obliger chaque fille à écrire son Attack() et interdire de créer un Enemy tout court ?",
+        "body": "Une **fonction virtuelle pure** se déclare avec `= 0` : elle n'a **pas de corps** dans la mère.\n```\nclass Enemy\n{\npublic:\n    virtual void Attack() = 0;   // virtuelle pure\n    virtual ~Enemy() = default;\n};\n```\nUne classe qui a au moins une fonction virtuelle pure est **abstraite** : `Enemy E;` ou `new Enemy()` est **refusé** par le compilateur. On peut quand même utiliser des `Enemy*` et `Enemy&`.\nUne fille qui ne redéfinit pas **toutes** les fonctions pures est **abstraite** elle aussi. Une fois tout redéfini, elle devient **concrète** et instanciable.\nUne **interface** est une classe abstraite qui ne contient **que** des fonctions virtuelles pures (et un destructeur virtuel) : c'est un **contrat** (« peut subir des dégâts », « peut être ramassé »), sans données. N'importe quelle classe peut le signer, quelle que soit sa mère :\n```\nclass IDamageable\n{\npublic:\n    virtual void ApplyDamage(float Amount) = 0;\n    virtual ~IDamageable() = default;\n};\nclass Crate : public Prop, public IDamageable { /* ... */ };\n```\nL'appelant teste une **capacité**, pas un type précis.",
+        "keypoints": [
+          "`virtual void F() = 0;` : fonction **virtuelle pure**, sans corps",
+          "Classe **abstraite** : impossible à instancier, utilisable via pointeur",
+          "La fille doit tout redéfinir pour devenir **concrète**",
+          "Interface = que des fonctions pures : un **contrat** que toute classe peut signer"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "dynamic_cast",
+        "front": "On a un Enemy* et on veut savoir si c'est un Dragon pour appeler BreatheFire(). Comment faire sans risque ?",
+        "body": "`dynamic_cast` vérifie **pendant l'exécution** le vrai type de l'objet :\n```\nEnemy* E = GetTarget();\nif (Dragon* D = dynamic_cast<Dragon*>(E))\n{\n    D->BreatheFire();   // c'est bien un dragon (ou une fille de Dragon)\n}\n```\nSi l'objet n'est **pas** un `Dragon`, le résultat est **`nullptr`** : il faut **toujours tester** le pointeur obtenu.\nIl ne fonctionne que sur une classe **polymorphe** (qui a au moins une méthode virtuelle). Sur une référence, un échec lance une exception `std::bad_cast` au lieu de renvoyer nullptr.\n`static_cast<Dragon*>(E)` ne vérifie **rien** : si ce n'est pas un dragon, on obtient un pointeur faux et un comportement indéfini.\nBon réflexe : si on multiplie les `dynamic_cast`, c'est souvent qu'une méthode **virtuelle** (ou une interface) serait plus propre.",
+        "keypoints": [
+          "`dynamic_cast<Fille*>(ptr)` : vérifié à l'exécution",
+          "Échec → **`nullptr`** : toujours tester le résultat",
+          "Exige une classe avec au moins une méthode **virtuelle**",
+          "`static_cast` ne vérifie rien : dangereux si on se trompe"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "Héritage multiple, composition ou héritage ?",
+        "front": "Une classe peut-elle avoir deux mères ? Et faut-il tout faire par héritage ?",
+        "body": "**Héritage multiple** : le C++ autorise plusieurs mères, `class Crate : public Prop, public IDamageable`. C'est surtout utilisé pour **une mère + des interfaces**. Hériter de deux classes pleines de données pose des problèmes (noms en double, et le **problème du diamant** : deux mères qui ont la même grand-mère, ce qui la duplique ; le C++ le règle avec l'héritage `virtual`, à éviter quand on débute).\n**Composition** : au lieu d'**être** quelque chose, l'objet **possède** des morceaux. Relation **« a un »** :\n```\nclass Player\n{\n    HealthComponent Health;   // le joueur A UNE vie\n    Inventory Bag;            // le joueur A UN inventaire\n};\n```\nL'héritage profond (Personnage → Humain → Soldat → SoldatVolant → …) devient vite rigide : un « soldat volant qui nage » ne rentre dans aucune case. Avec la composition, on **assemble** des briques réutilisables (vie, inventaire, déplacement) sur n'importe quel objet.\nConseil classique : **préférer la composition**, garder l'héritage pour un vrai « est un » et pour le polymorphisme. Les moteurs de jeu font exactement ça avec leurs **composants**.",
+        "keypoints": [
+          "Plusieurs mères possibles, surtout **mère + interfaces**",
+          "Problème du **diamant** : grand-mère en double",
+          "Héritage = « **est un** », composition = « **a un** »",
+          "Préférer la composition : briques réutilisables, hiérarchie plate"
+        ],
+        "tier": 3
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Quelle syntaxe fait hériter Archer de Character ?",
+        "choices": [
+          "class Archer extends Character",
+          "class Archer : public Character",
+          "class Archer -> public Character",
+          "class Archer(Character)"
+        ],
+        "answer": 1,
+        "explain": "En C++, l'héritage s'écrit avec deux-points après le nom de la classe. extends vient de Java, et les parenthèses de Python.",
+        "difficulty": "facile",
+        "topic": "héritage"
+      },
+      {
+        "q": "Quelle relation l'héritage public doit-il exprimer ?",
+        "choices": [
+          "« Contient » : un niveau contient des ennemis",
+          "« Utilise » : un joueur utilise une porte",
+          "« A un » : un joueur a une arme",
+          "« Est un » : un archer est un personnage"
+        ],
+        "answer": 3,
+        "explain": "L'héritage modélise « est un ». « A un » ou « contient », c'est de la composition : un membre dans la classe.",
+        "difficulty": "facile",
+        "topic": "héritage"
+      },
+      {
+        "q": "Un membre protected de Character est accessible :",
+        "choices": [
+          "Dans Character et dans ses classes filles",
+          "Seulement dans Character elle-même",
+          "Seulement dans les classes filles",
+          "Partout, exactement comme un membre public"
+        ],
+        "answer": 0,
+        "explain": "protected ouvre l'accès aux filles mais le ferme à l'extérieur. private le réserverait à Character seule.",
+        "difficulty": "facile",
+        "topic": "protected"
+      },
+      {
+        "q": "Warrior hérite publiquement de Character, qui a un membre private int Secret. Dans une méthode de Warrior, Secret = 1; donne :",
+        "choices": [
+          "Ça crée un nouveau membre Secret propre à Warrior",
+          "Erreur de compilation : Secret est inaccessible",
+          "Ça compile mais n'a aucun effet",
+          "Ça marche, la fille hérite de tout"
+        ],
+        "answer": 1,
+        "explain": "Le membre existe bien dans l'objet Warrior, mais private le réserve à Character. Il faudrait le passer en protected ou passer par une méthode.",
+        "difficulty": "moyen",
+        "topic": "protected"
+      },
+      {
+        "q": "class Archer : Character { }; (sans le mot public). Que se passe-t-il ?",
+        "choices": [
+          "L'héritage est private : l'interface publique est cachée",
+          "C'est identique à : public Character",
+          "Erreur de compilation : le mot public est toujours obligatoire",
+          "Archer n'hérite que des membres protected"
+        ],
+        "answer": 0,
+        "explain": "Pour une class, l'héritage est private par défaut (public pour une struct). Archer.TakeDamage() ne compilerait plus depuis l'extérieur.",
+        "difficulty": "difficile",
+        "topic": "héritage"
+      },
+      {
+        "q": "Dans quel ordre sont appelés les constructeurs quand on crée un Warrior (fille de Character) ?",
+        "choices": [
+          "Seulement celui de Warrior",
+          "Character d'abord, puis Warrior",
+          "Warrior d'abord, puis Character",
+          "Dans l'ordre choisi par le compilateur"
+        ],
+        "answer": 1,
+        "explain": "La partie mère doit exister avant la partie fille, qui s'appuie dessus. Les destructeurs s'enchaînent dans l'ordre inverse.",
+        "difficulty": "moyen",
+        "topic": "constructeur"
+      },
+      {
+        "q": "Character n'a qu'un constructeur Character(int Health). Comment Warrior doit-il l'appeler ?",
+        "choices": [
+          "Warrior() { Character(150); }",
+          "Warrior() { super(150); }",
+          "Warrior() : Health(150) {}",
+          "Warrior() : Character(150) {}"
+        ],
+        "answer": 3,
+        "explain": "L'appel au constructeur mère se fait dans la liste d'initialisation. Dans le corps, Character(150) créerait juste un objet temporaire, et Health(150) est interdit car c'est la mère qui initialise Health.",
+        "difficulty": "moyen",
+        "topic": "constructeur"
+      },
+      {
+        "q": "À quoi sert le mot-clé virtual devant une méthode de la classe mère ?",
+        "choices": [
+          "À rendre la méthode invisible hors de la classe",
+          "À exécuter la méthode à la compilation",
+          "À la rendre redéfinissable, selon le vrai type de l'objet",
+          "À empêcher les filles de modifier ou de redéfinir la méthode"
+        ],
+        "answer": 2,
+        "explain": "virtual active la liaison dynamique : à travers un pointeur de mère, c'est la version du vrai type de l'objet qui est appelée. Pour interdire la redéfinition, on utiliserait final.",
+        "difficulty": "facile",
+        "topic": "virtual"
+      },
+      {
+        "q": "Quel est le rôle principal du mot-clé override ?",
+        "choices": [
+          "Il est obligatoire pour que la redéfinition fonctionne vraiment",
+          "Il appelle automatiquement la version de la mère",
+          "Il rend la méthode virtuelle dans la mère",
+          "Vérifier qu'elle redéfinit bien une virtuelle de la mère"
+        ],
+        "answer": 3,
+        "explain": "override n'est pas obligatoire, mais avec lui une faute de nom ou de paramètre devient une erreur de compilation au lieu d'une méthode qui n'est jamais appelée.",
+        "difficulty": "facile",
+        "topic": "override"
+      },
+      {
+        "q": "Mère : virtual void Attack() const; Fille : void Attack() override; Que se passe-t-il ?",
+        "choices": [
+          "Ça marche, const est ignoré",
+          "Erreur de compilation : signature différente",
+          "Ça compile, mais Attack de la fille n'est jamais appelé",
+          "La fille redéfinit Attack sans problème"
+        ],
+        "answer": 1,
+        "explain": "Le const fait partie de la signature. Grâce à override, le compilateur signale l'erreur ; sans override, on aurait silencieusement une nouvelle méthode, jamais appelée via un pointeur de mère.",
+        "difficulty": "difficile",
+        "topic": "override"
+      },
+      {
+        "q": "Dans Archer::Attack(), comment appeler aussi la version de la classe mère Enemy ?",
+        "choices": [
+          "parent.Attack();",
+          "Enemy::Attack();",
+          "base->Attack();",
+          "this->Attack();"
+        ],
+        "answer": 1,
+        "explain": "On préfixe par le nom de la classe mère. this->Attack() rappellerait la version de l'archer, donc une récursion infinie.",
+        "difficulty": "moyen",
+        "topic": "virtual"
+      },
+      {
+        "q": "Enemy* E = new Archer(); E->Attack(); Attack est virtual et redéfinie dans Archer. Quelle version est appelée ?",
+        "choices": [
+          "Aucune, erreur de compilation",
+          "Les deux, Enemy puis Archer",
+          "Celle d'Enemy",
+          "Celle d'Archer"
+        ],
+        "answer": 3,
+        "explain": "Avec virtual, c'est le vrai type de l'objet pointé qui compte : un Archer. C'est le polymorphisme.",
+        "difficulty": "moyen",
+        "topic": "polymorphisme"
+      },
+      {
+        "q": "Même code, mais Attack n'est PAS virtual dans Enemy. Quelle version est appelée par E->Attack() ?",
+        "choices": [
+          "Celle d'Enemy, le type du pointeur",
+          "Les deux, Enemy puis Archer",
+          "Celle d'Archer, le type de l'objet",
+          "Une erreur d'exécution"
+        ],
+        "answer": 0,
+        "explain": "Sans virtual, l'appel est choisi à la compilation d'après le type du pointeur (Enemy*). La version de l'archer est ignorée.",
+        "difficulty": "moyen",
+        "topic": "polymorphisme"
+      },
+      {
+        "q": "Archer A; Enemy E = A; E.Attack(); (Attack virtuelle). Quelle version est appelée ?",
+        "choices": [
+          "Celle d'Archer, grâce au mot-clé virtual",
+          "Erreur de compilation",
+          "Celle d'Archer, puis celle d'Enemy",
+          "Celle d'Enemy : l'objet a été découpé"
+        ],
+        "answer": 3,
+        "explain": "E est un vrai Enemy : seule la partie Enemy de l'archer a été copiée (slicing). Le polymorphisme ne fonctionne qu'à travers un pointeur ou une référence.",
+        "difficulty": "difficile",
+        "topic": "polymorphisme"
+      },
+      {
+        "q": "Pourquoi faut-il un destructeur virtuel dans une classe mère polymorphe ?",
+        "choices": [
+          "Sinon la classe ne peut pas avoir de constructeur",
+          "Sinon les filles ne peuvent pas avoir de destructeur",
+          "Sinon delete via un pointeur de mère peut sauter ~Fille()",
+          "Sinon l'objet n'est jamais détruit à la fin de son bloc { }"
+        ],
+        "answer": 2,
+        "explain": "delete sur un Enemy* qui pointe un Dragon, sans destructeur virtuel, est un comportement indéfini : en pratique ~Dragon() n'est pas appelé et ses ressources fuient.",
+        "difficulty": "moyen",
+        "topic": "destructeur"
+      },
+      {
+        "q": "Que signifie virtual void Attack() = 0; ?",
+        "choices": [
+          "Attack renvoie 0 par défaut si on ne la redéfinit pas",
+          "Attack est virtuelle pure, sans corps ici",
+          "Attack est appelée au démarrage",
+          "Attack est désactivée"
+        ],
+        "answer": 1,
+        "explain": "Le = 0 déclare une fonction virtuelle pure, sans corps dans la mère. La classe devient abstraite.",
+        "difficulty": "facile",
+        "topic": "abstraite"
+      },
+      {
+        "q": "Enemy a une fonction virtuelle pure. Quelle ligne est refusée ?",
+        "choices": [
+          "void Hit(Enemy& E);",
+          "Enemy* E = nullptr;",
+          "Enemy E;",
+          "Enemy* E = new Goblin();"
+        ],
+        "answer": 2,
+        "explain": "Une classe abstraite ne peut pas être instanciée, mais on peut parfaitement manipuler des pointeurs et des références vers elle (si Goblin redéfinit tout).",
+        "difficulty": "moyen",
+        "topic": "abstraite"
+      },
+      {
+        "q": "Qu'est-ce qu'une interface en C++ ?",
+        "choices": [
+          "Un mot-clé interface du langage, comme en Java ou en C#",
+          "Une classe aux méthodes toutes virtuelles pures",
+          "Une classe sans aucune méthode",
+          "Un fichier .h sans fichier .cpp"
+        ],
+        "answer": 1,
+        "explain": "Le C++ n'a pas de mot-clé interface : c'est une convention. Une classe sans données, faite de fonctions virtuelles pures, sert de contrat.",
+        "difficulty": "moyen",
+        "topic": "interface"
+      },
+      {
+        "q": "Que renvoie dynamic_cast<Dragon*>(E) si E pointe sur un Goblin ?",
+        "choices": [
+          "nullptr",
+          "Le même pointeur, converti",
+          "Une erreur de compilation",
+          "Un pointeur vers un Dragon vide"
+        ],
+        "answer": 0,
+        "explain": "dynamic_cast vérifie le vrai type à l'exécution et renvoie nullptr en cas d'échec. Il faut toujours tester le résultat.",
+        "difficulty": "facile",
+        "topic": "dynamic_cast"
+      },
+      {
+        "q": "Quelle différence entre dynamic_cast et static_cast pour descendre de Enemy* vers Dragon* ?",
+        "choices": [
+          "dynamic_cast vérifie à l'exécution, static_cast non",
+          "Aucune, ce sont deux syntaxes du même cast",
+          "dynamic_cast se fait à la compilation",
+          "static_cast vérifie le type, dynamic_cast ne vérifie rien"
+        ],
+        "answer": 0,
+        "explain": "static_cast fait confiance au programmeur : si l'objet n'est pas un Dragon, on obtient un pointeur faux. dynamic_cast regarde l'objet et renvoie nullptr s'il se trompe.",
+        "difficulty": "difficile",
+        "topic": "dynamic_cast"
+      },
+      {
+        "q": "Un joueur possède un inventaire. Quelle conception est la plus juste ?",
+        "choices": [
+          "Un membre Inventory dans Player (composition)",
+          "Player hérite d'Inventory",
+          "Une variable globale Inventory partagée par tous",
+          "Inventory hérite de Player"
+        ],
+        "answer": 0,
+        "explain": "Un joueur n'est pas un inventaire, il en a un : c'est de la composition. Hériter d'Inventory donnerait au joueur des méthodes qui n'ont pas de sens pour lui.",
+        "difficulty": "facile",
+        "topic": "composition"
+      },
+      {
+        "q": "Qu'appelle-t-on le « problème du diamant » ?",
+        "choices": [
+          "Une fille qui redéfinit toutes les méthodes de sa mère",
+          "Une grand-mère présente en double via deux mères",
+          "Un destructeur appelé deux fois de suite",
+          "Une classe qui hérite d'elle-même"
+        ],
+        "answer": 1,
+        "explain": "Avec l'héritage multiple, B et C héritent de A, puis D de B et C : D contient deux A. Le C++ le règle avec l'héritage virtuel, mais on l'évite souvent en n'héritant que d'interfaces.",
+        "difficulty": "difficile",
+        "topic": "héritage multiple"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      }
+    ],
+    "links": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – classes dérivées (héritage)",
+        "url": "https://en.cppreference.com/w/cpp/language/derived_class",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – fonctions virtuelles",
+        "url": "https://en.cppreference.com/w/cpp/language/virtual",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – override",
+        "url": "https://en.cppreference.com/w/cpp/language/override",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – classes abstraites",
+        "url": "https://en.cppreference.com/w/cpp/language/abstract_class",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – dynamic_cast",
+        "url": "https://en.cppreference.com/w/cpp/language/dynamic_cast",
+        "kind": "doc"
+      },
+      {
+        "label": "Héritage (informatique)",
+        "url": "https://fr.wikipedia.org/wiki/H%C3%A9ritage_(informatique)",
+        "kind": "wiki"
+      },
+      {
+        "label": "Polymorphisme (informatique)",
+        "url": "https://fr.wikipedia.org/wiki/Polymorphisme_(informatique)",
+        "kind": "wiki"
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "organiser-compiler",
+    "num": "07",
+    "special": false,
+    "title": "Organiser et compiler : .h, .cpp, linker, conteneurs std",
+    "summary": "Découper un programme en fichiers : déclarations dans les .h, définitions dans les .cpp, #include et le préprocesseur (#define, macros), #pragma once et les include guards, l'unité de traduction et les étapes de compilation, les erreurs du linker, les déclarations anticipées pour compiler plus vite et casser les inclusions circulaires, les en-têtes précompilés, les namespaces, puis les conteneurs de la bibliothèque standard (std::array, std::vector, std::map, std::set), l'idée des templates et quelques bonnes pratiques.",
+    "topics": [
+      ".h = déclarations, .cpp = définitions",
+      "void Enemy::Attack() { … } dans le .cpp",
+      "#include \"MonFichier.h\" et #include <vector>",
+      "préprocesseur : #define, macros et leurs pièges",
+      "#pragma once et include guards",
+      "unité de traduction, étapes de compilation",
+      "linker : « unresolved external symbol », définitions multiples",
+      "déclarations anticipées : class Weapon;",
+      "en-têtes précompilés (PCH)",
+      "namespaces, using namespace",
+      "std::array, std::vector, std::map, std::set",
+      "templates : std::vector<int>, bonnes pratiques"
+    ],
+    "fiches": [
+      {
+        "title": "Le .h et le .cpp",
+        "front": "Comment répartir la classe Enemy entre Enemy.h et Enemy.cpp ? Qu'est-ce qui va où ?",
+        "body": "Le fichier d'en-tête **`.h`** contient les **déclarations** : ce qui existe (la classe, ses membres, la signature de ses méthodes). Le fichier **`.cpp`** contient les **définitions** : le corps des méthodes.\n```\n// Enemy.h\n#pragma once\nclass Enemy\n{\npublic:\n    Enemy();\n    void Attack();\nprivate:\n    int Health;\n};\n```\n```\n// Enemy.cpp\n#include \"Enemy.h\"\n#include <iostream>\n\nEnemy::Enemy() : Health(100) {}\n\nvoid Enemy::Attack()\n{\n    std::cout << \"Attaque !\\n\";\n}\n```\nDans le `.cpp`, chaque méthode est préfixée par **`Enemy::`** (l'opérateur de **résolution de portée**) : sans lui, `void Attack()` serait une fonction libre sans rapport avec la classe.\nLes autres fichiers qui veulent utiliser `Enemy` font juste `#include \"Enemy.h\"` : ils connaissent la classe **sans** recompiler son code à chaque fois.",
+        "keypoints": [
+          "`.h` : **déclarations** (ce qui existe)",
+          "`.cpp` : **définitions** (le code des méthodes)",
+          "Dans le .cpp : `void Enemy::Attack() { … }`",
+          "Les autres fichiers incluent seulement le `.h`"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "#include et le préprocesseur",
+        "front": "Que fait réellement #include ? Qu'est-ce qu'une macro #define et quel est son piège ?",
+        "body": "Avant la compilation, le **préprocesseur** traite les lignes qui commencent par `#`. C'est du **simple traitement de texte** : il ne connaît pas le C++.\n`#include \"Enemy.h\"` **copie-colle** le contenu du fichier à cet endroit. Guillemets `\" \"` pour ses propres fichiers (cherchés d'abord à côté), chevrons `< >` pour la bibliothèque standard ou les bibliothèques installées.\n`#define` crée une **macro** : un remplacement de texte.\n```\n#define MAX_ENEMIES 50\n#define CARRE(x) x * x\n\nint a = CARRE(1 + 2);   // devient 1 + 2 * 1 + 2 = 5, pas 9 !\n```\nLes macros ignorent les types et les priorités : préférer `constexpr int MaxEnemies = 50;` (une vraie constante, connue à la compilation) et de vraies fonctions. Elles restent utiles pour la compilation conditionnelle (`#ifdef DEBUG`) et les moteurs en font grand usage.\nLe compilateur ne voit **jamais** le fichier original, seulement le résultat après le préprocesseur.",
+        "keypoints": [
+          "Le préprocesseur traite les `#` **avant** la compilation (texte pur)",
+          "`#include` = **copier-coller** du fichier",
+          "`\"MonFichier.h\"` pour les siens, `<vector>` pour les bibliothèques",
+          "Macro = remplacement de texte : parenthéser, ou préférer `constexpr`"
+        ],
+        "tier": 2
+      },
+      {
+        "title": "#pragma once et include guards",
+        "front": "Enemy.h est inclus à la fois par Player.h et par Game.cpp, qui inclut aussi Player.h. Quel problème cela pose-t-il et comment l'éviter ?",
+        "body": "Sans protection, `Game.cpp` reçoit le contenu d'`Enemy.h` **deux fois** : la classe `Enemy` est définie deux fois dans le même fichier → **erreur de compilation** (« redéfinition de la classe »).\nSolution 1, `#pragma once` en première ligne du `.h` : le fichier n'est inclus **qu'une fois** par unité de traduction. Non standard officiellement, mais reconnu par tous les compilateurs courants.\nSolution 2, les **include guards** (100 % standard) :\n```\n#ifndef ENEMY_H\n#define ENEMY_H\n\nclass Enemy { /* ... */ };\n\n#endif\n```\nLa première fois, `ENEMY_H` n'est pas défini : on le définit et on garde le contenu. La deuxième fois, il l'est : tout est sauté.\nRéflexe : **chaque `.h` commence par une protection**. Les `.cpp`, eux, ne sont jamais inclus.",
+        "keypoints": [
+          "Un même `.h` inclus deux fois → **redéfinition**",
+          "`#pragma once` en tête de chaque `.h`",
+          "Ou `#ifndef X` / `#define X` / `#endif` (include guards)",
+          "On n'inclut jamais un `.cpp`"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Unité de traduction et étapes de compilation",
+        "front": "Que fait le compilateur exactement, fichier par fichier ? Qu'est-ce qu'une unité de traduction ?",
+        "body": "Le C++ ne compile **pas tout le projet d'un coup** : il compile **chaque `.cpp` séparément**.\nUne **unité de traduction** = un `.cpp` **plus** tout ce que ses `#include` y ont collé (récursivement).\nPour chacune :\n1. **Préprocesseur** : `#include`, `#define`, `#ifdef` sont développés.\n2. **Compilation** : le code est lu, découpé en mots (tokens), analysé (arbre syntaxique), les types sont vérifiés, puis le code machine est produit.\n3. Résultat : un **fichier objet** (`.obj` sous Windows, `.o` ailleurs).\nEnfin, le **linker** (éditeur de liens) assemble **tous** les fichiers objets (et les bibliothèques) en un exécutable ou une DLL.\nConséquence : un `.cpp` ne voit **que** ce qu'il inclut. Et modifier un `.h` inclus partout oblige à recompiler **tous** les `.cpp` qui l'incluent : c'est pour ça que les gros projets surveillent leurs `#include`.",
+        "keypoints": [
+          "Chaque `.cpp` est compilé **séparément**",
+          "Unité de traduction = un `.cpp` + tous ses `#include`",
+          "Préprocesseur → compilation → fichier objet, puis **linker** → exécutable",
+          "Modifier un `.h` → recompiler tous les `.cpp` qui l'incluent"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Les erreurs du linker",
+        "front": "Le code compile, mais la construction échoue avec « unresolved external symbol » (ou « undefined reference »). Que s'est-il passé ?",
+        "body": "Ce n'est **pas** une erreur du compilateur mais du **linker**. Chaque `.cpp` a compilé en faisant confiance aux déclarations des `.h`. Au moment d'assembler, le linker **cherche la définition** d'une fonction qu'on a appelée… et ne la trouve **nulle part**.\nCauses classiques :\n- méthode **déclarée** dans le `.h` mais **jamais définie** dans le `.cpp` ;\n- oubli du préfixe : `void Attack() { }` au lieu de `void Enemy::Attack() { }` (on a défini une autre fonction) ;\n- signature différente entre le `.h` et le `.cpp` ;\n- le `.cpp` ne fait pas partie du projet, ou une **bibliothèque** n'est pas liée.\nL'erreur inverse, « **symbole défini plusieurs fois** » (multiple definition), arrive quand une fonction est **définie** (avec son corps) dans un `.h` inclus par plusieurs `.cpp` : chaque fichier objet en a une copie. Solutions : mettre le corps dans le `.cpp`, ou marquer la fonction `inline`. (Les méthodes écrites **dans** la classe sont implicitement `inline`.)",
+        "keypoints": [
+          "Erreur de **link** : déclaration trouvée, **définition introuvable**",
+          "Causes : corps jamais écrit, `Classe::` oublié, signature différente, lib non liée",
+          "« Défini plusieurs fois » : un corps de fonction dans un `.h` inclus partout",
+          "Corps dans le `.cpp`, ou `inline`"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Les déclarations anticipées",
+        "front": "Player.h a un membre Weapon* CurrentWeapon. Faut-il inclure Weapon.h dans Player.h ? Que faire si Weapon.h inclut aussi Player.h ?",
+        "body": "Une **déclaration anticipée** (forward declaration) annonce simplement qu'un type **existe**, sans le décrire : `class Weapon;`\n```\n// Player.h\n#pragma once\nclass Weapon;              // suffit pour un pointeur ou une référence\n\nclass Player\n{\n    Weapon* CurrentWeapon = nullptr;\n    void Equip(Weapon& W);\n};\n```\n```\n// Player.cpp\n#include \"Player.h\"\n#include \"Weapon.h\"       // ici on a besoin du type complet\nvoid Player::Equip(Weapon& W) { CurrentWeapon = &W; W.Draw(); }\n```\nPour un **pointeur** ou une **référence**, le compilateur n'a pas besoin de connaître la taille ni le contenu : la déclaration suffit. Il faut le type **complet** (donc l'`#include`) pour : un membre **par valeur** (`Weapon W;`), appeler une méthode, hériter de la classe, faire `new Weapon` ou `sizeof`.\nPourquoi ? 1) **Temps de compilation** : moins d'inclusions en cascade, moins de fichiers à recompiler quand `Weapon.h` change. 2) **Inclusions circulaires** : si `Player.h` inclut `Weapon.h` qui inclut `Player.h`, une des deux classes est forcément lue avant l'autre et la compilation échoue. Les déclarations anticipées cassent la boucle.",
+        "keypoints": [
+          "`class Weapon;` : « ce type existe », sans détails",
+          "Suffit pour un **pointeur** ou une **référence** dans un `.h`",
+          "Type complet (`#include`) pour un membre par valeur, un appel de méthode, l'héritage",
+          "Gains : compilation plus rapide, **inclusions circulaires** évitées"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "En-têtes précompilés et namespaces",
+        "front": "Pourquoi certains projets compilent-ils un « pch.h » à part ? À quoi servent les namespaces ?",
+        "body": "**En-têtes précompilés (PCH)** : de gros en-têtes (`<iostream>`, `<vector>`, ou ceux d'un moteur entier) représentent des dizaines de milliers de lignes, relues et analysées par **chaque** `.cpp`. Un PCH regroupe ces en-têtes stables et les compile **une seule fois** sous une forme binaire que le compilateur recharge directement. Gain de temps énorme sur un gros projet ; en contrepartie, on n'y met que des en-têtes qui **changent rarement** (sinon tout se recompile).\n**Namespaces** : ils rangent des noms dans une « boîte » pour éviter les collisions entre bibliothèques.\n```\nnamespace Audio { void Play(); }\nnamespace Anim  { void Play(); }\n\nAudio::Play();   // pas d'ambiguïté\n```\n`std` est le namespace de la bibliothèque standard. `using namespace std;` évite d'écrire `std::`, mais réimporte des centaines de noms : à éviter **dans un `.h`** (il s'imposerait à tous ceux qui l'incluent). Plus ciblé : `using std::vector;`.",
+        "keypoints": [
+          "PCH : en-têtes lourds et stables compilés **une fois**",
+          "N'y mettre que ce qui change rarement",
+          "`namespace X { … }` puis `X::Nom` : évite les collisions",
+          "Jamais de `using namespace` dans un `.h`"
+        ],
+        "tier": 3
+      },
+      {
+        "title": "Les conteneurs de la bibliothèque standard",
+        "front": "Tableau de taille fixe, liste qui grandit, dictionnaire nom → score, ensemble sans doublon : quel conteneur std pour chaque cas ?",
+        "body": "- **`std::array<int, 5>`** (`<array>`) : taille **fixe**, comme `int[5]`, mais avec `.size()` et la copie qui marche.\n- **`std::vector<int>`** (`<vector>`) : tableau **dynamique**, le plus utilisé.\n```\nstd::vector<int> Scores;\nScores.push_back(120);      // ajoute à la fin\nScores.push_back(80);\nScores.size();              // 2\nScores[0];                  // 120 (sans vérification)\nScores.at(5);               // vérifie : lance une exception\nScores.clear();             // vide tout, size() == 0\nfor (int S : Scores) { }    // parcours\n```\n- **`std::map<std::string, int>`** (`<map>`) : associe une **clé** à une **valeur**, trié par clé. `Inventory[\"Potion\"] = 3;` Attention : **lire** `Inventory[\"Clé\"]` avec une clé absente la **crée** (valeur 0). Pour juste tester : `Inventory.count(\"Clé\")` ou `find`.\n- **`std::set<std::string>`** (`<set>`) : des valeurs **uniques**, triées. `Unlocked.insert(\"Niveau2\");` deux fois → un seul exemplaire.\nDans Unreal, on utilisera leurs équivalents maison : `TArray`, `TMap`, `TSet`.",
+        "keypoints": [
+          "`std::array` : taille fixe ; `std::vector` : taille variable",
+          "`push_back`, `size`, `clear`, `[i]` (non vérifié) ou `.at(i)` (vérifié)",
+          "`std::map` : clé → valeur ; `m[clé]` **crée** la clé si absente",
+          "`std::set` : valeurs **uniques** et triées"
+        ],
+        "tier": 1
+      },
+      {
+        "title": "Templates et bonnes pratiques",
+        "front": "Que veut dire le <int> de std::vector<int> ? Et quelles habitudes garder pour un code lisible ?",
+        "body": "Un **template** (modèle) est du code écrit **une fois pour n'importe quel type**. `std::vector` n'est pas un type complet : c'est un modèle, et `std::vector<int>`, `std::vector<Enemy*>` sont des **types générés** par le compilateur pour chaque type entre chevrons.\n```\ntemplate <typename T>\nT Max(T A, T B) { return A > B ? A : B; }\n\nMax(3, 7);         // le compilateur génère Max<int>\nMax(2.5f, 1.0f);   // et Max<float>\n```\nComme le compilateur doit voir le code complet pour générer chaque version, un template est en général écrit **entièrement dans le `.h`**.\n**Bonnes pratiques** :\n- des **fonctions courtes** qui font **une seule chose** ;\n- des **noms clairs** : `RemainingAmmo` plutôt que `ra` ou `x2` ;\n- **pas de copier-coller** : du code dupliqué devient une fonction (ou une classe mère) ;\n- `const` partout où c'est possible, variables initialisées ;\n- lire les **avertissements** du compilateur, pas seulement les erreurs.",
+        "keypoints": [
+          "Template = code générique ; `<int>` choisit le type",
+          "Le compilateur génère une version par type utilisé",
+          "Un template s'écrit en général entièrement dans le `.h`",
+          "Fonctions courtes, noms clairs, pas de copier-coller"
+        ],
+        "tier": 2
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Que met-on habituellement dans un fichier .h ?",
+        "choices": [
+          "Les déclarations (classe, membres, signatures)",
+          "Le corps complet de toutes les méthodes de la classe",
+          "Le code machine déjà compilé",
+          "Uniquement la fonction main"
+        ],
+        "answer": 0,
+        "explain": "Le .h décrit ce qui existe ; le .cpp contient le code des méthodes. Les autres fichiers incluent le .h pour connaître la classe.",
+        "difficulty": "facile",
+        "topic": ".h / .cpp"
+      },
+      {
+        "q": "Dans Enemy.cpp, comment définir la méthode Attack déclarée dans la classe Enemy ?",
+        "choices": [
+          "void Enemy.Attack() { … }",
+          "void Enemy::Attack() { … }",
+          "Enemy void Attack() { … }",
+          "void Attack() { … }"
+        ],
+        "answer": 1,
+        "explain": "Le préfixe Enemy:: rattache la définition à la classe. Sans lui, on définit une fonction libre et le linker ne trouve pas Enemy::Attack.",
+        "difficulty": "facile",
+        "topic": ".h / .cpp"
+      },
+      {
+        "q": "Que fait concrètement #include \"Enemy.h\" ?",
+        "choices": [
+          "Il charge Enemy.h au lancement du programme",
+          "Il compile Enemy.cpp en même temps",
+          "Il lie le fichier objet d'Enemy",
+          "Il colle le contenu d'Enemy.h à cet endroit"
+        ],
+        "answer": 3,
+        "explain": "#include est une directive du préprocesseur : du copier-coller de texte. La compilation de Enemy.cpp et l'édition de liens sont des étapes séparées.",
+        "difficulty": "facile",
+        "topic": "préprocesseur"
+      },
+      {
+        "q": "Quelle est la différence entre #include \"Enemy.h\" et #include <vector> ?",
+        "choices": [
+          "Les chevrons sont réservés aux fichiers .cpp du projet",
+          "Aucune, c'est une question de goût",
+          "Les guillemets incluent le fichier deux fois",
+          "Les guillemets cherchent d'abord dans le projet"
+        ],
+        "answer": 3,
+        "explain": "Par convention, guillemets pour les fichiers du projet, chevrons pour la bibliothèque standard et les bibliothèques installées.",
+        "difficulty": "moyen",
+        "topic": "préprocesseur"
+      },
+      {
+        "q": "Avec #define CARRE(x) x * x, que vaut CARRE(1 + 2) ?",
+        "choices": [
+          "9",
+          "5",
+          "6",
+          "Une erreur de compilation"
+        ],
+        "answer": 1,
+        "explain": "La macro remplace du texte : on obtient 1 + 2 * 1 + 2, soit 5. Il aurait fallu ((x) * (x)), ou mieux une vraie fonction.",
+        "difficulty": "difficile",
+        "topic": "préprocesseur"
+      },
+      {
+        "q": "À quoi sert #pragma once en haut d'un .h ?",
+        "choices": [
+          "À compiler le fichier plus vite une fois",
+          "À interdire d'inclure le fichier dans un autre fichier",
+          "À ne l'inclure qu'une fois par unité de traduction",
+          "À exécuter le fichier une seule fois"
+        ],
+        "answer": 2,
+        "explain": "Sans protection, un .h inclus deux fois (directement et via un autre .h) redéfinit ses classes et la compilation échoue.",
+        "difficulty": "facile",
+        "topic": "include guards"
+      },
+      {
+        "q": "Que sont #ifndef ENEMY_H / #define ENEMY_H / #endif dans un .h ?",
+        "choices": [
+          "Une façon de déclarer la classe Enemy",
+          "La déclaration d'une constante ENEMY_H",
+          "Une condition testée à l'exécution",
+          "Un include guard, comme #pragma once"
+        ],
+        "answer": 3,
+        "explain": "Au second passage, ENEMY_H est déjà défini et tout le contenu est sauté. Le résultat est le même qu'avec #pragma once.",
+        "difficulty": "moyen",
+        "topic": "include guards"
+      },
+      {
+        "q": "Qu'est-ce qu'une unité de traduction ?",
+        "choices": [
+          "Un .cpp plus tout ce que ses #include ajoutent",
+          "L'exécutable final produit par l'éditeur de liens",
+          "L'ensemble des fichiers .h du projet",
+          "Une ligne de code traduite en assembleur"
+        ],
+        "answer": 0,
+        "explain": "Le compilateur traite chaque .cpp séparément, après le préprocesseur. Chaque unité de traduction donne un fichier objet.",
+        "difficulty": "moyen",
+        "topic": "compilation"
+      },
+      {
+        "q": "Dans quel ordre se déroulent ces étapes ?",
+        "choices": [
+          "Préprocesseur, compilation, édition de liens",
+          "Édition de liens, compilation, préprocesseur",
+          "Préprocesseur, édition de liens, compilation",
+          "Compilation, préprocesseur, édition de liens"
+        ],
+        "answer": 0,
+        "explain": "Le préprocesseur développe les # ; le compilateur produit un fichier objet par .cpp ; le linker les assemble en exécutable.",
+        "difficulty": "facile",
+        "topic": "compilation"
+      },
+      {
+        "q": "Le code compile mais on obtient « unresolved external symbol Enemy::Attack ». Cause la plus probable ?",
+        "choices": [
+          "Attack est déclarée mais jamais définie",
+          "Enemy.h est inclus deux fois",
+          "La variable Health n'est pas initialisée",
+          "Il manque un point-virgule dans Enemy.h"
+        ],
+        "answer": 0,
+        "explain": "C'est le linker qui parle : il cherche le corps de la fonction et ne le trouve pas. Un ; manquant ou une double inclusion seraient des erreurs de compilation.",
+        "difficulty": "moyen",
+        "topic": "linker"
+      },
+      {
+        "q": "Une fonction int Add(int a, int b) { return a + b; } est écrite (avec son corps) dans Utils.h, inclus par trois .cpp. Que se passe-t-il ?",
+        "choices": [
+          "Erreur du linker : fonction définie plusieurs fois",
+          "Tout marche, puisque le .h est protégé par #pragma once",
+          "Erreur de compilation dans Utils.h",
+          "Le linker garde la première version sans rien dire"
+        ],
+        "answer": 0,
+        "explain": "#pragma once protège une seule unité de traduction, pas le projet : chaque .cpp a sa propre copie de Add. Solution : corps dans un .cpp, ou fonction inline.",
+        "difficulty": "difficile",
+        "topic": "linker"
+      },
+      {
+        "q": "Qu'est-ce que class Weapon; écrit seul dans Player.h ?",
+        "choices": [
+          "Une erreur : il manque les accolades",
+          "Une classe Weapon vide, définie ici",
+          "Un include automatique de Weapon.h",
+          "Une déclaration anticipée de Weapon"
+        ],
+        "answer": 3,
+        "explain": "Une forward declaration annonce le type sans le décrire. Elle suffit pour déclarer un pointeur ou une référence vers Weapon.",
+        "difficulty": "facile",
+        "topic": "forward declaration"
+      },
+      {
+        "q": "Avec seulement class Weapon; dans Player.h, quel membre de Player compile ?",
+        "choices": [
+          "Weapon Arsenal[3];",
+          "int Size = sizeof(Weapon);",
+          "Weapon CurrentWeapon;",
+          "Weapon* CurrentWeapon;"
+        ],
+        "answer": 3,
+        "explain": "Un pointeur a toujours la même taille, le compilateur n'a pas besoin du contenu de Weapon. Un membre par valeur ou sizeof demandent le type complet.",
+        "difficulty": "moyen",
+        "topic": "forward declaration"
+      },
+      {
+        "q": "Pourquoi préférer une déclaration anticipée à un #include dans un .h quand c'est possible ?",
+        "choices": [
+          "Le programme s'exécute plus vite",
+          "Le .cpp n'a plus besoin d'inclure Weapon.h du tout",
+          "Les pointeurs deviennent automatiquement valides",
+          "Moins de recompilations, pas d'inclusion circulaire"
+        ],
+        "answer": 3,
+        "explain": "Moins d'inclusions en cascade = compilation plus rapide, et une déclaration anticipée casse les boucles Player.h ↔ Weapon.h. Le .cpp, lui, inclut quand même Weapon.h pour utiliser l'arme.",
+        "difficulty": "moyen",
+        "topic": "forward declaration"
+      },
+      {
+        "q": "Player.h inclut Weapon.h et Weapon.h inclut Player.h, les deux avec #pragma once. Que se passe-t-il ?",
+        "choices": [
+          "Le linker fusionne les deux fichiers",
+          "Tout compile normalement, car #pragma once règle le problème",
+          "Erreur de compilation : un des types est encore inconnu",
+          "Le préprocesseur tourne en boucle à l'infini"
+        ],
+        "answer": 2,
+        "explain": "#pragma once empêche la boucle infinie, mais l'un des deux .h est forcément traité en premier et ne connaît pas encore l'autre type. Une déclaration anticipée règle le problème.",
+        "difficulty": "difficile",
+        "topic": "forward declaration"
+      },
+      {
+        "q": "À quoi servent les en-têtes précompilés (PCH) ?",
+        "choices": [
+          "À ne pas réanalyser les gros en-têtes dans chaque .cpp",
+          "À vérifier les fautes de frappe avant compilation",
+          "À rendre le jeu lui-même plus rapide pendant l'exécution",
+          "À remplacer le linker sur les gros projets"
+        ],
+        "answer": 0,
+        "explain": "Un PCH est compilé une fois et rechargé tel quel. Il accélère la compilation, pas l'exécution du jeu.",
+        "difficulty": "moyen",
+        "topic": "PCH"
+      },
+      {
+        "q": "Pourquoi éviter using namespace std; dans un fichier .h ?",
+        "choices": [
+          "Il s'imposerait à tout fichier qui inclut ce .h",
+          "Il est interdit par le compilateur",
+          "Il ralentit le programme au moment de l'exécution",
+          "Il rend std::vector indisponible"
+        ],
+        "answer": 0,
+        "explain": "Un .h est copié dans chaque fichier qui l'inclut : le using aussi, avec des risques de collisions de noms partout. Dans un .cpp, l'effet reste local.",
+        "difficulty": "difficile",
+        "topic": "namespace"
+      },
+      {
+        "q": "Quel conteneur pour une liste d'ennemis dont le nombre change pendant la partie ?",
+        "choices": [
+          "Un tableau natif int[10]",
+          "std::set",
+          "std::array",
+          "std::vector"
+        ],
+        "answer": 3,
+        "explain": "std::vector grandit et rétrécit à la demande. std::array et les tableaux natifs ont une taille fixe ; std::set n'accepte pas les doublons et trie ses éléments.",
+        "difficulty": "facile",
+        "topic": "conteneurs"
+      },
+      {
+        "q": "std::vector<int> V; V.push_back(4); V.push_back(9); V.clear(); Que vaut V.size() ?",
+        "choices": [
+          "2",
+          "0",
+          "9",
+          "1"
+        ],
+        "answer": 1,
+        "explain": "clear vide le vecteur : il ne reste aucun élément.",
+        "difficulty": "facile",
+        "topic": "conteneurs"
+      },
+      {
+        "q": "Quelle différence entre V[10] et V.at(10) sur un vector de 3 éléments ?",
+        "choices": [
+          "Aucune, at est juste un autre nom",
+          "[] agrandit le vecteur, at non",
+          "at vérifie l'indice, [] ne vérifie rien",
+          "at renvoie 0 quand l'indice n'existe pas"
+        ],
+        "answer": 2,
+        "explain": "Comme pour un tableau natif, [] hors bornes est un comportement indéfini. at contrôle l'indice et lance std::out_of_range.",
+        "difficulty": "moyen",
+        "topic": "conteneurs"
+      },
+      {
+        "q": "std::map<std::string, int> Inv; std::cout << Inv[\"Potion\"]; (la clé n'existe pas). Que se passe-t-il ?",
+        "choices": [
+          "Erreur de compilation",
+          "La clé est créée avec la valeur 0, qui s'affiche",
+          "Le programme plante",
+          "Rien ne s'affiche et la map reste vide, sans erreur"
+        ],
+        "answer": 1,
+        "explain": "L'opérateur [] d'une map insère la clé si elle manque. Pour tester sans créer, on utilise count ou find.",
+        "difficulty": "difficile",
+        "topic": "conteneurs"
+      },
+      {
+        "q": "Que signifie le <int> dans std::vector<int> ?",
+        "choices": [
+          "Le nombre d'éléments créés dès le départ dans le vecteur",
+          "Le type des éléments (c'est un template)",
+          "L'indice du premier élément",
+          "La taille maximale du vecteur"
+        ],
+        "answer": 1,
+        "explain": "std::vector est un template : le type entre chevrons dit ce qu'il contient. Le compilateur génère une version de vector pour chaque type utilisé.",
+        "difficulty": "moyen",
+        "topic": "templates"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      }
+    ],
+    "links": [
+      {
+        "label": "Zeste de Savoir – La programmation en C++ moderne (cours complet, en français)",
+        "url": "https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – le cours de référence pour débuter (en anglais)",
+        "url": "https://www.learncpp.com/",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – le préprocesseur",
+        "url": "https://en.cppreference.com/w/cpp/preprocessor",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – #include",
+        "url": "https://en.cppreference.com/w/cpp/preprocessor/include",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – namespaces",
+        "url": "https://en.cppreference.com/w/cpp/language/namespace",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – std::vector",
+        "url": "https://en.cppreference.com/w/cpp/container/vector",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – std::map",
+        "url": "https://en.cppreference.com/w/cpp/container/map",
+        "kind": "doc"
+      },
+      {
+        "label": "cppreference – templates",
+        "url": "https://en.cppreference.com/w/cpp/language/templates",
+        "kind": "doc"
+      },
+      {
+        "label": "LearnCpp – Header files",
+        "url": "https://www.learncpp.com/cpp-tutorial/header-files/",
+        "kind": "doc"
+      }
+    ],
+    "images": []
+  }
+]

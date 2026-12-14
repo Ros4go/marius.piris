@@ -19,7 +19,7 @@ function Redirect({ to }) {
 const ATELIER_WORDS = [
   'Arcade', 'Jouer', '1 Avenue Frochot', 'Echoes of Above', 'Worm With a Shotgun', 'Casting Scales', 'Mytho-Logie',
   'Frometons', 'Neuvième Vie', 'Pot of Greed', 'Super Sushi',
-  'MarousFive', 'Idle', 'Plateforme', 'Rogue-lite', 'Rythme', 'Guitare', 'Bootcamp',
+  'MarousFive', 'Idle', 'Plateforme', 'Rogue-lite', 'Rythme', 'Guitare', 'Bootcamp', 'Archipelago',
   'Unity', 'Godot', 'itch.io', 'High Score', 'Combo', 'Insert Coin',
 ]
 
